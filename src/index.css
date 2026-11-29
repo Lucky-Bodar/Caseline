@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F4F1EA;
+  --color-sand: #EAE4D7;
+  --color-obsidian: #121316;
+  --color-carbon: #1C1E23;
+  --color-terracotta: #D94E28;
+  --color-terracotta-dark: #B63D1C;
+  --color-forest: #245740;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F4F1EA;
+    color: #121316;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.bg-blueprint-grid {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(217, 78, 40, 0.085), transparent 44%),
+    radial-gradient(circle at 12% 85%, rgba(36, 87, 64, 0.07), transparent 42%),
+    linear-gradient(to right, rgba(18, 19, 22, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 22, 0.042) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+
+.bg-dark-grid {
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(217, 78, 40, 0.14), transparent 45%),
+    linear-gradient(to right, rgba(244, 241, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.055) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom thin architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EAE4D7;
+}
+::-webkit-scrollbar-thumb {
+  background: #9A9386;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D94E28;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  header, footer, .no-print {
+    display: none !important;
+  }
+}
