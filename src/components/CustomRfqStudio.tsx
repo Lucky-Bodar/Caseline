@@ -144,7 +144,7 @@ export const CustomRfqStudio: React.FC<CustomRfqStudioProps> = ({ buyerAccount }
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-7 bg-white rounded-2xl border border-[#121316]/15 p-6 sm:p-8 shadow-xl"
+            className="lg:col-span-7 min-w-0 bg-white rounded-2xl border border-[#121316]/15 p-4 sm:p-8 shadow-xl"
           >
             {submittedRfq ? (
               <motion.div

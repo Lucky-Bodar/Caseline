@@ -114,7 +114,7 @@ export const CategorySpecGrid: React.FC<CategorySpecGridProps> = ({
                 whileHover={{ y: -4, scale: 1.015 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`group relative text-left p-3 sm:p-4 rounded-xl border transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[124px] sm:min-h-[142px] ${
+                className={`group relative min-w-0 w-full text-left p-3 sm:p-4 rounded-xl border transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[124px] sm:min-h-[142px] ${
                   active
                     ? 'bg-[#121316] text-[#F4F1EA] border-[#121316] shadow-lg'
                     : 'bg-white/95 hover:bg-white text-[#121316] border-[#121316]/12 hover:border-[#D94E28]/45'

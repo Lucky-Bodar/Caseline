@@ -72,26 +72,26 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
 
       {/* Main Architectural Command Bar */}
       <div className="backdrop-blur-xl bg-[#F4F1EA]/90 border-b border-[#121316]/12 shadow-sm">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 lg:px-10 h-14 sm:h-18 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Custom Architectural Logo */}
           <button
             type="button"
             onClick={() => onNavigate('top')}
-            className="group flex items-center gap-2 sm:gap-3 text-left cursor-pointer shrink-0"
+            className="group flex items-center gap-1.5 sm:gap-3 text-left cursor-pointer min-w-0 shrink"
           >
             <motion.div
               whileHover={{ rotate: 90, scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-              className="w-9 h-9 sm:w-10 sm:h-10 bg-[#121316] text-[#F4F1EA] rounded-xl flex items-center justify-center relative overflow-hidden shadow-md shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 bg-[#121316] text-[#F4F1EA] rounded-lg sm:rounded-xl flex items-center justify-center relative overflow-hidden shadow-md shrink-0"
             >
               <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#D94E28]" />
             </motion.div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#121316]">
+                <span className="font-display font-extrabold text-[15px] sm:text-xl tracking-tight text-[#121316] truncate">
                   CASELINE
                 </span>
-                <span className="text-[9px] sm:text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#D94E28]/12 text-[#D94E28]">
+                <span className="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#D94E28]/12 text-[#D94E28]">
                   B2B
                 </span>
               </div>
@@ -128,14 +128,14 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
           </nav>
 
           {/* Right User Preference & Action Dock */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             {/* Search Palette Trigger */}
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={onOpenSearch}
-              className="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-white/85 hover:bg-white border border-[#121316]/15 text-xs font-medium text-[#121316]/85 transition-shadow hover:shadow-sm cursor-pointer"
+              className="flex items-center gap-1 sm:gap-2 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl bg-white/85 hover:bg-white border border-[#121316]/15 text-xs font-medium text-[#121316]/85 transition-shadow hover:shadow-sm cursor-pointer shrink-0"
             >
               <Search className="w-3.5 h-3.5 text-[#D94E28]" />
               <span className="hidden md:inline">Search SKUs</span>
@@ -168,7 +168,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
               whileTap={{ scale: 0.95 }}
               onClick={onJumpToSaved}
               title="View Saved Packaging Favorites"
-              className="relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/85 hover:bg-white border border-[#121316]/15 text-xs font-semibold text-[#121316] cursor-pointer"
+              className="relative flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg sm:rounded-xl bg-white/85 hover:bg-white border border-[#121316]/15 text-xs font-semibold text-[#121316] cursor-pointer shrink-0"
             >
               <Heart
                 className={`w-3.5 h-3.5 transition-colors ${
@@ -212,11 +212,11 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
               onClick={onOpenManifest}
-              className="relative flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold shadow-md shadow-[#D94E28]/20 transition-colors cursor-pointer"
+              className="relative flex items-center gap-1 sm:gap-2 px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-[11px] sm:text-xs font-semibold shadow-md shadow-[#D94E28]/20 transition-colors cursor-pointer shrink-0"
             >
-              <PackageCheck className="w-4 h-4" />
+              <PackageCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <div className="text-left leading-tight">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   <span>Manifest</span>
                   <motion.span
                     key={manifestUnits}

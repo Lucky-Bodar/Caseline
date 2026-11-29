@@ -133,12 +133,12 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
               </button>
             )}
 
-            <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-[#121316]/15">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#121316]/55" />
+            <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-[#121316]/15 min-w-0 max-w-full">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#121316]/55 shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="bg-transparent text-xs font-semibold text-[#121316] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-semibold text-[#121316] focus:outline-none cursor-pointer min-w-0 max-w-full truncate"
               >
                 <option value="featured">Sort: Recommended Dispatch</option>
                 <option value="price_asc">Sort: Lowest Contract Unit Price</option>
@@ -226,7 +226,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                       delay: Math.min(index * 0.03, 0.2),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group bg-white rounded-2xl border border-[#121316]/12 hover:border-[#D94E28]/55 shadow-sm hover:shadow-2xl hover:shadow-[#121316]/10 transition-all duration-300 flex flex-col overflow-hidden"
+                    className="group min-w-0 bg-white rounded-2xl border border-[#121316]/12 hover:border-[#D94E28]/55 shadow-sm hover:shadow-2xl hover:shadow-[#121316]/10 transition-all duration-300 flex flex-col overflow-hidden"
                   >
                     {/* Visual Header with Smooth Dual-Image Crossfade on Hover */}
                     <div
@@ -357,7 +357,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-4 gap-1 sm:gap-1.5">
+                        <div className="grid grid-cols-4 gap-1 sm:gap-1.5 min-w-0">
                           {product.tiers.map((tier) => {
                             const selected = activeTier.minQty === tier.minQty;
                             const unitVal = tier.unitPrice * gstFactor;
@@ -368,7 +368,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                                 onClick={() =>
                                   setSelectedQtyMap((prev) => ({ ...prev, [product.id]: tier.minQty }))
                                 }
-                                className={`relative px-1 py-1.5 sm:px-1.5 sm:py-2 rounded-lg border text-center transition-colors cursor-pointer overflow-hidden ${
+                                className={`relative min-w-0 px-1 py-1.5 sm:px-1.5 sm:py-2 rounded-lg border text-center transition-colors cursor-pointer overflow-hidden ${
                                   selected
                                     ? 'text-white border-[#121316]'
                                     : 'bg-[#F4F1EA]/70 hover:bg-[#EAE4D7] text-[#121316] border-[#121316]/10'
@@ -397,16 +397,16 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                         </div>
 
                         {/* Live Pricing + Add Action */}
-                        <div className="mt-4 flex items-center justify-between gap-3">
-                          <div>
-                            <div className="text-[10px] font-mono text-[#121316]/55 uppercase">
+                        <div className="mt-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-mono text-[#121316]/55 uppercase truncate">
                               {showGstIncluded ? 'Incl. 18% GST' : 'Ex-Works'} ({formatCompactNumber(activeQty)} units)
                             </div>
                             <motion.div
                               key={`${product.id}-${activeQty}-${showGstIncluded}`}
                               initial={{ opacity: 0.4, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
-                              className="font-display font-extrabold text-xl text-[#121316]"
+                              className="font-display font-extrabold text-lg sm:text-xl text-[#121316]"
                             >
                               {formatINR(activeTier.unitPrice * gstFactor * activeQty)}
                             </motion.div>
@@ -417,7 +417,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                             whileHover={{ scale: 1.04 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={() => handleAdd(product, activeQty)}
-                            className={`px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer ${
+                            className={`shrink-0 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer ${
                               isAdded
                                 ? 'bg-[#245740] text-white'
                                 : 'bg-[#D94E28] hover:bg-[#B63D1C] text-white'

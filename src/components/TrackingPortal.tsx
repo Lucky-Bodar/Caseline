@@ -235,12 +235,12 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
               transition={{ duration: 0.25 }}
               className="bg-white rounded-2xl border border-[#121316]/15 shadow-lg overflow-hidden"
             >
-              <div className="px-6 py-4 bg-[#121316] text-white flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold">
-                  <Database className="w-4 h-4 text-[#D94E28]" />
-                  <span>LIVE CHECKOUT ORDER LEDGER (`GET /api/orders`)</span>
+              <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#121316] text-white flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono font-bold min-w-0">
+                  <Database className="w-4 h-4 text-[#D94E28] shrink-0" />
+                  <span className="break-words">LIVE CHECKOUT ORDER LEDGER (`GET /api/orders`)</span>
                 </div>
-                <span className="text-[11px] font-mono text-white/65">
+                <span className="text-[10px] sm:text-[11px] font-mono text-white/65">
                   SHOWING ALL {orders.length} PERSISTED PURCHASES
                 </span>
               </div>
@@ -255,17 +255,17 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.03 }}
-                      className={`p-5 transition-colors ${
+                      className={`p-3.5 sm:p-5 transition-colors ${
                         isNew ? 'bg-[#245740]/[0.06]' : 'hover:bg-[#F4F1EA]/55'
                       }`}
                     >
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
                         <div className="space-y-1.5 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded bg-[#121316] text-white">
                               {ord.orderNumber}
                             </span>
-                            <span className="font-mono text-xs text-[#D94E28] font-bold">
+                            <span className="font-mono text-xs text-[#D94E28] font-bold break-all">
                               {ord.trackingCode}
                             </span>
                             <span
@@ -284,9 +284,9 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                             )}
                           </div>
 
-                          <div className="font-display font-bold text-base text-[#121316]">
+                          <div className="font-display font-bold text-sm sm:text-base text-[#121316] break-words">
                             {ord.companyName}{' '}
-                            <span className="text-xs font-mono font-normal text-[#121316]/60">
+                            <span className="text-xs font-mono font-normal text-[#121316]/60 break-all">
                               (GSTIN: {ord.gstin}) · {ord.city}
                             </span>
                           </div>
@@ -303,7 +303,7 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 min-w-0">
                           <div className="text-left lg:text-right mr-2">
                             <div className="text-[10px] font-mono text-[#121316]/55">
                               INCL. 18% GST &amp; FREIGHT
@@ -389,7 +389,7 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                   }}
                   className="flex gap-2 w-full md:w-auto"
                 >
-                  <div className="relative flex-1 md:w-72">
+                  <div className="relative flex-1 min-w-0 md:w-72">
                     <Search className="w-4 h-4 text-[#121316]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       value={query}

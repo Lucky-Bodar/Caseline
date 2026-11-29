@@ -133,18 +133,18 @@ export const ArchitecturalFooter: React.FC<ArchitecturalFooterProps> = ({ onNavi
                   placeholder="Company Name (Optional)"
                   className="w-full px-3.5 py-2 rounded-lg bg-[#121316] border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#D94E28]"
                 />
-                <div className="flex gap-2">
+                <div className="flex gap-2 min-w-0">
                   <input
                     required
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="buyer@company.in"
-                    className="flex-1 px-3.5 py-2 rounded-lg bg-[#121316] border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#D94E28]"
+                    className="flex-1 min-w-0 px-3 sm:px-3.5 py-2 rounded-lg bg-[#121316] border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#D94E28]"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    className="shrink-0 px-3.5 sm:px-4 py-2 rounded-lg bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                   >
                     Join <ArrowRight className="w-3.5 h-3.5" />
                   </button>

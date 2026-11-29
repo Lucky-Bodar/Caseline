@@ -140,14 +140,14 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Architectural Content + Live Bulk Estimator */}
-          <div className="lg:col-span-7 space-y-7">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121316] text-[#F4F1EA] text-[11px] font-mono tracking-wider uppercase shadow-sm"
+              className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#121316] text-[#F4F1EA] text-[10px] sm:text-[11px] font-mono tracking-wider uppercase shadow-sm max-w-full"
             >
-              <span className="h-2 w-2 rounded-full bg-[#D94E28] animate-ping" />
+              <span className="h-2 w-2 rounded-full bg-[#D94E28] animate-ping shrink-0" />
               <span>MILL-DIRECT INDUSTRIAL SUPPLY · PAN-INDIA PALLET TRANSFER</span>
             </motion.div>
 
@@ -155,7 +155,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-extrabold text-[30px] sm:text-5xl xl:text-[62px] leading-[1.06] sm:leading-[1.01] tracking-tight text-[#121316]"
+              className="font-display font-extrabold text-[28px] sm:text-5xl xl:text-[62px] leading-[1.06] sm:leading-[1.01] tracking-tight text-[#121316] break-words"
             >
               BULK TRANSIT PACKAGING{' '}
               <span className="text-[#D94E28] inline-block">ENGINEERED</span> FOR{' '}
@@ -314,32 +314,32 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.35 }}
-              className="grid grid-cols-3 gap-2 sm:gap-4 pt-2"
+              className="grid grid-cols-3 gap-1.5 sm:gap-4 pt-2 min-w-0"
             >
-              <div className="border-l-2 border-[#D94E28] pl-2.5 sm:pl-3">
-                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
+              <div className="min-w-0 border-l-2 border-[#D94E28] pl-2 sm:pl-3">
+                <div className="font-display font-extrabold text-sm sm:text-2xl text-[#121316] truncate">
                   <AnimatedCounter value={stats.totalUnitsShipped} suffix="+" />
                 </div>
-                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Units Shipped</div>
+                <div className="text-[9px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Units Shipped</div>
               </div>
-              <div className="border-l-2 border-[#245740] pl-2.5 sm:pl-3">
-                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
+              <div className="min-w-0 border-l-2 border-[#245740] pl-2 sm:pl-3">
+                <div className="font-display font-extrabold text-sm sm:text-2xl text-[#121316] truncate">
                   <AnimatedCounter value={stats.activeCorporateClients} suffix="+" />
                 </div>
-                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Client Docks</div>
+                <div className="text-[9px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Client Docks</div>
               </div>
-              <div className="border-l-2 border-[#121316] pl-2.5 sm:pl-3">
-                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
+              <div className="min-w-0 border-l-2 border-[#121316] pl-2 sm:pl-3">
+                <div className="font-display font-extrabold text-sm sm:text-2xl text-[#121316] truncate">
                   24h Gate
                 </div>
-                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">4 Cross-Docks</div>
+                <div className="text-[9px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">4 Cross-Docks</div>
               </div>
             </motion.div>
           </div>
 
           {/* Right Interactive Auto-Cycling Visual Showcase Deck + Material Cards */}
           <div
-            className="lg:col-span-5 relative space-y-4"
+            className="lg:col-span-5 min-w-0 relative space-y-4"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >

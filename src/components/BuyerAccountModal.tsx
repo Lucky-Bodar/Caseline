@@ -85,7 +85,7 @@ export const BuyerAccountModal: React.FC<BuyerAccountModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[#F4F1EA] rounded-2xl border border-[#121316]/20 shadow-2xl overflow-hidden"
+            className="w-full max-w-xl max-h-[92dvh] overflow-y-auto bg-[#F4F1EA] rounded-2xl border border-[#121316]/20 shadow-2xl"
           >
             <div className="px-6 py-4 bg-[#121316] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -103,16 +103,16 @@ export const BuyerAccountModal: React.FC<BuyerAccountModalProps> = ({
                 <div className="text-[10px] font-mono uppercase text-[#121316]/60 mb-1.5">
                   Load Existing Corporate Profile (Demo: procurement@vanguardretail.in)
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2 min-w-0">
                   <input
                     value={lookupEmail}
                     onChange={(e) => setLookupEmail(e.target.value)}
-                    className="flex-1 px-3 py-2 rounded-lg bg-[#F4F1EA] border border-[#121316]/15 text-xs"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[#F4F1EA] border border-[#121316]/15 text-xs"
                   />
                   <button
                     type="button"
                     onClick={handleLoadDemo}
-                    className="px-4 py-2 rounded-lg bg-[#245740] text-white text-xs font-semibold cursor-pointer"
+                    className="shrink-0 px-3 sm:px-4 py-2 rounded-lg bg-[#245740] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
                   >
                     Fetch Profile
                   </button>
@@ -131,7 +131,7 @@ export const BuyerAccountModal: React.FC<BuyerAccountModalProps> = ({
               )}
 
               <form onSubmit={handleSave} className="space-y-3">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     required
                     value={companyName}
@@ -146,7 +146,7 @@ export const BuyerAccountModal: React.FC<BuyerAccountModalProps> = ({
                     className="px-3 py-2 rounded-lg bg-white border border-[#121316]/15 text-xs font-mono uppercase"
                   />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <input
                     required
                     value={contactName}
@@ -175,7 +175,7 @@ export const BuyerAccountModal: React.FC<BuyerAccountModalProps> = ({
                   placeholder="Default Warehouse Receiving Dock Address"
                   className="w-full px-3 py-2 rounded-lg bg-white border border-[#121316]/15 text-xs"
                 />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     value={defaultCity}
                     onChange={(e) => setDefaultCity(e.target.value)}

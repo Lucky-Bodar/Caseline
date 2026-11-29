@@ -229,7 +229,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ buyerAccount }) 
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-6 bg-white rounded-2xl border border-[#121316]/15 p-6 sm:p-8 shadow-xl"
+            className="lg:col-span-6 min-w-0 bg-white rounded-2xl border border-[#121316]/15 p-4 sm:p-8 shadow-xl"
           >
             {receipt ? (
               <motion.div

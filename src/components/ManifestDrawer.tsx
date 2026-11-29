@@ -163,12 +163,12 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
             className="w-full max-w-xl bg-[#F4F1EA] h-full flex flex-col border-l border-[#121316]/20 shadow-2xl"
           >
             {/* Header */}
-            <div className="px-4 sm:px-6 py-4 sm:py-5 bg-[#121316] text-[#F4F1EA] flex items-center justify-between no-print">
-              <div>
-                <div className="text-[10px] font-mono text-[#F3B08D] uppercase tracking-wider">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-5 bg-[#121316] text-[#F4F1EA] flex items-center justify-between gap-2 no-print">
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono text-[#F3B08D] uppercase tracking-wider truncate">
                   B2B Procurement &amp; GST Dispatch
                 </div>
-                <h2 className="font-display font-bold text-xl">
+                <h2 className="font-display font-bold text-lg sm:text-xl leading-tight">
                   {step === 'confirmed'
                     ? 'Tax Invoice & Order Saved'
                     : step === 'checkout'
@@ -182,7 +182,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
                   if (step === 'confirmed') setStep('manifest');
                   onClose();
                 }}
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
+                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -546,7 +546,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
                       className="w-full px-3 py-2 rounded-lg bg-white border border-[#121316]/15 text-xs"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-[10px] font-mono uppercase mb-1">City &amp; State *</label>
                       <input
@@ -574,28 +574,28 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
             {items.length > 0 && step !== 'confirmed' && (
               <div className="p-4 sm:p-6 bg-white border-t border-[#121316]/15 space-y-3 no-print">
                 <div className="space-y-1 text-xs font-mono">
-                  <div className="flex justify-between text-[#121316]/65">
+                  <div className="flex justify-between gap-2 text-[#121316]/65">
                     <span>Units / Pallets / Weight</span>
-                    <span>
+                    <span className="text-right">
                       {formatCompactNumber(totals.totalUnits)} pcs · {totals.pallets} PLT ·{' '}
                       {formatCompactNumber(totals.weightKg)} kg
                     </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span>Ex-Works Subtotal</span>
                     <span>{formatINR(totals.subtotal)}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span>GST (18% Tax Credit)</span>
                     <span>{formatINR(totals.gstAmount)}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span>Linehaul Freight</span>
                     <span className="text-[#245740] font-bold">
                       {totals.freightFee === 0 ? 'FREE' : formatINR(totals.freightFee)}
                     </span>
                   </div>
-                  <div className="flex justify-between text-base font-display font-extrabold text-[#121316] pt-1.5 border-t border-[#121316]/10">
+                  <div className="flex justify-between gap-2 text-sm sm:text-base font-display font-extrabold text-[#121316] pt-1.5 border-t border-[#121316]/10">
                     <span>Total Payable (Incl. GST)</span>
                     <span>{formatINR(totals.totalAmount)}</span>
                   </div>
@@ -605,14 +605,14 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep('checkout')}
-                    className="w-full py-3.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 sm:py-3.5 px-3 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <FileText className="w-4 h-4" />
-                    Proceed to GST Billing &amp; Dock Routing
-                    <ArrowRight className="w-4 h-4" />
+                    <FileText className="w-4 h-4 shrink-0" />
+                    <span>Proceed to GST Billing &amp; Dock Routing</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 ) : (
-                  <div className="flex gap-2.5">
+                  <div className="flex flex-wrap sm:flex-nowrap gap-2">
                     <button
                       type="button"
                       onClick={() => setStep('manifest')}
@@ -624,7 +624,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
                       type="submit"
                       form="checkout-form"
                       disabled={submitting}
-                      className="flex-1 py-3 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                      className="flex-1 min-w-0 py-3 px-3 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                     >
                       {submitting ? (
                         <>
