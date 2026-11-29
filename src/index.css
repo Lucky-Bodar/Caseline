@@ -15,11 +15,13 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #F4F1EA;
     color: #121316;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

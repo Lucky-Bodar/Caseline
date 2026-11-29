@@ -163,7 +163,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
             className="w-full max-w-xl bg-[#F4F1EA] h-full flex flex-col border-l border-[#121316]/20 shadow-2xl"
           >
             {/* Header */}
-            <div className="px-6 py-5 bg-[#121316] text-[#F4F1EA] flex items-center justify-between no-print">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 bg-[#121316] text-[#F4F1EA] flex items-center justify-between no-print">
               <div>
                 <div className="text-[10px] font-mono text-[#F3B08D] uppercase tracking-wider">
                   B2B Procurement &amp; GST Dispatch
@@ -189,7 +189,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
               {step === 'confirmed' && confirmedOrder ? (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
@@ -572,7 +572,7 @@ export const ManifestDrawer: React.FC<ManifestDrawerProps> = ({
 
             {/* Footer Summary */}
             {items.length > 0 && step !== 'confirmed' && (
-              <div className="p-6 bg-white border-t border-[#121316]/15 space-y-3 no-print">
+              <div className="p-4 sm:p-6 bg-white border-t border-[#121316]/15 space-y-3 no-print">
                 <div className="space-y-1 text-xs font-mono">
                   <div className="flex justify-between text-[#121316]/65">
                     <span>Units / Pallets / Weight</span>

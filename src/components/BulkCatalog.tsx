@@ -231,7 +231,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                     {/* Visual Header with Smooth Dual-Image Crossfade on Hover */}
                     <div
                       onClick={() => onInspectProduct(product)}
-                      className="relative h-58 overflow-hidden bg-[#EAE4D7] cursor-pointer"
+                      className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE4D7] cursor-pointer"
                     >
                       <img
                         src={product.imageUrl}
@@ -246,11 +246,11 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                       <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/75 via-transparent to-[#121316]/30" />
 
                       {/* Top Badges */}
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-1 rounded-md bg-[#121316]/85 backdrop-blur text-[10px] font-mono font-bold text-white tracking-wider">
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#121316]/85 backdrop-blur text-[9px] sm:text-[10px] font-mono font-bold text-white tracking-wider shrink-0">
                           {product.sku}
                         </span>
-                        <span className="px-2.5 py-1 rounded-md bg-[#D94E28] text-[10px] font-mono font-bold text-white shadow-sm">
+                        <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#D94E28] text-[9px] sm:text-[10px] font-mono font-bold text-white shadow-sm truncate max-w-[58%]">
                           {product.badge} · SAVE {savingsPct}%
                         </span>
                       </div>
@@ -357,7 +357,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-4 gap-1.5">
+                        <div className="grid grid-cols-4 gap-1 sm:gap-1.5">
                           {product.tiers.map((tier) => {
                             const selected = activeTier.minQty === tier.minQty;
                             const unitVal = tier.unitPrice * gstFactor;
@@ -368,7 +368,7 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                                 onClick={() =>
                                   setSelectedQtyMap((prev) => ({ ...prev, [product.id]: tier.minQty }))
                                 }
-                                className={`relative px-1.5 py-2 rounded-lg border text-center transition-colors cursor-pointer overflow-hidden ${
+                                className={`relative px-1 py-1.5 sm:px-1.5 sm:py-2 rounded-lg border text-center transition-colors cursor-pointer overflow-hidden ${
                                   selected
                                     ? 'text-white border-[#121316]'
                                     : 'bg-[#F4F1EA]/70 hover:bg-[#EAE4D7] text-[#121316] border-[#121316]/10'
@@ -381,11 +381,11 @@ export const BulkCatalog: React.FC<BulkCatalogProps> = ({
                                     className="absolute inset-0 bg-[#121316]"
                                   />
                                 )}
-                                <div className="relative z-10 text-[10px] font-mono font-bold">
+                                <div className="relative z-10 text-[9px] sm:text-[10px] font-mono font-bold truncate">
                                   {formatCompactNumber(tier.minQty)}
                                 </div>
                                 <div
-                                  className={`relative z-10 text-[10px] font-mono ${
+                                  className={`relative z-10 text-[9px] sm:text-[10px] font-mono truncate ${
                                     selected ? 'text-[#F3B08D]' : 'text-[#121316]/60'
                                   }`}
                                 >

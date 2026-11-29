@@ -325,7 +325,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#121316]">
+      <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#121316] overflow-x-clip">
         <TopCommandBar
           activeSection={activeSection}
           onNavigate={handleNavigate}
@@ -486,23 +486,27 @@ export function App() {
           onAccountLoaded={(acc) => setBuyerAccount(acc)}
         />
 
-        {/* Floating Toast (hidden while Manifest drawer is open so it never overlaps drawer CTAs) */}
+        {/* Floating Toast (positioned above Compare Dock so floating bars never collide on mobile) */}
         <AnimatePresence>
           {toastMsg && !manifestOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.95 }}
-              className="fixed bottom-5 left-5 z-40 bg-[#121316] text-white px-4 py-3 rounded-xl shadow-2xl border border-white/15 flex items-center gap-2.5 text-xs font-medium no-print"
+              exit={{ opacity: 0, y: 14, scale: 0.95 }}
+              className={`fixed ${
+                compareProducts.length > 0 ? 'bottom-20 sm:bottom-20' : 'bottom-4 sm:bottom-5'
+              } left-3 right-16 sm:right-auto sm:left-5 z-40 bg-[#121316] text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xl border border-white/15 flex items-center justify-between gap-2.5 text-xs font-medium no-print`}
             >
-              <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
-              <span>{toastMsg}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                <span className="truncate">{toastMsg}</span>
+              </div>
               <button
                 type="button"
                 onClick={() => setManifestOpen(true)}
-                className="ml-2 px-2.5 py-1 rounded bg-[#D94E28] text-white font-semibold cursor-pointer"
+                className="shrink-0 px-2.5 py-1 rounded bg-[#D94E28] text-white font-semibold cursor-pointer"
               >
-                Open Manifest
+                Manifest
               </button>
             </motion.div>
           )}
@@ -520,7 +524,7 @@ export function App() {
               whileTap={{ scale: 0.94 }}
               onClick={() => handleNavigate('top')}
               aria-label="Scroll to top"
-              className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-xl bg-[#121316] hover:bg-[#D94E28] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors cursor-pointer no-print"
+              className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#121316] hover:bg-[#D94E28] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors cursor-pointer no-print"
             >
               <ArrowUp className="w-4 h-4" />
             </motion.button>

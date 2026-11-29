@@ -168,7 +168,7 @@ export const IndustryPlaybooks: React.FC<IndustryPlaybooksProps> = ({
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#F4F1EA] border border-[#121316]/10 flex items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-[#F4F1EA] border border-[#121316]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="text-[10px] font-mono text-[#121316]/55">
                     {showGstIncluded ? 'BUNDLE TOTAL (INCL. 18% GST)' : 'BUNDLE EX-WORKS ESTIMATE'}
@@ -182,7 +182,7 @@ export const IndustryPlaybooks: React.FC<IndustryPlaybooksProps> = ({
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={handleStage}
-                  className="px-4 py-2.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {stagedId === activePlaybook.id ? (
                     <>
@@ -204,7 +204,7 @@ export const IndustryPlaybooks: React.FC<IndustryPlaybooksProps> = ({
                   whileHover={{ y: -4 }}
                   className="rounded-xl border border-[#121316]/12 bg-[#F4F1EA]/70 overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="h-32 overflow-hidden relative">
+                  <div className="aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden relative">
                     <img
                       src={item.product.imageUrl}
                       alt={item.product.name}

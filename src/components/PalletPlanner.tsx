@@ -233,25 +233,25 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
             </div>
 
             {/* 3 KPI Boxes */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-[#121316] p-3.5 rounded-xl border border-white/10">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="bg-[#121316] p-2.5 sm:p-3.5 rounded-xl border border-white/10">
                 <Boxes className="w-4 h-4 text-[#F3B08D] mb-1.5" />
-                <div className="font-display font-extrabold text-xl">{metrics.pallets}</div>
-                <div className="text-[10px] font-mono text-white/55">EURO PALLETS</div>
+                <div className="font-display font-extrabold text-base sm:text-xl">{metrics.pallets}</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-white/55">EURO PALLETS</div>
               </div>
-              <div className="bg-[#121316] p-3.5 rounded-xl border border-white/10">
+              <div className="bg-[#121316] p-2.5 sm:p-3.5 rounded-xl border border-white/10">
                 <Scale className="w-4 h-4 text-[#8FE0B4] mb-1.5" />
-                <div className="font-display font-extrabold text-xl">
+                <div className="font-display font-extrabold text-base sm:text-xl">
                   {formatCompactNumber(metrics.weightKg)}
                 </div>
-                <div className="text-[10px] font-mono text-white/55">GROSS KG</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-white/55">GROSS KG</div>
               </div>
-              <div className="bg-[#121316] p-3.5 rounded-xl border border-white/10">
+              <div className="bg-[#121316] p-2.5 sm:p-3.5 rounded-xl border border-white/10 min-w-0">
                 <Truck className="w-4 h-4 text-[#D94E28] mb-1.5" />
-                <div className="font-display font-extrabold text-lg sm:text-xl truncate">
+                <div className="font-display font-extrabold text-sm sm:text-xl truncate">
                   {formatINR(metrics.totalCost)}
                 </div>
-                <div className="text-[10px] font-mono text-white/55">EX-WORKS TOTAL</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-white/55">EX-WORKS</div>
               </div>
             </div>
 

@@ -34,14 +34,14 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-[#121316]/95 backdrop-blur-xl text-white border border-white/15 rounded-2xl px-4 py-2.5 shadow-2xl flex items-center gap-3 max-w-[95vw]"
+            className="fixed bottom-4 left-3 right-16 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-40 bg-[#121316]/95 backdrop-blur-xl text-white border border-white/15 rounded-2xl px-3 sm:px-4 py-2.5 shadow-2xl flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3"
           >
-            <div className="flex items-center gap-2 text-xs font-mono text-[#F3B08D] shrink-0">
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#F3B08D] shrink-0">
               <Scale className="w-4 h-4" />
               <span>COMPARE ({compareProducts.length}/3)</span>
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="hidden xs:flex sm:flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {compareProducts.map((p) => (
                 <span
                   key={p.id}
@@ -115,8 +115,8 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-6 overflow-x-auto">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-[600px]">
+              <div className="p-4 sm:p-6 max-h-[82dvh] overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {compareProducts.map((p) => {
                     const bestTier = p.tiers[p.tiers.length - 1];
                     const trialTier = p.tiers[0];

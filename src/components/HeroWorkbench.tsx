@@ -155,7 +155,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-extrabold text-4xl sm:text-5xl xl:text-[62px] leading-[1.01] tracking-tight text-[#121316]"
+              className="font-display font-extrabold text-[30px] sm:text-5xl xl:text-[62px] leading-[1.06] sm:leading-[1.01] tracking-tight text-[#121316]"
             >
               BULK TRANSIT PACKAGING{' '}
               <span className="text-[#D94E28] inline-block">ENGINEERED</span> FOR{' '}
@@ -257,9 +257,9 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="md:col-span-6 grid grid-cols-3 gap-2 bg-[#EAE4D7]/75 rounded-xl p-3 border border-[#121316]/10">
+                <div className="md:col-span-6 grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#EAE4D7]/75 rounded-xl p-2.5 sm:p-3 border border-[#121316]/10">
                   <div>
-                    <div className="text-[10px] font-mono text-[#121316]/55">UNIT RATE</div>
+                    <div className="text-[9px] sm:text-[10px] font-mono text-[#121316]/55">UNIT RATE</div>
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={`${selectedProfileId}-${volumeIndex}-${showGstIncluded}`}
@@ -267,19 +267,19 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.18 }}
-                        className="font-display font-bold text-base text-[#121316]"
+                        className="font-display font-bold text-sm sm:text-base text-[#121316]"
                       >
                         {formatINR(estimatedUnitPrice)}
                       </motion.div>
                     </AnimatePresence>
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono text-[#121316]/55">SAVINGS</div>
-                    <div className="font-display font-bold text-base text-[#245740]">-{discountPct}%</div>
+                    <div className="text-[9px] sm:text-[10px] font-mono text-[#121316]/55">SAVINGS</div>
+                    <div className="font-display font-bold text-sm sm:text-base text-[#245740]">-{discountPct}%</div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono text-[#121316]/55">PALLETS</div>
-                    <div className="font-display font-bold text-base text-[#D94E28]">~{estimatedPallets} PLT</div>
+                    <div className="text-[9px] sm:text-[10px] font-mono text-[#121316]/55">PALLETS</div>
+                    <div className="font-display font-bold text-sm sm:text-base text-[#D94E28]">~{estimatedPallets} PLT</div>
                   </div>
                 </div>
               </div>
@@ -314,25 +314,25 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.35 }}
-              className="grid grid-cols-3 gap-4 pt-2"
+              className="grid grid-cols-3 gap-2 sm:gap-4 pt-2"
             >
-              <div className="border-l-2 border-[#D94E28] pl-3">
-                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#121316]">
+              <div className="border-l-2 border-[#D94E28] pl-2.5 sm:pl-3">
+                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
                   <AnimatedCounter value={stats.totalUnitsShipped} suffix="+" />
                 </div>
-                <div className="text-[11px] font-mono text-[#121316]/60 uppercase">Units Dispatched</div>
+                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Units Shipped</div>
               </div>
-              <div className="border-l-2 border-[#245740] pl-3">
-                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#121316]">
+              <div className="border-l-2 border-[#245740] pl-2.5 sm:pl-3">
+                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
                   <AnimatedCounter value={stats.activeCorporateClients} suffix="+" />
                 </div>
-                <div className="text-[11px] font-mono text-[#121316]/60 uppercase">Enterprise Accounts</div>
+                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">Client Docks</div>
               </div>
-              <div className="border-l-2 border-[#121316] pl-3">
-                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#121316]">
-                  24h Gateout
+              <div className="border-l-2 border-[#121316] pl-2.5 sm:pl-3">
+                <div className="font-display font-extrabold text-base sm:text-2xl text-[#121316]">
+                  24h Gate
                 </div>
-                <div className="text-[11px] font-mono text-[#121316]/60 uppercase">4 Automated Hubs</div>
+                <div className="text-[9.5px] sm:text-[11px] font-mono text-[#121316]/60 uppercase">4 Cross-Docks</div>
               </div>
             </motion.div>
           </div>
@@ -344,7 +344,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
             onMouseLeave={() => setPaused(false)}
           >
             {/* Primary Interactive Showcase Carousel */}
-            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-2xl h-72 sm:h-80 bg-[#121316]">
+            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-2xl aspect-[16/11] sm:aspect-[16/10] bg-[#121316]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide.id}
@@ -362,25 +362,25 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/90 via-[#121316]/30 to-[#121316]/15" />
 
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-[#121316]/80 backdrop-blur text-[10px] font-mono text-[#F3B08D] border border-white/15">
+                  <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#121316]/85 backdrop-blur text-[9px] sm:text-[10px] font-mono text-[#F3B08D] border border-white/15 truncate max-w-[75%]">
                       {activeSlide.tag}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur text-[10px] font-mono text-white">
+                    <span className="px-2 py-0.5 rounded bg-white/15 backdrop-blur text-[9px] sm:text-[10px] font-mono text-white shrink-0">
                       {slideIndex + 1} / {SHOWCASE_SLIDES.length}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
-                    <div>
-                      <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-tight">
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 flex items-end justify-between gap-3 text-white">
+                    <div className="min-w-0">
+                      <h3 className="font-display font-extrabold text-lg sm:text-2xl leading-tight">
                         {activeSlide.title}
                       </h3>
-                      <p className="text-xs text-white/80 mt-1 line-clamp-2 max-w-sm">
+                      <p className="text-[11px] sm:text-xs text-white/80 mt-1 line-clamp-1 sm:line-clamp-2 max-w-sm">
                         {activeSlide.sub}
                       </p>
                     </div>
-                    <span className="w-10 h-10 rounded-full bg-[#D94E28] flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform shadow-lg">
+                    <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#D94E28] flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform shadow-lg">
                       <ArrowRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -423,7 +423,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                     key={s.id}
                     type="button"
                     onClick={() => setSlideIndex(idx)}
-                    className={`relative h-14 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                    className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                       isCurrent
                         ? 'border-[#D94E28] shadow-md scale-[1.02]'
                         : 'border-transparent opacity-65 hover:opacity-100'
@@ -445,11 +445,11 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
             </div>
 
             {/* Bottom Dual Feature Cards */}
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
               <motion.div
                 whileHover={{ y: -4 }}
                 onClick={() => onExploreCategory('pouches')}
-                className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-md group cursor-pointer h-36"
+                className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-md group cursor-pointer aspect-[4/3]"
               >
                 <img
                   src="/images/ziplock-bags.jpg"
@@ -457,8 +457,8 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/85 via-[#121316]/20 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <div className="inline-flex items-center gap-1 text-[10px] font-mono text-[#F3B08D]">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 text-white">
+                  <div className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#F3B08D]">
                     <ShieldCheck className="w-3 h-3" /> 40–80μ CLEAR
                   </div>
                   <div className="font-display font-bold text-xs sm:text-sm leading-snug">
@@ -470,7 +470,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               <motion.div
                 whileHover={{ y: -4 }}
                 onClick={() => onExploreCategory('labels')}
-                className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-md group cursor-pointer h-36"
+                className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-md group cursor-pointer aspect-[4/3]"
               >
                 <img
                   src="/images/a4-label-sheets.jpg"
@@ -478,8 +478,8 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/85 via-[#121316]/20 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <div className="inline-flex items-center gap-1 text-[10px] font-mono text-[#8FE0B4]">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 text-white">
+                  <div className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#8FE0B4]">
                     <Truck className="w-3 h-3" /> 4-CUT A4 &amp; 4×6
                   </div>
                   <div className="font-display font-bold text-xs sm:text-sm leading-snug">

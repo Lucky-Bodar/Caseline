@@ -71,31 +71,31 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
       </div>
 
       {/* Main Architectural Command Bar */}
-      <div className="backdrop-blur-xl bg-[#F4F1EA]/88 border-b border-[#121316]/12 shadow-sm">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-18 flex items-center justify-between gap-3">
+      <div className="backdrop-blur-xl bg-[#F4F1EA]/90 border-b border-[#121316]/12 shadow-sm">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-3">
           {/* Custom Architectural Logo */}
           <button
             type="button"
             onClick={() => onNavigate('top')}
-            className="group flex items-center gap-3 text-left cursor-pointer shrink-0"
+            className="group flex items-center gap-2 sm:gap-3 text-left cursor-pointer shrink-0"
           >
             <motion.div
               whileHover={{ rotate: 90, scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-              className="w-10 h-10 bg-[#121316] text-[#F4F1EA] rounded-xl flex items-center justify-center relative overflow-hidden shadow-md"
+              className="w-9 h-9 sm:w-10 sm:h-10 bg-[#121316] text-[#F4F1EA] rounded-xl flex items-center justify-center relative overflow-hidden shadow-md shrink-0"
             >
-              <Layers className="w-5 h-5 text-[#D94E28]" />
+              <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[#D94E28]" />
             </motion.div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-display font-extrabold text-xl tracking-tight text-[#121316]">
+                <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#121316]">
                   CASELINE
                 </span>
-                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#D94E28]/12 text-[#D94E28]">
+                <span className="text-[9px] sm:text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#D94E28]/12 text-[#D94E28]">
                   B2B
                 </span>
               </div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#121316]/60 hidden sm:block">
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#121316]/60 hidden sm:block">
                 Secure Bulk Packaging &amp; Transit
               </p>
             </div>
@@ -238,7 +238,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
         </div>
 
         {/* Tablet / Mobile Quick Section Strip */}
-        <div className="flex xl:hidden items-center gap-1.5 overflow-x-auto px-4 pb-2.5 no-scrollbar">
+        <div className="flex xl:hidden items-center gap-1.5 overflow-x-auto px-3 sm:px-6 pb-2.5 no-scrollbar">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -246,7 +246,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                   isActive ? 'bg-[#121316] text-[#F4F1EA]' : 'bg-[#EAE4D7] text-[#121316]/80'
                 }`}
               >
@@ -256,17 +256,24 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
           })}
           <button
             type="button"
+            onClick={() => onNavigate('tracking')}
+            className="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-[#245740]/15 text-[#245740] cursor-pointer sm:hidden"
+          >
+            Orders ({ordersCount})
+          </button>
+          <button
+            type="button"
             onClick={onToggleGst}
-            className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer ${
-              showGstIncluded ? 'bg-[#245740] text-white' : 'bg-white text-[#121316]/80'
+            className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold cursor-pointer ${
+              showGstIncluded ? 'bg-[#245740] text-white' : 'bg-white text-[#121316]/80 border border-[#121316]/10'
             }`}
           >
-            {showGstIncluded ? 'GST On' : 'Ex-Works'}
+            {showGstIncluded ? 'Incl. GST' : 'Ex-Works'}
           </button>
           <button
             type="button"
             onClick={onOpenAccount}
-            className="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#D94E28]/15 text-[#D94E28] cursor-pointer"
+            className="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#D94E28]/15 text-[#D94E28] cursor-pointer"
           >
             GST Profile
           </button>

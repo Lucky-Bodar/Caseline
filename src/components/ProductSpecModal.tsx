@@ -54,22 +54,40 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl bg-[#F4F1EA] rounded-2xl border border-[#121316]/20 shadow-2xl overflow-hidden my-8"
+          className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-[#F4F1EA] rounded-2xl border border-[#121316]/20 shadow-2xl my-auto"
         >
-          {/* Close Button */}
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-[#121316] hover:text-white border border-[#121316]/15 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          {/* Dedicated Top Bar so Close button never overlaps Save SKU on mobile */}
+          <div className="sticky top-0 z-20 px-4 py-3 bg-[#121316] text-white flex items-center justify-between gap-3">
+            <span className="font-mono text-xs font-bold tracking-wider truncate">
+              {product.sku} · {product.categoryName}
+            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onToggleSave(product.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer ${
+                  isSaved ? 'bg-[#D94E28] text-white' : 'bg-white/15 hover:bg-white/25 text-white'
+                }`}
+              >
+                <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-white' : ''}`} />
+                {isSaved ? 'Saved' : 'Save'}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close modal"
+                className="w-8 h-8 rounded-lg bg-white/15 hover:bg-[#D94E28] text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Gallery & Engineering Telemetry */}
-            <div className="lg:col-span-5 bg-[#EAE4D7] p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#121316]/12">
+            <div className="lg:col-span-5 bg-[#EAE4D7] p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#121316]/12">
               <div>
-                <div className="relative h-64 sm:h-72 rounded-xl overflow-hidden border border-[#121316]/15 bg-white">
+                <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#121316]/15 bg-white">
                   <motion.img
                     key={activePhoto}
                     initial={{ opacity: 0.3, scale: 1.04 }}
@@ -136,27 +154,13 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
             {/* Right Specification & Bulk Tier Selector */}
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#245740]/15 text-[#245740] font-bold">
-                      {product.categoryName}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#D94E28]/15 text-[#D94E28] font-bold">
-                      {product.badge}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onToggleSave(product.id)}
-                    className={`mr-10 px-2.5 py-1 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer ${
-                      isSaved
-                        ? 'bg-[#D94E28] text-white border-[#D94E28]'
-                        : 'bg-white text-[#121316] border-[#121316]/15'
-                    }`}
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-white' : 'text-[#D94E28]'}`} />
-                    {isSaved ? 'Saved' : 'Save SKU'}
-                  </button>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                  <span className="px-2 py-0.5 rounded bg-[#245740]/15 text-[#245740] font-bold">
+                    {product.categoryName}
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#D94E28]/15 text-[#D94E28] font-bold">
+                    {product.badge}
+                  </span>
                 </div>
 
                 <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#121316] mt-2">

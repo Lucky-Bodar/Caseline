@@ -598,7 +598,8 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                   </div>
                 </div>
 
-                <table className="w-full text-left border-collapse">
+                <div className="overflow-x-auto">
+                <table className="w-full min-w-[440px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#121316]/15 font-mono text-[10px] text-[#121316]/60 uppercase">
                       <th className="py-2">SKU / Packaging Item</th>
@@ -621,6 +622,7 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                     ))}
                   </tbody>
                 </table>
+                </div>
 
                 <div className="border-t border-[#121316]/15 pt-4 space-y-1.5 font-mono max-w-xs ml-auto">
                   <div className="flex justify-between">

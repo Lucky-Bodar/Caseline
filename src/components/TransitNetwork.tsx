@@ -112,7 +112,7 @@ export const TransitNetwork: React.FC<TransitNetworkProps> = ({
                 transition={{ duration: 0.3 }}
                 className="h-full bg-white rounded-2xl border border-[#121316]/15 overflow-hidden shadow-lg flex flex-col"
               >
-                <div className="relative h-64 sm:h-72 overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={activeHub.imageUrl}
                     alt={activeHub.facilityName}

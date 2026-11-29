@@ -87,7 +87,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onJumpToContact }) =
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-xl group h-72 sm:h-80">
+            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-xl group aspect-[16/10] w-full">
               <img
                 src="/images/packing-line.jpg"
                 alt="Caseline warehouse team sealing and wrapping bulk pallets"

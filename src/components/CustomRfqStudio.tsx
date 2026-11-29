@@ -92,7 +92,7 @@ export const CustomRfqStudio: React.FC<CustomRfqStudioProps> = ({ buyerAccount }
               </p>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-lg h-64">
+            <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-lg aspect-[16/10] w-full">
               <img
                 src="/images/custom-box.jpg"
                 alt="Custom die-cut corrugated shipping packaging"
