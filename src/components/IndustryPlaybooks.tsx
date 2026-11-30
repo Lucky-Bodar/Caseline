@@ -147,15 +147,15 @@ export const IndustryPlaybooks: React.FC<IndustryPlaybooksProps> = ({
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activePlaybook.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.28 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white rounded-2xl border border-[#121316]/15 p-6 sm:p-8 shadow-md"
-          >
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+            <motion.div
+              key={activePlaybook.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-white rounded-2xl border border-[#121316]/15 p-4 sm:p-8 shadow-md"
+            >
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-4 sm:space-y-5">
               <div>
                 <div className="text-[11px] font-mono text-[#245740] font-bold uppercase">
                   RECOMMENDED BULK COMBINATION

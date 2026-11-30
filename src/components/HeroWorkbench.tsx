@@ -45,7 +45,7 @@ const SHOWCASE_SLIDES = [
   {
     id: 'freight',
     catId: 'cartons',
-    image: '/images/hero-warehouse.jpg',
+    image: '/images/carton-5ply.jpg',
     tag: 'HUB BOM-01 · LINEHAUL STAGING',
     title: '5-Ply & 7-Ply Export Cartons',
     sub: 'Palletized double & triple-wall boxes engineered for stacked interstate highway freight.',
@@ -61,7 +61,7 @@ const SHOWCASE_SLIDES = [
   {
     id: 'honeycomb',
     catId: 'cushion',
-    image: '/images/packing-station.jpg',
+    image: '/images/honeycomb-wrap-box.jpg',
     tag: 'ECO VOID FILL · ZERO PLASTIC',
     title: 'Honeycomb Kraft & Bubble Cushioning',
     sub: 'Expandable hex kraft protection & padded bubble courier pouches for fragile SKUs.',
@@ -69,7 +69,7 @@ const SHOWCASE_SLIDES = [
   {
     id: 'custom',
     catId: 'custom',
-    image: '/images/white-courier-bag.jpg',
+    image: '/images/custom-box.jpg',
     tag: 'BRANDED HARDWARE · PANTONE FLEXO',
     title: 'Custom Branded Bags, Boxes & Tapes',
     sub: 'Full-bleed printed poly mailers, branded security tapes & bespoke CAD cartons.',
@@ -136,25 +136,25 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
   const activeSlide = SHOWCASE_SLIDES[slideIndex];
 
   return (
-    <section className="relative overflow-hidden bg-blueprint-grid border-b border-[#121316]/15 pt-8 pb-14 lg:pt-12 lg:pb-20">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <section className="relative overflow-hidden bg-blueprint-grid border-b border-[#121316]/15 pt-6 pb-10 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-20">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Architectural Content + Live Bulk Estimator */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-7 min-w-0">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-7 min-w-0">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#121316] text-[#F4F1EA] text-[10px] sm:text-[11px] font-mono tracking-wider uppercase shadow-sm max-w-full"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 rounded-xl sm:rounded-full bg-[#121316] text-[#F4F1EA] text-[9.5px] sm:text-[11px] font-mono tracking-wider uppercase shadow-sm max-w-full leading-tight"
             >
-              <span className="h-2 w-2 rounded-full bg-[#D94E28] animate-ping shrink-0" />
+              <span className="h-2 w-2 rounded-full bg-[#D94E28] shrink-0" />
               <span>MILL-DIRECT INDUSTRIAL SUPPLY · PAN-INDIA PALLET TRANSFER</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="font-display font-extrabold text-[28px] sm:text-5xl xl:text-[62px] leading-[1.06] sm:leading-[1.01] tracking-tight text-[#121316] break-words"
             >
               BULK TRANSIT PACKAGING{' '}
@@ -165,23 +165,12 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               DISPATCH.
             </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="text-base sm:text-lg text-[#121316]/75 max-w-2xl leading-relaxed"
-            >
+            <p className="text-sm sm:text-lg text-[#121316]/75 max-w-2xl leading-relaxed">
               Direct-from-floor corrugated cartons, white &amp; colored poly mailers, zip-lock &amp; BOPP pouches, honeycomb void fill, and A4 shipping labels—shipped in palletized lots and dedicated truckloads to warehouses across India.
-            </motion.p>
+            </p>
 
             {/* Interactive Instant Bulk Dispatch Estimator */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22 }}
-              whileHover={{ boxShadow: '0 22px 45px -15px rgba(18, 19, 22, 0.12)' }}
-              className="bg-white/95 backdrop-blur-md border border-[#121316]/15 rounded-2xl p-5 shadow-lg shadow-[#121316]/5 transition-shadow"
-            >
+            <div className="bg-white sm:bg-white/95 border border-[#121316]/15 rounded-2xl p-3.5 sm:p-5 shadow-lg shadow-[#121316]/5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#121316]/10">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-[#D94E28]" />
@@ -285,29 +274,25 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               </div>
 
               {/* Action Row */}
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <motion.button
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
                   onClick={() => onExploreCategory(selectedProfileId)}
-                  className="px-5 py-2.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-sm cursor-pointer active:scale-[0.98] transition-all"
                 >
                   Browse {profile.label}
-                  <ArrowRight className="w-4 h-4" />
-                </motion.button>
-                <motion.button
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+                <button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
                   onClick={onJumpToRfq}
-                  className="px-5 py-2.5 rounded-xl bg-[#121316] hover:bg-[#23252B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 rounded-xl bg-[#121316] hover:bg-[#23252B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
                 >
-                  <Sparkles className="w-4 h-4 text-[#F3B08D]" />
+                  <Sparkles className="w-4 h-4 text-[#F3B08D] shrink-0" />
                   Request Custom Print / Die-Cut
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
+            </div>
 
             {/* Animated Telemetry Proof Strip */}
             <motion.div

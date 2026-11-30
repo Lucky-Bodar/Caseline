@@ -92,22 +92,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ buyerAccount }) 
   return (
     <section
       id="contact"
-      className="scroll-mt-28 py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#121316]/12"
+      className="scroll-mt-28 py-12 sm:py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#121316]/12"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Direct Channels + Interactive FAQ Accordion */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6"
           >
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D94E28] font-semibold">
                 Contact Procurement &amp; Freight Ops
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#121316] mt-1">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#121316] mt-1">
                 Direct Enterprise Desk &amp; Dispatch Support
               </h2>
               <p className="text-sm text-[#121316]/75 mt-2 leading-relaxed">
@@ -117,10 +117,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ buyerAccount }) 
 
             {/* Direct Channels Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="bg-white rounded-2xl p-4 border border-[#121316]/12 space-y-2"
-              >
+              <div className="bg-white rounded-2xl p-4 border border-[#121316]/12 space-y-2 min-w-0">
                 <div className="flex items-center justify-between">
                   <Phone className="w-4 h-4 text-[#D94E28]" />
                   <button
@@ -136,12 +133,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ buyerAccount }) 
                 <div className="text-[11px] font-mono text-[#121316]/60 flex items-center gap-1">
                   <Clock className="w-3 h-3" /> Mon–Sat · 08:30–20:00 IST
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="bg-white rounded-2xl p-4 border border-[#121316]/12 space-y-2"
-              >
+              <div className="bg-white rounded-2xl p-4 border border-[#121316]/12 space-y-2 min-w-0">
                 <div className="flex items-center justify-between">
                   <Mail className="w-4 h-4 text-[#245740]" />
                   <button
@@ -159,7 +153,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ buyerAccount }) 
                 <div className="text-[11px] font-mono text-[#121316]/60">
                   Response SLA &lt; 2 Business Hours
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             <div className="bg-[#121316] text-white rounded-2xl p-5 flex items-start gap-3.5">

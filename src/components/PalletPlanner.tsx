@@ -80,21 +80,21 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
   };
 
   return (
-    <section id="planner" className="scroll-mt-28 py-16 lg:py-22 bg-[#121316] text-[#F4F1EA] bg-dark-grid border-y border-white/10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <section id="planner" className="scroll-mt-28 py-12 sm:py-16 lg:py-22 bg-[#121316] text-[#F4F1EA] bg-dark-grid border-y border-white/10">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Info & Controls */}
           <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6"
           >
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#F3B08D]">
                 Freight &amp; Load Engineering
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl mt-1.5">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl mt-1.5">
                 Interactive Pallet &amp; Truckload Planner
               </h2>
               <p className="text-sm text-white/70 mt-2 max-w-xl leading-relaxed">
@@ -103,11 +103,11 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
             </div>
 
             {/* Sliders */}
-            <div className="space-y-4 bg-[#1C1E23] p-5 sm:p-6 rounded-2xl border border-white/10">
+            <div className="space-y-4 bg-[#1C1E23] p-4 sm:p-6 rounded-2xl border border-white/10">
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1.5">
-                  <span className="text-white/80">5-Ply Export Master Cartons ({cartonSku.sku})</span>
-                  <span className="text-[#F3B08D] font-bold">{formatCompactNumber(cartonQty)} pcs</span>
+                <div className="flex justify-between gap-2 text-xs font-mono mb-1.5">
+                  <span className="text-white/80 min-w-0 truncate">5-Ply Export Master Cartons ({cartonSku.sku})</span>
+                  <span className="text-[#F3B08D] font-bold shrink-0">{formatCompactNumber(cartonQty)} pcs</span>
                 </div>
                 <input
                   type="range"
@@ -121,9 +121,9 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
               </div>
 
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1.5">
-                  <span className="text-white/80">65μ Tamper-Lock Poly Mailers ({mailerSku.sku})</span>
-                  <span className="text-[#F3B08D] font-bold">{formatCompactNumber(mailerQty)} pcs</span>
+                <div className="flex justify-between gap-2 text-xs font-mono mb-1.5">
+                  <span className="text-white/80 min-w-0 truncate">65μ Tamper-Lock Poly Mailers ({mailerSku.sku})</span>
+                  <span className="text-[#F3B08D] font-bold shrink-0">{formatCompactNumber(mailerQty)} pcs</span>
                 </div>
                 <input
                   type="range"
@@ -137,9 +137,9 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
               </div>
 
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1.5">
-                  <span className="text-white/80">23μ Pallet Stretch Wrap Rolls ({filmSku.sku})</span>
-                  <span className="text-[#F3B08D] font-bold">{formatCompactNumber(filmQty)} rolls</span>
+                <div className="flex justify-between gap-2 text-xs font-mono mb-1.5">
+                  <span className="text-white/80 min-w-0 truncate">23μ Pallet Stretch Wrap Rolls ({filmSku.sku})</span>
+                  <span className="text-[#F3B08D] font-bold shrink-0">{formatCompactNumber(filmQty)} rolls</span>
                 </div>
                 <input
                   type="range"
@@ -183,10 +183,10 @@ export const PalletPlanner: React.FC<PalletPlannerProps> = ({ products, onStageB
 
           {/* Right Live Telemetry Visualization */}
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-5 bg-[#1C1E23] rounded-2xl border border-white/15 p-6 sm:p-7 space-y-6 shadow-2xl"
+            className="lg:col-span-5 min-w-0 bg-[#1C1E23] rounded-2xl border border-white/15 p-4 sm:p-7 space-y-5 sm:space-y-6 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">

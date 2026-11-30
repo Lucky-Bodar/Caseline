@@ -71,7 +71,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
       </div>
 
       {/* Main Architectural Command Bar */}
-      <div className="backdrop-blur-xl bg-[#F4F1EA]/90 border-b border-[#121316]/12 shadow-sm">
+      <div className="bg-[#F4F1EA]/97 sm:backdrop-blur-md sm:bg-[#F4F1EA]/90 border-b border-[#121316]/12 shadow-sm">
         <div className="max-w-[1440px] mx-auto px-2.5 sm:px-4 min-[1400px]:px-6 h-14 sm:h-[72px] flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-2.5">
           {/* Custom Architectural Logo */}
           <button

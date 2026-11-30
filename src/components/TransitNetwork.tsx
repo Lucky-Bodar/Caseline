@@ -25,14 +25,14 @@ export const TransitNetwork: React.FC<TransitNetworkProps> = ({
   if (!hubs.length || !activeHub) return null;
 
   return (
-    <section id="network" className="scroll-mt-28 py-16 lg:py-22 bg-[#EAE4D7]/60 border-b border-[#121316]/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <section id="network" className="scroll-mt-28 py-12 sm:py-16 lg:py-22 bg-[#EAE4D7]/60 border-b border-[#121316]/12">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D94E28] font-semibold">
               Transfer &amp; Fleet Distribution Grid
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#121316] mt-1">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#121316] mt-1">
               Regional Pallet Transfer Hubs
             </h2>
             <p className="text-sm text-[#121316]/70 mt-1.5 max-w-2xl">
@@ -44,35 +44,30 @@ export const TransitNetwork: React.FC<TransitNetworkProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left Interactive Hub Selector Cards */}
-          <div className="lg:col-span-5 grid grid-cols-1 gap-3">
-            {hubs.map((hub, idx) => {
+          <div className="lg:col-span-5 min-w-0 grid grid-cols-1 gap-2.5 sm:gap-3">
+            {hubs.map((hub) => {
               const active = hub.code === activeHub.code;
               return (
-                <motion.button
+                <button
                   key={hub.code}
                   type="button"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.06 }}
-                  whileHover={{ x: 4 }}
                   onClick={() => {
                     setActiveCode(hub.code);
                     onSelectHub(hub.code);
                   }}
-                  className={`p-4 sm:p-5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-4 ${
+                  className={`p-3.5 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 sm:gap-4 sm:hover:translate-x-1 ${
                     active
                       ? 'bg-[#121316] text-[#F4F1EA] border-[#121316] shadow-xl'
                       : 'bg-white hover:bg-white/95 text-[#121316] border-[#121316]/12'
                   }`}
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span
-                        className={`h-2 w-2 rounded-full ${
-                          active ? 'bg-[#D94E28] animate-pulse' : 'bg-[#245740]'
+                        className={`h-2 w-2 rounded-full shrink-0 ${
+                          active ? 'bg-[#D94E28]' : 'bg-[#245740]'
                         }`}
                       />
                       <span className="font-mono text-[11px] font-bold tracking-wider">
@@ -86,7 +81,7 @@ export const TransitNetwork: React.FC<TransitNetworkProps> = ({
                         {hub.activeTrucks} TRUCKS READY
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-lg">{hub.city}</h3>
+                    <h3 className="font-display font-bold text-base sm:text-lg">{hub.city}</h3>
                     <p className={`text-xs ${active ? 'text-white/70' : 'text-[#121316]/65'}`}>
                       {hub.corridor}
                     </p>
@@ -96,40 +91,42 @@ export const TransitNetwork: React.FC<TransitNetworkProps> = ({
                       active ? 'text-[#D94E28] translate-x-1' : 'text-[#121316]/35'
                     }`}
                   />
-                </motion.button>
+                </button>
               );
             })}
           </div>
 
           {/* Right Animated Hub Detail & Photography Panel */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeHub.code}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.24 }}
                 className="h-full bg-white rounded-2xl border border-[#121316]/15 overflow-hidden shadow-lg flex flex-col"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={activeHub.imageUrl}
                     alt={activeHub.facilityName}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/85 via-[#121316]/25 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 text-white">
-                    <div className="text-[11px] font-mono text-[#F3B08D] uppercase">
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
+                    <div className="text-[10px] sm:text-[11px] font-mono text-[#F3B08D] uppercase">
                       {activeHub.code} · AUTOMATED CROSS-DOCK
                     </div>
-                    <div className="font-display font-extrabold text-2xl mt-0.5">
+                    <div className="font-display font-extrabold text-lg sm:text-2xl mt-0.5">
                       {activeHub.facilityName}
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-3.5 rounded-xl bg-[#F4F1EA] border border-[#121316]/10">
                       <Clock className="w-4 h-4 text-[#D94E28] mb-1.5" />

@@ -110,10 +110,10 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#121316]/15 shadow-sm self-start">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 bg-white p-1.5 rounded-2xl border border-[#121316]/15 shadow-sm">
             {[
-              { id: 'ledger', label: `Backend Order Ledger (${orders.length})`, icon: Database },
-              { id: 'tracker', label: 'Consignment Timeline', icon: Truck },
+              { id: 'ledger', label: `Order Ledger (${orders.length})`, icon: Database },
+              { id: 'tracker', label: 'Track Shipment', icon: Truck },
             ].map((item) => {
               const Icon = item.icon;
               const isActive = tab === item.id;
@@ -122,7 +122,7 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id as 'ledger' | 'tracker')}
-                  className={`relative px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`relative justify-center px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isActive ? 'text-white' : 'text-[#121316]/75 hover:text-[#121316]'
                   }`}
                 >
@@ -133,8 +133,8 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
                       className="absolute inset-0 bg-[#121316] rounded-xl"
                     />
                   )}
-                  <Icon className="w-3.5 h-3.5 relative z-10 text-[#D94E28]" />
-                  <span className="relative z-10">{item.label}</span>
+                  <Icon className="w-3.5 h-3.5 relative z-10 text-[#D94E28] shrink-0" />
+                  <span className="relative z-10 truncate">{item.label}</span>
                 </button>
               );
             })}
@@ -188,21 +188,21 @@ export const TrackingPortal: React.FC<TrackingPortalProps> = ({
         </AnimatePresence>
 
         {/* Live Backend SQLite Metrics Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-white rounded-2xl p-4 border border-[#121316]/12 shadow-sm">
-            <div className="text-[10px] font-mono text-[#121316]/55 uppercase">Orders in SQLite DB</div>
-            <div className="font-display font-extrabold text-2xl text-[#121316] mt-0.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-[#121316]/12 shadow-sm min-w-0">
+            <div className="text-[10px] font-mono text-[#121316]/55 uppercase truncate">Orders in SQLite DB</div>
+            <div className="font-display font-extrabold text-xl sm:text-2xl text-[#121316] mt-0.5 truncate">
               {metrics.totalOrders}
             </div>
           </div>
-          <div className="bg-white rounded-2xl p-4 border border-[#121316]/12 shadow-sm">
-            <div className="text-[10px] font-mono text-[#121316]/55 uppercase">Gross B2B Checkout Value</div>
-            <div className="font-display font-extrabold text-2xl text-[#245740] mt-0.5">
+          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-[#121316]/12 shadow-sm min-w-0">
+            <div className="text-[10px] font-mono text-[#121316]/55 uppercase truncate">Gross B2B Checkout Value</div>
+            <div className="font-display font-extrabold text-lg sm:text-2xl text-[#245740] mt-0.5 truncate">
               {formatINR(metrics.totalRevenue)}
             </div>
           </div>
-          <div className="bg-white rounded-2xl p-4 border border-[#121316]/12 shadow-sm">
-            <div className="text-[10px] font-mono text-[#121316]/55 uppercase">Bulk Units Ordered</div>
+          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-[#121316]/12 shadow-sm min-w-0">
+            <div className="text-[10px] font-mono text-[#121316]/55 uppercase truncate">Bulk Units Ordered</div>
             <div className="font-display font-extrabold text-2xl text-[#D94E28] mt-0.5">
               {formatCompactNumber(metrics.totalUnitsOrdered)}
             </div>

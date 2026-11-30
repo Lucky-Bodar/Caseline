@@ -46,7 +46,7 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121316]/70 backdrop-blur-sm overflow-y-auto"
+        className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#121316]/75 overflow-y-auto"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -152,7 +152,7 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
             </div>
 
             {/* Right Specification & Bulk Tier Selector */}
-            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div className="lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between space-y-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
                   <span className="px-2 py-0.5 rounded bg-[#245740]/15 text-[#245740] font-bold">

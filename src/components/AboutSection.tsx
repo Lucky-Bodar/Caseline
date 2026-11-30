@@ -75,32 +75,34 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onJumpToContact }) =
   return (
     <section
       id="about"
-      className="scroll-mt-28 py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#121316]/12 overflow-hidden"
+      className="scroll-mt-28 py-12 sm:py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#121316]/12 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Photographic Architecture */}
           <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-4"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 min-w-0 space-y-4"
           >
             <div className="relative rounded-2xl overflow-hidden border border-[#121316]/15 shadow-xl group aspect-[16/10] w-full">
               <img
                 src="/images/packing-line.jpg"
                 alt="Caseline warehouse team sealing and wrapping bulk pallets"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/85 via-[#121316]/20 to-transparent" />
-              <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#121316]/85 text-white text-[10px] font-mono">
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#121316]/90 text-white text-[10px] font-mono">
                 ABOUT CASELINE SUPPLY &amp; TRANSIT
               </div>
-              <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
-                <div>
-                  <div className="text-[11px] font-mono text-[#F3B08D]">FOUNDED FOR ENTERPRISE SCALE</div>
-                  <div className="font-display font-bold text-lg">
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white flex items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[10px] sm:text-[11px] font-mono text-[#F3B08D]">FOUNDED FOR ENTERPRISE SCALE</div>
+                  <div className="font-display font-bold text-base sm:text-lg">
                     Mill-to-Dock Packaging Partner
                   </div>
                 </div>
@@ -108,35 +110,29 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onJumpToContact }) =
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="bg-white rounded-xl p-4 border border-[#121316]/12 shadow-sm"
-              >
-                <div className="font-display font-extrabold text-2xl text-[#121316]">99.4%</div>
-                <div className="text-[11px] font-mono text-[#121316]/60 mt-0.5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#121316]/12 shadow-sm">
+                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#121316]">99.4%</div>
+                <div className="text-[10px] sm:text-[11px] font-mono text-[#121316]/60 mt-0.5">
                   ZERO-DAMAGE DELIVERY RATE
                 </div>
-              </motion.div>
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="bg-[#121316] text-white rounded-xl p-4 border border-[#121316] shadow-sm"
-              >
-                <div className="font-display font-extrabold text-2xl text-[#F3B08D]">2015</div>
-                <div className="text-[11px] font-mono text-white/70 mt-0.5">
+              </div>
+              <div className="bg-[#121316] text-white rounded-xl p-3.5 sm:p-4 border border-[#121316] shadow-sm">
+                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#F3B08D]">2015</div>
+                <div className="text-[10px] sm:text-[11px] font-mono text-white/70 mt-0.5">
                   SERVING INDIAN WAREHOUSES
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
 
           {/* Right Narrative & Interactive Pillars */}
           <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 min-w-0 space-y-6"
           >
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D94E28] font-semibold">

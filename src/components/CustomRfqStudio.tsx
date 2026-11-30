@@ -70,21 +70,21 @@ export const CustomRfqStudio: React.FC<CustomRfqStudioProps> = ({ buyerAccount }
   };
 
   return (
-    <section id="rfq" className="scroll-mt-28 py-16 lg:py-22 bg-[#F4F1EA] border-b border-[#121316]/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section id="rfq" className="scroll-mt-28 py-12 sm:py-16 lg:py-22 bg-[#F4F1EA] border-b border-[#121316]/12">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Engineering Overview + Real Custom Box Photo */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5 min-w-0 space-y-5 sm:space-y-6"
           >
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D94E28] font-semibold">
                 Bespoke Die-Cut &amp; Branded Runs
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#121316] mt-1">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#121316] mt-1">
                 Custom Contract &amp; Print RFQ Desk
               </h2>
               <p className="text-sm text-[#121316]/75 mt-2 leading-relaxed">
@@ -96,6 +96,8 @@ export const CustomRfqStudio: React.FC<CustomRfqStudioProps> = ({ buyerAccount }
               <img
                 src="/images/custom-box.jpg"
                 alt="Custom die-cut corrugated shipping packaging"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/85 via-[#121316]/25 to-transparent" />

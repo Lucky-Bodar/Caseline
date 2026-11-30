@@ -34,10 +34,10 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="fixed bottom-4 left-3 right-16 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-40 bg-[#121316]/95 backdrop-blur-xl text-white border border-white/15 rounded-2xl px-3 sm:px-4 py-2.5 shadow-2xl flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3"
+            className="fixed bottom-3 left-3 right-15 sm:bottom-4 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-40 bg-[#121316] sm:bg-[#121316]/95 sm:backdrop-blur-xl text-white border border-white/15 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl flex items-center justify-between sm:justify-start gap-2 sm:gap-3"
           >
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#F3B08D] shrink-0">
-              <Scale className="w-4 h-4" />
+            <div className="flex items-center gap-1.5 text-[10.5px] sm:text-xs font-mono text-[#F3B08D] shrink-0">
+              <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>COMPARE ({compareProducts.length}/3)</span>
             </div>
 
@@ -62,9 +62,10 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-xs font-semibold shrink-0 cursor-pointer"
+              className="px-3 sm:px-3.5 py-1.5 rounded-xl bg-[#D94E28] hover:bg-[#B63D1C] text-white text-[11px] sm:text-xs font-semibold shrink-0 cursor-pointer"
             >
-              Compare Matrix
+              <span className="sm:hidden">Compare</span>
+              <span className="hidden sm:inline">Compare Matrix</span>
             </button>
           </motion.div>
         )}

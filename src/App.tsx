@@ -421,11 +421,20 @@ export function App() {
                 allProducts={products}
                 activeCategory={activeCategory}
                 searchQuery={searchQuery}
+                categoryCounts={categoryCounts}
                 savedIds={savedIds}
                 compareIds={compareIds}
                 recentIds={recentIds}
                 showSavedOnly={showSavedOnly}
                 showGstIncluded={showGstIncluded}
+                onSelectCategory={(catId) => {
+                  setActiveCategory(catId);
+                  setShowSavedOnly(false);
+                }}
+                onSearchChange={(q) => {
+                  setSearchQuery(q);
+                  setShowSavedOnly(false);
+                }}
                 onToggleSavedOnly={() => setShowSavedOnly((v) => !v)}
                 onToggleGst={() => setShowGstIncluded((v) => !v)}
                 onToggleSave={handleToggleSave}
@@ -563,7 +572,7 @@ export function App() {
               whileTap={{ scale: 0.94 }}
               onClick={() => handleNavigate('top')}
               aria-label="Scroll to top"
-              className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#121316] hover:bg-[#D94E28] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors cursor-pointer no-print"
+              className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#121316] hover:bg-[#D94E28] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors cursor-pointer no-print"
             >
               <ArrowUp className="w-4 h-4" />
             </motion.button>

@@ -188,7 +188,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Triple-flute AAC industrial board engineered for spare parts, fasteners, electrical assemblies, and heavy export consignments. Drastically cuts tare freight weight compared to timber crating.',
     image_url: '/images/carton-heavy.jpg',
-    secondary_image_url: '/images/hero-warehouse.jpg',
+    secondary_image_url: '/images/packing-line.jpg',
     spec_material: '7-Ply Triple-Wall Kraft (230 GSM)',
     spec_dimensions: '508 × 406 × 356 mm (20 × 16 × 14 in)',
     spec_strength: 'ECT 71 lb/in · Load 50 kg',
@@ -214,7 +214,7 @@ const SEED_PRODUCTS = [
     short_desc: '12-cell interlocking corrugated divider set inside a rigid 5-ply outer shell.',
     full_desc:
       'Complete drop-tested shipping kit with pre-slotted internal grid dividers that isolate glass bottles, ceramic jars, or industrial vials during high-vibration surface linehaul.',
-    image_url: '/images/carton-stack.jpg',
+    image_url: '/images/partitioned-carton.jpg',
     secondary_image_url: '/images/carton-5ply.jpg',
     spec_material: '5-Ply Outer + 3-Ply Grid Dividers',
     spec_dimensions: '356 × 266 × 280 mm (14 × 10.5 × 11 in)',
@@ -241,8 +241,8 @@ const SEED_PRODUCTS = [
     short_desc: '3-layer opaque white/black LDPE courier mailer with destructive hot-melt security flap.',
     full_desc:
       'Co-extruded crisp white outer surface and light-blocking carbon-black interior film. Any attempt to peel the hot-melt flap after sealing visibly stretches and voids the polymer edge.',
-    image_url: '/images/courier-dispatch-hand.jpg',
-    secondary_image_url: '/images/poly-mailer.jpg',
+    image_url: '/images/white-courier-bag.jpg',
+    secondary_image_url: '/images/kraft-mailer.jpg',
     spec_material: '3-Layer Co-Ex Virgin LDPE (65 Micron)',
     spec_dimensions: '305 × 406 mm + 45 mm flap (12 × 16 in)',
     spec_strength: 'Destructive Hot-Melt Adhesive · Tear-Proof',
@@ -270,7 +270,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Engineered for high-speed marketplace dispatch hubs (Amazon, Flipkart, Meesho, D2C 3PL). Features a crystal-clear 45μ front airwaybill pocket and high-contrast tamper-evident seal.',
     image_url: '/images/padded-mailer-alt.jpg',
-    secondary_image_url: '/images/poly-pouch.jpg',
+    secondary_image_url: '/images/white-courier-bag.jpg',
     spec_material: 'Virgin LDPE 70 Micron + Clear AWB Sleeve',
     spec_dimensions: '254 × 356 mm + 50 mm flap (10 × 14 in)',
     spec_strength: 'High-Shear Side Gusset Weld · QR Compliant',
@@ -409,8 +409,8 @@ const SEED_PRODUCTS = [
     short_desc: 'Matte-frosted slider zip inner bag with breather vent for apparel & footwear.',
     full_desc:
       'Soft-touch 80-micron frosted CPE/EVA inner bag with smooth nylon zipper track and bottom air-escape pinhole so folded apparel stacks densely inside master cartons without ballooning.',
-    image_url: '/images/custom-bags-tape.jpg',
-    secondary_image_url: '/images/garment-bag.jpg',
+    image_url: '/images/frosted-garment-bag.jpg',
+    secondary_image_url: '/images/mesh-zip-pouch.jpg',
     spec_material: '80-Micron Matte Frosted CPE/EVA',
     spec_dimensions: '305 × 380 mm (12 × 15 in)',
     spec_strength: 'Reusable Slider Zip + 4 mm Air Vent',
@@ -437,8 +437,8 @@ const SEED_PRODUCTS = [
     short_desc: 'Shock-absorbing air-bubble lined waterproof mailers for electronics, books, and cosmetics.',
     full_desc:
       'Combines an outer puncture-resistant co-extruded poly shell with an internal 10 mm cushioning bubble lining and self-sealing flap—eliminating separate void-fill wrapping for small fragile SKUs.',
-    image_url: '/images/bubble-courier.jpg',
-    secondary_image_url: '/images/kraft-tape-eco.jpg',
+    image_url: '/images/padded-envelope-kraft.jpg',
+    secondary_image_url: '/images/bubble-courier.jpg',
     spec_material: 'Co-Ex Outer Film + 10 mm Bubble Liner',
     spec_dimensions: '203 × 279 mm + 45 mm flap (8 × 11 in)',
     spec_strength: '360° Air Cushion + Hot-Melt Seal',
@@ -466,7 +466,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Barrier-coated dual-layer LDPE film retains internal air pressure significantly longer than single-film rolls. Ideal for wrapping circuit boards, glassware, automotive trim, and export equipment.',
     image_url: '/images/bubble-roll.jpg',
-    secondary_image_url: '/images/stretch-wrap.jpg',
+    secondary_image_url: '/images/honeycomb-wrap-box.jpg',
     spec_material: 'Dual-Film Barrier LDPE (45 GSM)',
     spec_dimensions: '1,000 mm × 100 m Roll (10 mm cell)',
     spec_strength: 'Air-Retention Barrier · Non-Abrasive',
@@ -493,8 +493,8 @@ const SEED_PRODUCTS = [
     short_desc: 'Plastic-free expandable 80 GSM kraft paper honeycomb wrap that self-interlocks.',
     full_desc:
       'Expands 1.6× on tension into a 3D hexagonal shock-absorbing lattice. Interlocking paper cells eliminate the need for tape during inner wrapping and replace plastic bubble wrap in eco-conscious hubs.',
-    image_url: '/images/packing-station.jpg',
-    secondary_image_url: '/images/strapping-pallet.jpg',
+    image_url: '/images/honeycomb-wrap-box.jpg',
+    secondary_image_url: '/images/eco-honeycomb-kit.jpg',
     spec_material: '80 GSM Virgin Unbleached Kraft',
     spec_dimensions: '500 mm × 250 m Roll (Expands to 400 m)',
     spec_strength: 'Self-Interlocking 3D Hex Grid',
@@ -549,8 +549,8 @@ const SEED_PRODUCTS = [
     short_desc: '46-micron BOPP industrial carton tape engineered for dusty warehouse environments.',
     full_desc:
       'Solvent-free high-shear acrylic emulsion adhesive on 28-micron BOPP backing. Maintains aggressive tack on recycled corrugated liners even across cold-chain and summer truck interiors.',
-    image_url: '/images/tape-roll.jpg',
-    secondary_image_url: '/images/carton-5ply.jpg',
+    image_url: '/images/packing-tape-gun.jpg',
+    secondary_image_url: '/images/tape-roll.jpg',
     spec_material: '46-Micron BOPP + High-Shear Acrylic',
     spec_dimensions: '48 mm × 100 m (Long Yardage Industrial Roll)',
     spec_strength: 'Peel Adhesion > 6.5 N/25mm · Temp -10°C to 55°C',
@@ -578,7 +578,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'High-denier double-stitched transit sacks (HDPE woven / jute-composite) built for bundling multi-parcel courier dispatches, industrial hardware, grains, and bulk warehouse consolidation.',
     image_url: '/images/woven-hdpe-sack.jpg',
-    secondary_image_url: '/images/hero-warehouse.jpg',
+    secondary_image_url: '/images/woven-fibc-trailer.jpg',
     spec_material: '110 GSM Woven Polypropylene / Heavy Jute',
     spec_dimensions: '610 × 965 mm (24 × 38 in) · 50 kg Rated',
     spec_strength: 'Double Chain-Stitched Bottom · UV Stabilized',
@@ -606,7 +606,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Matte 80 GSM smudge-free face stock laminated on silicone-coated release liner. Precision 4-cut kissing perforations allow rapid peeling for Easyship, marketplace AWB, and warehouse bin labeling.',
     image_url: '/images/a4-label-sheets.jpg',
-    secondary_image_url: '/images/ups-labels.jpg',
+    secondary_image_url: '/images/label-printer-roll.jpg',
     spec_material: '80 GSM Matte Chromo + High-Tack Acrylic',
     spec_dimensions: '210 × 297 mm A4 (4 × 105 × 148.5 mm Labels)',
     spec_strength: 'Jam-Free Laser/Inkjet · Strong Carton Bond',
@@ -634,7 +634,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Top-coated direct thermal stock that resists scuffing, humidity, and oil smudges in transit hubs. High-contrast crisp barcode density ensures 99.9% first-pass conveyor scanner read rates.',
     image_url: '/images/label-printer-roll.jpg',
-    secondary_image_url: '/images/thermal-label.jpg',
+    secondary_image_url: '/images/a4-label-sheets.jpg',
     spec_material: '75 GSM Top-Coated Direct Thermal + Hot-Melt',
     spec_dimensions: '101.6 × 152.4 mm (4 × 6 in) · 1,000 Labels/Roll',
     spec_strength: 'Permanent Rubber-Based Adhesive · Scuff Shield',
@@ -661,7 +661,7 @@ const SEED_PRODUCTS = [
     short_desc: 'Custom flexo-printed courier bags paired with logo-branded BOPP sealing tape rolls.',
     full_desc:
       'Build unmistakable unboxing authority and prevent transit pilferage with matching custom-printed poly mailers and branded tamper-evident packing tapes printed in up to 4 Pantone colors.',
-    image_url: '/images/white-courier-bag.jpg',
+    image_url: '/images/custom-tapes.jpg',
     secondary_image_url: '/images/custom-box.jpg',
     spec_material: '65μ Co-Ex Poly + 48μ Branded BOPP Tape',
     spec_dimensions: 'Custom Bag (10×14 / 12×16) + 48mm × 65m Tape',
@@ -689,8 +689,8 @@ const SEED_PRODUCTS = [
     short_desc: 'All-in-one fulfillment pack combining marketplace cartons, courier bags, and AWB tapes.',
     full_desc:
       'Designed for Amazon FBA, Flipkart, and multi-channel D2C sellers who want pre-balanced bulk replenishment of corrugated shippers, document-sleeve poly bags, and high-tack tapes in one SKU.',
-    image_url: '/images/marketplace-pack.jpg',
-    secondary_image_url: '/images/hero-warehouse.jpg',
+    image_url: '/images/packing-line.jpg',
+    secondary_image_url: '/images/padded-mailer-alt.jpg',
     spec_material: '3-Ply Kraft Boxes + 65μ Bags + 48mm Tape',
     spec_dimensions: 'Multi-SKU Balanced Replenishment Lot',
     spec_strength: 'Marketplace Drop & Dimension Compliant',
@@ -717,8 +717,8 @@ const SEED_PRODUCTS = [
     short_desc: '100% recyclable side-gusset kraft paper mailer bags with peel-seal tamper flap.',
     full_desc:
       'Heavy-duty unbleached and bleached virgin kraft paper shipping bags built to replace plastic mailers for apparel, books, footwear boxes, and sustainable enterprise shipping.',
-    image_url: '/images/eco-honeycomb-kit.jpg',
-    secondary_image_url: '/images/kraft-mailer.jpg',
+    image_url: '/images/kraft-courier-bags.jpg',
+    secondary_image_url: '/images/eco-honeycomb-kit.jpg',
     spec_material: '80–120 GSM High-Burst Virgin Kraft Paper',
     spec_dimensions: '280 × 380 + 80 mm Expandable Side Gusset',
     spec_strength: 'Tear-Strip Easy Open + Hot-Melt Tamper Seal',
@@ -774,7 +774,7 @@ const SEED_PRODUCTS = [
     full_desc:
       'Slimline 3-ply E-flute corrugated postal shipper optimized for folded apparel, books, flat electronics, and SaaS hardware kits. Reduces dimensional courier surcharge by up to 28%.',
     image_url: '/images/flat-mailer-box.jpg',
-    secondary_image_url: '/images/carton-d2c.jpg',
+    secondary_image_url: '/images/flat-mailer-open.jpg',
     spec_material: '3-Ply E-Flute Virgin Kraft (150 GSM)',
     spec_dimensions: '305 × 254 × 51 mm (12 × 10 × 2 in)',
     spec_strength: 'ECT 34 lb/in · Dual Side Dust Flaps',
@@ -801,8 +801,8 @@ const SEED_PRODUCTS = [
     short_desc: 'Serial-numbered tamper-proof 90μ pouch for banking, gold loans, and high-value dispatch.',
     full_desc:
       'High-security 90-micron multi-layer barrier satchel featuring dual sequential barcode numbering, writable signature panel, and VOID-revealing tamper tape for banks, jewellery, and legal transfers.',
-    image_url: '/images/poly-pouch.jpg',
-    secondary_image_url: '/images/security-envelopes.jpg',
+    image_url: '/images/security-envelopes.jpg',
+    secondary_image_url: '/images/white-courier-bag.jpg',
     spec_material: '90-Micron High-Security Co-Ex + VOID Tape',
     spec_dimensions: '229 × 165 mm + 25 mm lip (9 × 6.5 in)',
     spec_strength: 'Sequential Barcodes + Heat/Cold Tamper Alert',
@@ -829,8 +829,8 @@ const SEED_PRODUCTS = [
     short_desc: 'Embossed virgin polypropylene pallet strapping coil paired with heavy kraft corner boards.',
     full_desc:
       'Complete heavy-cargo pallet reinforcement bundle combining high-tensile 12 mm polypropylene strapping rolls, galvanized steel buckles, and L-profile laminated kraft edge protectors.',
-    image_url: '/images/forklift-pallet.jpg',
-    secondary_image_url: '/images/stretch-wrap.jpg',
+    image_url: '/images/pp-strapping-box.jpg',
+    secondary_image_url: '/images/pp-strapping-kit.jpg',
     spec_material: 'Virgin PP Strap (12 mm) + Laminated Kraft Angle',
     spec_dimensions: '1,500 m Strap Coil + 100 × 1m Edge Boards',
     spec_strength: 'Break Strength 145 kgf · Corner Crush Guard',
@@ -925,7 +925,7 @@ const SEED_HUBS = [
     active_trucks: 14,
     cutoff_time: '13:30 IST',
     service_zones: ['West Bengal', 'Odisha', 'Bihar', 'Assam', 'Jharkhand'],
-    image_url: '/images/freight-dock.jpg',
+    image_url: '/images/packing-line.jpg',
   },
 ];
 
@@ -1051,6 +1051,20 @@ export function initDatabase() {
         JSON.stringify(p.highlights)
       );
     }
+  } else {
+    const syncProductImgs = db.prepare(
+      'UPDATE products SET image_url = ?, secondary_image_url = ? WHERE id = ?'
+    );
+    db.exec('BEGIN');
+    try {
+      for (const p of SEED_PRODUCTS) {
+        syncProductImgs.run(p.image_url, p.secondary_image_url, p.id);
+      }
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
   }
 
   const hubCount = db.prepare('SELECT COUNT(*) as count FROM hubs').get();
@@ -1074,6 +1088,11 @@ export function initDatabase() {
         JSON.stringify(h.service_zones),
         h.image_url
       );
+    }
+  } else {
+    const syncHubImg = db.prepare('UPDATE hubs SET image_url = ? WHERE code = ?');
+    for (const h of SEED_HUBS) {
+      syncHubImg.run(h.image_url, h.code);
     }
   }
 
