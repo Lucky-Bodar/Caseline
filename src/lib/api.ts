@@ -11,9 +11,15 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     ...options,
   });
 
-  const data = await res.json().catch(() => ({}));
+  const contentType = res.headers.get('content-type') || '';
+  const data = contentType.includes('application/json')
+    ? await res.json().catch(() => ({}))
+    : {};
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Non-JSON response from API (${res.status})`);
   }
   return data as T;
 }

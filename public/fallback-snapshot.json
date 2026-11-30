@@ -1,0 +1,1434 @@
+{
+  "products": [
+    {
+      "id": "stp-ctn-5p-1612",
+      "sku": "CSL-CTN-5P16",
+      "name": "5-Ply Export Master Corrugated Carton",
+      "categoryId": "cartons",
+      "categoryName": "Heavy-Duty Cartons",
+      "shortDesc": "High-crush virgin kraft double-wall shipper built for interstate pallet stacking.",
+      "fullDesc": "Engineered with dual BC-flute architecture using 180 GSM virgin kraft outer liners and 150 GSM semi-chemical fluting. Designed for multi-tier palletized freight without corner collapse under humid transit conditions.",
+      "imageUrl": "/images/carton-5ply.jpg",
+      "secondaryImageUrl": "/images/carton-stack.jpg",
+      "specMaterial": "5-Ply Virgin Kraft (180/150 GSM)",
+      "specDimensions": "406 × 305 × 254 mm (16 × 12 × 10 in)",
+      "specStrength": "ECT 44 lb/in · Burst 19 kg/cm²",
+      "unitWeightGrams": 640,
+      "packMultiple": 50,
+      "palletCapacity": 600,
+      "leadTimeDays": 1,
+      "badge": "HEAVY FREIGHT",
+      "variants": [
+        "Natural Virgin Kraft",
+        "Bleached White Outer"
+      ],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Trial Bundle (100+)",
+          "unitPrice": 54
+        },
+        {
+          "minQty": 500,
+          "label": "Warehouse Lot (500+)",
+          "unitPrice": 46.5
+        },
+        {
+          "minQty": 2500,
+          "label": "Pallet Run (2,500+)",
+          "unitPrice": 39
+        },
+        {
+          "minQty": 10000,
+          "label": "FTL Contract (10,000+)",
+          "unitPrice": 33.5
+        }
+      ],
+      "highlights": [
+        "Moisture-resistant starch bond",
+        "Pre-creased fold lines",
+        "Pallet stack tested up to 380 kg"
+      ]
+    },
+    {
+      "id": "stp-ctn-d2c-1084",
+      "sku": "CSL-CTN-3P10",
+      "name": "3-Ply Quick-Lock D2C Mailer Carton",
+      "categoryId": "cartons",
+      "categoryName": "Heavy-Duty Cartons",
+      "shortDesc": "Tool-free self-locking die-cut dispatch box for electronics, cosmetics, and kits.",
+      "fullDesc": "Precision rotary die-cut E-flute corrugated mailer requiring zero outer strapping on lightweight parcels. Crisp front-tuck tabs lock securely for clean unboxing and rapid warehouse pack-station throughput.",
+      "imageUrl": "/images/carton-d2c.jpg",
+      "secondaryImageUrl": "/images/custom-box.jpg",
+      "specMaterial": "3-Ply E-Flute Kraft (150 GSM)",
+      "specDimensions": "254 × 203 × 102 mm (10 × 8 × 4 in)",
+      "specStrength": "ECT 32 lb/in · Die-Cut Lock",
+      "unitWeightGrams": 185,
+      "packMultiple": 100,
+      "palletCapacity": 1800,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [],
+      "tiers": [
+        {
+          "minQty": 200,
+          "label": "Starter Lot (200+)",
+          "unitPrice": 22
+        },
+        {
+          "minQty": 1000,
+          "label": "Fulfillment Tier (1,000+)",
+          "unitPrice": 18.4
+        },
+        {
+          "minQty": 5000,
+          "label": "Pallet Run (5,000+)",
+          "unitPrice": 15.2
+        },
+        {
+          "minQty": 20000,
+          "label": "Enterprise Contract (20,000+)",
+          "unitPrice": 12.9
+        }
+      ],
+      "highlights": [
+        "3-second assembly fold",
+        "100% curbside recyclable pulp",
+        "Clean smooth face for barcode labels"
+      ]
+    },
+    {
+      "id": "stp-ctn-hw-2016",
+      "sku": "CSL-CTN-7P20",
+      "name": "7-Ply Heavy Machinery & Auto-Part Crate Box",
+      "categoryId": "cartons",
+      "categoryName": "Heavy-Duty Cartons",
+      "shortDesc": "Triple-wall industrial container replacing wooden crates for 45+ kg payloads.",
+      "fullDesc": "Triple-flute AAC industrial board engineered for spare parts, fasteners, electrical assemblies, and heavy export consignments. Drastically cuts tare freight weight compared to timber crating.",
+      "imageUrl": "/images/carton-heavy.jpg",
+      "secondaryImageUrl": "/images/hero-warehouse.jpg",
+      "specMaterial": "7-Ply Triple-Wall Kraft (230 GSM)",
+      "specDimensions": "508 × 406 × 356 mm (20 × 16 × 14 in)",
+      "specStrength": "ECT 71 lb/in · Load 50 kg",
+      "unitWeightGrams": 1380,
+      "packMultiple": 25,
+      "palletCapacity": 250,
+      "leadTimeDays": 2,
+      "badge": "PALLET DEAL",
+      "variants": [],
+      "tiers": [
+        {
+          "minQty": 50,
+          "label": "Batch Lot (50+)",
+          "unitPrice": 142
+        },
+        {
+          "minQty": 250,
+          "label": "Dock Lot (250+)",
+          "unitPrice": 124
+        },
+        {
+          "minQty": 1000,
+          "label": "Pallet Run (1,000+)",
+          "unitPrice": 106
+        },
+        {
+          "minQty": 5000,
+          "label": "Factory Contract (5,000+)",
+          "unitPrice": 92
+        }
+      ],
+      "highlights": [
+        "ISPM-15 export exemption",
+        "Reinforced manufacturer stitch joint",
+        "Heavy compression safety margin"
+      ]
+    },
+    {
+      "id": "stp-ctn-part-1410",
+      "sku": "CSL-CTN-PRT14",
+      "name": "Flat-Pack Partitioned Bottle & Glassware Box",
+      "categoryId": "cartons",
+      "categoryName": "Heavy-Duty Cartons",
+      "shortDesc": "12-cell interlocking corrugated divider set inside a rigid 5-ply outer shell.",
+      "fullDesc": "Complete drop-tested shipping kit with pre-slotted internal grid dividers that isolate glass bottles, ceramic jars, or industrial vials during high-vibration surface linehaul.",
+      "imageUrl": "/images/carton-stack.jpg",
+      "secondaryImageUrl": "/images/carton-5ply.jpg",
+      "specMaterial": "5-Ply Outer + 3-Ply Grid Dividers",
+      "specDimensions": "356 × 266 × 280 mm (14 × 10.5 × 11 in)",
+      "specStrength": "12-Cell Shock Isolation · ECT 40",
+      "unitWeightGrams": 790,
+      "packMultiple": 50,
+      "palletCapacity": 450,
+      "leadTimeDays": 2,
+      "badge": "HIGH VELOCITY",
+      "variants": [],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Starter Lot (100+)",
+          "unitPrice": 78
+        },
+        {
+          "minQty": 500,
+          "label": "Warehouse Lot (500+)",
+          "unitPrice": 67.5
+        },
+        {
+          "minQty": 2000,
+          "label": "Pallet Run (2,000+)",
+          "unitPrice": 58
+        },
+        {
+          "minQty": 10000,
+          "label": "FTL Contract (10,000+)",
+          "unitPrice": 51
+        }
+      ],
+      "highlights": [
+        "Ships flat to save 70% rack space",
+        "Includes 12-cell cross dividers",
+        "ISTA-3A transit compliant"
+      ]
+    },
+    {
+      "id": "stp-mlr-coex-1216",
+      "sku": "CSL-MLR-CX65",
+      "name": "65-Micron White Co-Ex Tamper-Lock Courier Bag",
+      "categoryId": "mailers",
+      "categoryName": "Courier & Colour Bags",
+      "shortDesc": "3-layer opaque white/black LDPE courier mailer with destructive hot-melt security flap.",
+      "fullDesc": "Co-extruded crisp white outer surface and light-blocking carbon-black interior film. Any attempt to peel the hot-melt flap after sealing visibly stretches and voids the polymer edge.",
+      "imageUrl": "/images/courier-dispatch-hand.jpg",
+      "secondaryImageUrl": "/images/poly-mailer.jpg",
+      "specMaterial": "3-Layer Co-Ex Virgin LDPE (65 Micron)",
+      "specDimensions": "305 × 406 mm + 45 mm flap (12 × 16 in)",
+      "specStrength": "Destructive Hot-Melt Adhesive · Tear-Proof",
+      "unitWeightGrams": 16,
+      "packMultiple": 500,
+      "palletCapacity": 35000,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "With POD Jacket",
+        "Without POD Flap"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Carton Pack (500+)",
+          "unitPrice": 4.1
+        },
+        {
+          "minQty": 2500,
+          "label": "Dispatch Lot (2,500+)",
+          "unitPrice": 3.35
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 2.75
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 2.25
+        }
+      ],
+      "highlights": [
+        "Waterproof side-weld seams",
+        "Zero content visibility through black inner layer",
+        "Barcode & thermal label friendly matte top"
+      ]
+    },
+    {
+      "id": "stp-mlr-doc-1014",
+      "sku": "CSL-MLR-MKT70",
+      "name": "Marketplace-Ready QR & Document-Sleeve Courier Bag",
+      "categoryId": "mailers",
+      "categoryName": "Courier & Colour Bags",
+      "shortDesc": "70-micron marketplace courier satchel with QR serial grid and clear AWB pocket.",
+      "fullDesc": "Engineered for high-speed marketplace dispatch hubs (Amazon, Flipkart, Meesho, D2C 3PL). Features a crystal-clear 45μ front airwaybill pocket and high-contrast tamper-evident seal.",
+      "imageUrl": "/images/padded-mailer-alt.jpg",
+      "secondaryImageUrl": "/images/poly-pouch.jpg",
+      "specMaterial": "Virgin LDPE 70 Micron + Clear AWB Sleeve",
+      "specDimensions": "254 × 356 mm + 50 mm flap (10 × 14 in)",
+      "specStrength": "High-Shear Side Gusset Weld · QR Compliant",
+      "unitWeightGrams": 19,
+      "packMultiple": 500,
+      "palletCapacity": 30000,
+      "leadTimeDays": 1,
+      "badge": "MARKETPLACE SPEC",
+      "variants": [
+        "With POD & QR Grid",
+        "Opaque Clear-Pocket"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Carton Pack (500+)",
+          "unitPrice": 4.65
+        },
+        {
+          "minQty": 2500,
+          "label": "Dispatch Lot (2,500+)",
+          "unitPrice": 3.9
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 3.2
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 2.65
+        }
+      ],
+      "highlights": [
+        "Full A5 folded invoice sleeve",
+        "Scanner-ready matte surface",
+        "Tested up to 4.5 kg tensile pull"
+      ]
+    },
+    {
+      "id": "csl-mlr-clr-1014",
+      "sku": "CSL-MLR-CLR55",
+      "name": "55-Micron Colour Co-Ex Poly Courier Mailers",
+      "categoryId": "mailers",
+      "categoryName": "Courier & Colour Bags",
+      "shortDesc": "Vibrant solid-color tamper-proof poly mailers for instant SKU/brand color coding.",
+      "fullDesc": "Stand out on sorting belts and doorsteps with high-pigment 55-micron opaque polyethylene bags. Available across signature commercial colors with permanent destructive peel-and-seal adhesive.",
+      "imageUrl": "/images/color-courier-bags.jpg",
+      "secondaryImageUrl": "/images/poly-mailer.jpg",
+      "specMaterial": "Pigmented Co-Ex LDPE (55 Micron)",
+      "specDimensions": "254 × 356 mm + 45 mm flap (10 × 14 in)",
+      "specStrength": "Waterproof Heat-Sealed Edges · Opaque",
+      "unitWeightGrams": 14,
+      "packMultiple": 500,
+      "palletCapacity": 36000,
+      "leadTimeDays": 1,
+      "badge": "MULTI-SHADE",
+      "variants": [
+        "Coral Pink",
+        "Cobalt Blue",
+        "Amber Yellow",
+        "Matte Black",
+        "Emerald Green"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Shade Pack (500+)",
+          "unitPrice": 4.5
+        },
+        {
+          "minQty": 2500,
+          "label": "Hub Lot (2,500+)",
+          "unitPrice": 3.75
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 3.05
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 2.55
+        }
+      ],
+      "highlights": [
+        "High-opacity dye hides inner contents",
+        "Color-code warehouse zones or return tiers",
+        "Zero-split side weld construction"
+      ]
+    },
+    {
+      "id": "stp-mlr-bio-1013",
+      "sku": "CSL-MLR-BIO60",
+      "name": "PBAT Compostable Plant-Starch Poly Mailer",
+      "categoryId": "mailers",
+      "categoryName": "Courier & Colour Bags",
+      "shortDesc": "CPCB-compliant biodegradable courier bag crafted from cornstarch & PBAT resin.",
+      "fullDesc": "Zero conventional polyethylene. Engineered for sustainability-mandated D2C brands and enterprise retail chains requiring certified compostable dispatch bags.",
+      "imageUrl": "/images/garment-bio-bag.jpg",
+      "secondaryImageUrl": "/images/kraft-mailer.jpg",
+      "specMaterial": "PBAT + PLA Cornstarch Blend (60 Micron)",
+      "specDimensions": "260 × 330 mm + 45 mm flap (10 × 13 in)",
+      "specStrength": "ISO 17088 Compostable · Dual Peel Strip",
+      "unitWeightGrams": 18,
+      "packMultiple": 500,
+      "palletCapacity": 28000,
+      "leadTimeDays": 2,
+      "badge": "ECO GRADE",
+      "variants": [
+        "Botanical Print",
+        "Matte Charcoal",
+        "Sage Leaf"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Starter Pack (500+)",
+          "unitPrice": 7.9
+        },
+        {
+          "minQty": 2500,
+          "label": "Brand Lot (2,500+)",
+          "unitPrice": 6.6
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 5.45
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 4.6
+        }
+      ],
+      "highlights": [
+        "Dual peel strip for easy customer returns",
+        "Zero microplastic residue",
+        "Shelf life 12 months in cool dry storage"
+      ]
+    },
+    {
+      "id": "csl-pch-zip-68",
+      "sku": "CSL-PCH-ZIP50",
+      "name": "Transparent Grip-Seal Zip Lock Poly Bags",
+      "categoryId": "pouches",
+      "categoryName": "Zip Lock & Clear BOPP",
+      "shortDesc": "50-micron crystal-clear interlocking zip pouches for hardware, spares, and kits.",
+      "fullDesc": "High-clarity virgin LDPE zip-lock poly bags featuring an airtight press-to-close track. Protects small industrial fasteners, pharma sachets, cables, and accessories from moisture and dust.",
+      "imageUrl": "/images/ziplock-bags.jpg",
+      "secondaryImageUrl": "/images/clear-bopp-bags.jpg",
+      "specMaterial": "100% Virgin Clear LDPE (50 Micron)",
+      "specDimensions": "152 × 203 mm (6 × 8 in) + Grip Track",
+      "specStrength": "Airtight Single-Track Snap Zip",
+      "unitWeightGrams": 6,
+      "packMultiple": 1000,
+      "palletCapacity": 60000,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "4 × 6 in (Small Parts)",
+        "6 × 8 in (Standard)",
+        "9 × 12 in (Apparel/A4)"
+      ],
+      "tiers": [
+        {
+          "minQty": 1000,
+          "label": "Master Pack (1,000+)",
+          "unitPrice": 1.45
+        },
+        {
+          "minQty": 5000,
+          "label": "Bulk Lot (5,000+)",
+          "unitPrice": 1.15
+        },
+        {
+          "minQty": 20000,
+          "label": "Pallet Tier (20,000+)",
+          "unitPrice": 0.92
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 0.78
+        }
+      ],
+      "highlights": [
+        "Food & pharma-grade virgin resin",
+        "Reusable airtight moisture lock",
+        "Barcodes scan cleanly right through film"
+      ]
+    },
+    {
+      "id": "csl-pch-bopp-40",
+      "sku": "CSL-PCH-BOPP",
+      "name": "Crystal-Clear Self-Seal BOPP Apparel Pouches",
+      "categoryId": "pouches",
+      "categoryName": "Zip Lock & Clear BOPP",
+      "shortDesc": "High-gloss transparent BOPP bags with peel-and-seal adhesive flap & euro hang hole.",
+      "fullDesc": "Optical-grade 40-micron Biaxially Oriented Polypropylene (BOPP) bags giving folded shirts, textiles, stationery, and retail kits crisp showroom clarity while preventing shelf dust.",
+      "imageUrl": "/images/clear-bopp-bags.jpg",
+      "secondaryImageUrl": "/images/ziplock-bags.jpg",
+      "specMaterial": "High-Clarity BOPP Film (40 Micron)",
+      "specDimensions": "254 × 356 mm + 40 mm reseal flap (10 × 14 in)",
+      "specStrength": "Resealable Anti-Static Peel Strip",
+      "unitWeightGrams": 8,
+      "packMultiple": 1000,
+      "palletCapacity": 55000,
+      "leadTimeDays": 1,
+      "badge": "APPAREL SPEC",
+      "variants": [
+        "Resealable Flap",
+        "Euro Hang-Slot + Flap"
+      ],
+      "tiers": [
+        {
+          "minQty": 1000,
+          "label": "Pack of 1,000",
+          "unitPrice": 1.65
+        },
+        {
+          "minQty": 5000,
+          "label": "Garment Lot (5,000+)",
+          "unitPrice": 1.32
+        },
+        {
+          "minQty": 20000,
+          "label": "Pallet Tier (20,000+)",
+          "unitPrice": 1.08
+        },
+        {
+          "minQty": 50000,
+          "label": "Factory Contract (50,000+)",
+          "unitPrice": 0.9
+        }
+      ],
+      "highlights": [
+        "Ultra-gloss retail presentation clarity",
+        "Anti-static liner release strip",
+        "Precision-cut side seams"
+      ]
+    },
+    {
+      "id": "stp-mlr-zip-1215",
+      "sku": "CSL-PCH-FZ80",
+      "name": "Frosted EVA Resealable Garment Zip Sack",
+      "categoryId": "pouches",
+      "categoryName": "Zip Lock & Clear BOPP",
+      "shortDesc": "Matte-frosted slider zip inner bag with breather vent for apparel & footwear.",
+      "fullDesc": "Soft-touch 80-micron frosted CPE/EVA inner bag with smooth nylon zipper track and bottom air-escape pinhole so folded apparel stacks densely inside master cartons without ballooning.",
+      "imageUrl": "/images/custom-bags-tape.jpg",
+      "secondaryImageUrl": "/images/garment-bag.jpg",
+      "specMaterial": "80-Micron Matte Frosted CPE/EVA",
+      "specDimensions": "305 × 380 mm (12 × 15 in)",
+      "specStrength": "Reusable Slider Zip + 4 mm Air Vent",
+      "unitWeightGrams": 24,
+      "packMultiple": 500,
+      "palletCapacity": 24000,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "Matte Sage",
+        "Translucent Frosted",
+        "Matte Charcoal"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Case Pack (500+)",
+          "unitPrice": 7.4
+        },
+        {
+          "minQty": 2500,
+          "label": "Apparel Lot (2,500+)",
+          "unitPrice": 6.2
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 5.1
+        },
+        {
+          "minQty": 25000,
+          "label": "Factory Run (25,000+)",
+          "unitPrice": 4.35
+        }
+      ],
+      "highlights": [
+        "Anti-static dust protection",
+        "Bottom air-release pinhole",
+        "Supports custom 1-color brand print"
+      ]
+    },
+    {
+      "id": "csl-csh-bubmailer",
+      "sku": "CSL-CSH-BUBM",
+      "name": "Padded Bubble-Lined Poly Courier Bags",
+      "categoryId": "cushion",
+      "categoryName": "Bubble Bags & Void Fill",
+      "shortDesc": "Shock-absorbing air-bubble lined waterproof mailers for electronics, books, and cosmetics.",
+      "fullDesc": "Combines an outer puncture-resistant co-extruded poly shell with an internal 10 mm cushioning bubble lining and self-sealing flap—eliminating separate void-fill wrapping for small fragile SKUs.",
+      "imageUrl": "/images/bubble-courier.jpg",
+      "secondaryImageUrl": "/images/kraft-tape-eco.jpg",
+      "specMaterial": "Co-Ex Outer Film + 10 mm Bubble Liner",
+      "specDimensions": "203 × 279 mm + 45 mm flap (8 × 11 in)",
+      "specStrength": "360° Air Cushion + Hot-Melt Seal",
+      "unitWeightGrams": 28,
+      "packMultiple": 250,
+      "palletCapacity": 12000,
+      "leadTimeDays": 1,
+      "badge": "FRAGILE SPEC",
+      "variants": [
+        "Matte Obsidian Black",
+        "Pearl White",
+        "Kraft Outer Bubble"
+      ],
+      "tiers": [
+        {
+          "minQty": 250,
+          "label": "Starter Pack (250+)",
+          "unitPrice": 11.2
+        },
+        {
+          "minQty": 1000,
+          "label": "Fulfillment Lot (1,000+)",
+          "unitPrice": 9.4
+        },
+        {
+          "minQty": 5000,
+          "label": "Pallet Tier (5,000+)",
+          "unitPrice": 7.8
+        },
+        {
+          "minQty": 20000,
+          "label": "Contract Run (20,000+)",
+          "unitPrice": 6.6
+        }
+      ],
+      "highlights": [
+        "Cuts packing labor time by 45%",
+        "Waterproof sealed edges",
+        "Lightweight to lower volumetric courier slab"
+      ]
+    },
+    {
+      "id": "stp-csh-bub-100",
+      "sku": "CSL-CSH-AIR100",
+      "name": "Industrial Dual-Layer Air-Cell Bubble Roll",
+      "categoryId": "cushion",
+      "categoryName": "Bubble Bags & Void Fill",
+      "shortDesc": "100-meter wide-format 10 mm air-bubble wrap roll for fragile linehaul protection.",
+      "fullDesc": "Barrier-coated dual-layer LDPE film retains internal air pressure significantly longer than single-film rolls. Ideal for wrapping circuit boards, glassware, automotive trim, and export equipment.",
+      "imageUrl": "/images/bubble-roll.jpg",
+      "secondaryImageUrl": "/images/stretch-wrap.jpg",
+      "specMaterial": "Dual-Film Barrier LDPE (45 GSM)",
+      "specDimensions": "1,000 mm × 100 m Roll (10 mm cell)",
+      "specStrength": "Air-Retention Barrier · Non-Abrasive",
+      "unitWeightGrams": 4500,
+      "packMultiple": 2,
+      "palletCapacity": 24,
+      "leadTimeDays": 1,
+      "badge": "HEAVY FREIGHT",
+      "variants": [
+        "1m × 100m Clear Roll",
+        "Anti-Static Pink Roll"
+      ],
+      "tiers": [
+        {
+          "minQty": 4,
+          "label": "Pack of 4 Rolls",
+          "unitPrice": 980
+        },
+        {
+          "minQty": 16,
+          "label": "Rack Lot (16+ Rolls)",
+          "unitPrice": 860
+        },
+        {
+          "minQty": 48,
+          "label": "Pallet Tier (48+ Rolls)",
+          "unitPrice": 745
+        },
+        {
+          "minQty": 150,
+          "label": "FTL Bulk (150+ Rolls)",
+          "unitPrice": 660
+        }
+      ],
+      "highlights": [
+        "100% virgin clear resin",
+        "Zero surface scratching on chrome/glass",
+        "Perforated dispenser compatibility"
+      ]
+    },
+    {
+      "id": "stp-csh-hny-250",
+      "sku": "CSL-CSH-HNY250",
+      "name": "Die-Cut Honeycomb Kraft Cushioning Roll",
+      "categoryId": "cushion",
+      "categoryName": "Bubble Bags & Void Fill",
+      "shortDesc": "Plastic-free expandable 80 GSM kraft paper honeycomb wrap that self-interlocks.",
+      "fullDesc": "Expands 1.6× on tension into a 3D hexagonal shock-absorbing lattice. Interlocking paper cells eliminate the need for tape during inner wrapping and replace plastic bubble wrap in eco-conscious hubs.",
+      "imageUrl": "/images/packing-station.jpg",
+      "secondaryImageUrl": "/images/strapping-pallet.jpg",
+      "specMaterial": "80 GSM Virgin Unbleached Kraft",
+      "specDimensions": "500 mm × 250 m Roll (Expands to 400 m)",
+      "specStrength": "Self-Interlocking 3D Hex Grid",
+      "unitWeightGrams": 10200,
+      "packMultiple": 2,
+      "palletCapacity": 30,
+      "leadTimeDays": 1,
+      "badge": "ECO GRADE",
+      "variants": [
+        "Natural Brown Kraft",
+        "Bleached White Kraft"
+      ],
+      "tiers": [
+        {
+          "minQty": 2,
+          "label": "Trial Pair (2+ Rolls)",
+          "unitPrice": 1640
+        },
+        {
+          "minQty": 10,
+          "label": "Warehouse Lot (10+ Rolls)",
+          "unitPrice": 1420
+        },
+        {
+          "minQty": 30,
+          "label": "Pallet Tier (30+ Rolls)",
+          "unitPrice": 1210
+        },
+        {
+          "minQty": 100,
+          "label": "Enterprise Contract (100+)",
+          "unitPrice": 1050
+        }
+      ],
+      "highlights": [
+        "Expands 60% on pull tension",
+        "Zero tape needed around wrapped item",
+        "FSC-certified unbleached kraft fiber"
+      ]
+    },
+    {
+      "id": "stp-sec-str-23",
+      "sku": "CSL-SEC-ST23",
+      "name": "23-Micron Cast Machine-Grade Pallet Stretch Film",
+      "categoryId": "securing",
+      "categoryName": "Tape, Film & Bulk Sacks",
+      "shortDesc": "High-elongation 300% pre-stretch cling film for locking pallets onto freight decks.",
+      "fullDesc": "5-layer cast LLDPE pallet wrap engineered for silent unwind, sharp puncture resistance around carton corners, and relentless load-holding tension across 1,500 km highway transfers.",
+      "imageUrl": "/images/stretch-wrap.jpg",
+      "secondaryImageUrl": "/images/forklift-pallet.jpg",
+      "specMaterial": "5-Layer Cast LLDPE (23 Micron)",
+      "specDimensions": "500 mm Width × 3.2 kg Net Film Core",
+      "specStrength": "300% Elongation · High Puncture Resistance",
+      "unitWeightGrams": 3500,
+      "packMultiple": 6,
+      "palletCapacity": 180,
+      "leadTimeDays": 1,
+      "badge": "PALLET DEAL",
+      "variants": [
+        "Clear Machine Grade",
+        "Black Security Opaque"
+      ],
+      "tiers": [
+        {
+          "minQty": 6,
+          "label": "Case of 6 Rolls",
+          "unitPrice": 435
+        },
+        {
+          "minQty": 30,
+          "label": "Dock Lot (30+ Rolls)",
+          "unitPrice": 388
+        },
+        {
+          "minQty": 120,
+          "label": "Pallet Tier (120+ Rolls)",
+          "unitPrice": 342
+        },
+        {
+          "minQty": 360,
+          "label": "FTL Bulk (360+ Rolls)",
+          "unitPrice": 305
+        }
+      ],
+      "highlights": [
+        "Crystal clear barcode scanning through wrap",
+        "Zero residue release",
+        "Fits manual & semi-auto turntable dispensers"
+      ]
+    },
+    {
+      "id": "stp-sec-tap-48",
+      "sku": "CSL-SEC-TP48",
+      "name": "48 mm High-Tack Acrylic Carton Sealing Tape",
+      "categoryId": "securing",
+      "categoryName": "Tape, Film & Bulk Sacks",
+      "shortDesc": "46-micron BOPP industrial carton tape engineered for dusty warehouse environments.",
+      "fullDesc": "Solvent-free high-shear acrylic emulsion adhesive on 28-micron BOPP backing. Maintains aggressive tack on recycled corrugated liners even across cold-chain and summer truck interiors.",
+      "imageUrl": "/images/tape-roll.jpg",
+      "secondaryImageUrl": "/images/carton-5ply.jpg",
+      "specMaterial": "46-Micron BOPP + High-Shear Acrylic",
+      "specDimensions": "48 mm × 100 m (Long Yardage Industrial Roll)",
+      "specStrength": "Peel Adhesion > 6.5 N/25mm · Temp -10°C to 55°C",
+      "unitWeightGrams": 210,
+      "packMultiple": 36,
+      "palletCapacity": 2880,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "Crystal Clear",
+        "Brown Kraft Tan",
+        "Fragile Printed"
+      ],
+      "tiers": [
+        {
+          "minQty": 36,
+          "label": "Master Case (36 Rolls)",
+          "unitPrice": 49
+        },
+        {
+          "minQty": 144,
+          "label": "4 Cases (144 Rolls)",
+          "unitPrice": 42.5
+        },
+        {
+          "minQty": 720,
+          "label": "20 Cases (720 Rolls)",
+          "unitPrice": 36.8
+        },
+        {
+          "minQty": 2880,
+          "label": "Pallet Tier (2,880+ Rolls)",
+          "unitPrice": 31.5
+        }
+      ],
+      "highlights": [
+        "100m long-run rolls cut changeovers by 35%",
+        "Zero yellowing over 24 months",
+        "Available in Clear, Tan, or Custom Print"
+      ]
+    },
+    {
+      "id": "csl-sec-wvn-50",
+      "sku": "CSL-SEC-WVN50",
+      "name": "50 kg Heavy-Duty Bulk Cargo & Woven Transit Sacks",
+      "categoryId": "securing",
+      "categoryName": "Tape, Film & Bulk Sacks",
+      "shortDesc": "Cross-woven polypropylene & burlap-grade bulk consolidation sacks for 50 kg loads.",
+      "fullDesc": "High-denier double-stitched transit sacks (HDPE woven / jute-composite) built for bundling multi-parcel courier dispatches, industrial hardware, grains, and bulk warehouse consolidation.",
+      "imageUrl": "/images/woven-hdpe-sack.jpg",
+      "secondaryImageUrl": "/images/hero-warehouse.jpg",
+      "specMaterial": "110 GSM Woven Polypropylene / Heavy Jute",
+      "specDimensions": "610 × 965 mm (24 × 38 in) · 50 kg Rated",
+      "specStrength": "Double Chain-Stitched Bottom · UV Stabilized",
+      "unitWeightGrams": 135,
+      "packMultiple": 100,
+      "palletCapacity": 5000,
+      "leadTimeDays": 1,
+      "badge": "HEAVY FREIGHT",
+      "variants": [
+        "White HDPE Woven",
+        "Heavy Natural Jute"
+      ],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Bale Pack (100+)",
+          "unitPrice": 24.5
+        },
+        {
+          "minQty": 500,
+          "label": "Dispatch Lot (500+)",
+          "unitPrice": 20.8
+        },
+        {
+          "minQty": 2500,
+          "label": "Pallet Run (2,500+)",
+          "unitPrice": 17.4
+        },
+        {
+          "minQty": 10000,
+          "label": "Contract Bale (10,000+)",
+          "unitPrice": 15.2
+        }
+      ],
+      "highlights": [
+        "Tear-resistant cross-weave mesh",
+        "Fits standard courier hub consolidation frames",
+        "Tie-cord or heat-cut top mouth"
+      ]
+    },
+    {
+      "id": "csl-lbl-a4-4cut",
+      "sku": "CSL-LBL-A4S4",
+      "name": "4-Cut A4 Sticky Marketplace Shipping Label Sheets",
+      "categoryId": "labels",
+      "categoryName": "A4 Sheets & Thermal Labels",
+      "shortDesc": "Laser & inkjet printable self-adhesive A4 sheets pre-die-cut into 4 parcel labels.",
+      "fullDesc": "Matte 80 GSM smudge-free face stock laminated on silicone-coated release liner. Precision 4-cut kissing perforations allow rapid peeling for Easyship, marketplace AWB, and warehouse bin labeling.",
+      "imageUrl": "/images/a4-label-sheets.jpg",
+      "secondaryImageUrl": "/images/ups-labels.jpg",
+      "specMaterial": "80 GSM Matte Chromo + High-Tack Acrylic",
+      "specDimensions": "210 × 297 mm A4 (4 × 105 × 148.5 mm Labels)",
+      "specStrength": "Jam-Free Laser/Inkjet · Strong Carton Bond",
+      "unitWeightGrams": 12,
+      "packMultiple": 500,
+      "palletCapacity": 40000,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "4-Cut A4 (4 Labels/Sheet)",
+        "Full A4 Uncut FBA Sheet",
+        "2-Cut A4 Half Sheet"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Ream Box (500 Sheets)",
+          "unitPrice": 3.4
+        },
+        {
+          "minQty": 2500,
+          "label": "Hub Pack (2,500 Sheets)",
+          "unitPrice": 2.85
+        },
+        {
+          "minQty": 10000,
+          "label": "Pallet Tier (10,000+)",
+          "unitPrice": 2.35
+        },
+        {
+          "minQty": 25000,
+          "label": "Contract Run (25,000+)",
+          "unitPrice": 1.98
+        }
+      ],
+      "highlights": [
+        "Zero printer roller adhesive ooze",
+        "Instant dry matte barcode ink hold",
+        "Works on corrugated & poly mailer surfaces"
+      ]
+    },
+    {
+      "id": "stp-lbl-thrm-46",
+      "sku": "CSL-LBL-DT46",
+      "name": "4 × 6 in Direct Thermal Logistics Barcode Roll",
+      "categoryId": "labels",
+      "categoryName": "A4 Sheets & Thermal Labels",
+      "shortDesc": "Perforated waterproof thermal shipping stickers for Zebra, TSC, and thermal printers.",
+      "fullDesc": "Top-coated direct thermal stock that resists scuffing, humidity, and oil smudges in transit hubs. High-contrast crisp barcode density ensures 99.9% first-pass conveyor scanner read rates.",
+      "imageUrl": "/images/label-printer-roll.jpg",
+      "secondaryImageUrl": "/images/thermal-label.jpg",
+      "specMaterial": "75 GSM Top-Coated Direct Thermal + Hot-Melt",
+      "specDimensions": "101.6 × 152.4 mm (4 × 6 in) · 1,000 Labels/Roll",
+      "specStrength": "Permanent Rubber-Based Adhesive · Scuff Shield",
+      "unitWeightGrams": 1120,
+      "packMultiple": 10,
+      "palletCapacity": 600,
+      "leadTimeDays": 1,
+      "badge": "HIGH VELOCITY",
+      "variants": [
+        "1,000 Labels/Roll (3\" Core)",
+        "500 Labels/Roll (1\" Core)"
+      ],
+      "tiers": [
+        {
+          "minQty": 10,
+          "label": "Case of 10 Rolls (10k labels)",
+          "unitPrice": 315
+        },
+        {
+          "minQty": 50,
+          "label": "Fulfillment Lot (50 Rolls)",
+          "unitPrice": 278
+        },
+        {
+          "minQty": 200,
+          "label": "Hub Tier (200 Rolls)",
+          "unitPrice": 242
+        },
+        {
+          "minQty": 600,
+          "label": "Pallet Contract (600+ Rolls)",
+          "unitPrice": 210
+        }
+      ],
+      "highlights": [
+        "BPA-free thermal topcoat",
+        "Perforated between every label",
+        "3-inch industrial core compatible"
+      ]
+    },
+    {
+      "id": "csl-cst-bag-tape",
+      "sku": "CSL-CST-BAGTAP",
+      "name": "Custom Branded Poly Mailers & Logo-Printed Tapes",
+      "categoryId": "custom",
+      "categoryName": "Custom & Marketplace Kits",
+      "shortDesc": "Custom flexo-printed courier bags paired with logo-branded BOPP sealing tape rolls.",
+      "fullDesc": "Build unmistakable unboxing authority and prevent transit pilferage with matching custom-printed poly mailers and branded tamper-evident packing tapes printed in up to 4 Pantone colors.",
+      "imageUrl": "/images/white-courier-bag.jpg",
+      "secondaryImageUrl": "/images/custom-box.jpg",
+      "specMaterial": "65μ Co-Ex Poly + 48μ Branded BOPP Tape",
+      "specDimensions": "Custom Bag (10×14 / 12×16) + 48mm × 65m Tape",
+      "specStrength": "High-Gloss Rotogravure / Flexo Ink Lock",
+      "unitWeightGrams": 22,
+      "packMultiple": 500,
+      "palletCapacity": 25000,
+      "leadTimeDays": 6,
+      "badge": "CUSTOM READY",
+      "variants": [
+        "1-Color Logo Print",
+        "2-Color Brand Combo",
+        "Full Bleed Custom"
+      ],
+      "tiers": [
+        {
+          "minQty": 1000,
+          "label": "Brand Launch (1,000+)",
+          "unitPrice": 6.8
+        },
+        {
+          "minQty": 5000,
+          "label": "Growth Run (5,000+)",
+          "unitPrice": 5.4
+        },
+        {
+          "minQty": 15000,
+          "label": "Enterprise Tier (15,000+)",
+          "unitPrice": 4.35
+        },
+        {
+          "minQty": 50000,
+          "label": "Contract Run (50,000+)",
+          "unitPrice": 3.6
+        }
+      ],
+      "highlights": [
+        "Free digital artwork & cylinder setup preview",
+        "Anti-tamper branded tape stops box re-taping",
+        "Moisture-proof ink curing"
+      ]
+    },
+    {
+      "id": "csl-cst-mkt-pack",
+      "sku": "CSL-CST-MKTPK",
+      "name": "Marketplace Seller Master Dispatch Pack (Boxes + Pouches)",
+      "categoryId": "custom",
+      "categoryName": "Custom & Marketplace Kits",
+      "shortDesc": "All-in-one fulfillment pack combining marketplace cartons, courier bags, and AWB tapes.",
+      "fullDesc": "Designed for Amazon FBA, Flipkart, and multi-channel D2C sellers who want pre-balanced bulk replenishment of corrugated shippers, document-sleeve poly bags, and high-tack tapes in one SKU.",
+      "imageUrl": "/images/marketplace-pack.jpg",
+      "secondaryImageUrl": "/images/hero-warehouse.jpg",
+      "specMaterial": "3-Ply Kraft Boxes + 65μ Bags + 48mm Tape",
+      "specDimensions": "Multi-SKU Balanced Replenishment Lot",
+      "specStrength": "Marketplace Drop & Dimension Compliant",
+      "unitWeightGrams": 240,
+      "packMultiple": 100,
+      "palletCapacity": 1500,
+      "leadTimeDays": 1,
+      "badge": "SELLER BUNDLE",
+      "variants": [
+        "FBA Apparel & Accessories Mix",
+        "General D2C Box + Bag Mix"
+      ],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Starter Seller Kit (100)",
+          "unitPrice": 29.5
+        },
+        {
+          "minQty": 500,
+          "label": "Growth Kit (500)",
+          "unitPrice": 24.8
+        },
+        {
+          "minQty": 2000,
+          "label": "Warehouse Lot (2,000)",
+          "unitPrice": 20.9
+        },
+        {
+          "minQty": 5000,
+          "label": "Hub Contract (5,000+)",
+          "unitPrice": 18.2
+        }
+      ],
+      "highlights": [
+        "Matches major Indian marketplace dimension slabs",
+        "Zero guesswork ratio across boxes & mailers",
+        "Ships palletized with single GST invoice"
+      ]
+    },
+    {
+      "id": "csl-cst-paper-bag",
+      "sku": "CSL-CST-PAPER",
+      "name": "Gusseted Eco Kraft Paper Courier Bags (80 GSM)",
+      "categoryId": "custom",
+      "categoryName": "Custom & Marketplace Kits",
+      "shortDesc": "100% recyclable side-gusset kraft paper mailer bags with peel-seal tamper flap.",
+      "fullDesc": "Heavy-duty unbleached and bleached virgin kraft paper shipping bags built to replace plastic mailers for apparel, books, footwear boxes, and sustainable enterprise shipping.",
+      "imageUrl": "/images/eco-honeycomb-kit.jpg",
+      "secondaryImageUrl": "/images/kraft-mailer.jpg",
+      "specMaterial": "80–120 GSM High-Burst Virgin Kraft Paper",
+      "specDimensions": "280 × 380 + 80 mm Expandable Side Gusset",
+      "specStrength": "Tear-Strip Easy Open + Hot-Melt Tamper Seal",
+      "unitWeightGrams": 42,
+      "packMultiple": 250,
+      "palletCapacity": 12000,
+      "leadTimeDays": 2,
+      "badge": "ECO GRADE",
+      "variants": [
+        "Natural Brown Kraft",
+        "Bleached Crisp White"
+      ],
+      "tiers": [
+        {
+          "minQty": 250,
+          "label": "Carton Pack (250+)",
+          "unitPrice": 11.8
+        },
+        {
+          "minQty": 1000,
+          "label": "Brand Lot (1,000+)",
+          "unitPrice": 9.6
+        },
+        {
+          "minQty": 5000,
+          "label": "Pallet Tier (5,000+)",
+          "unitPrice": 7.9
+        },
+        {
+          "minQty": 20000,
+          "label": "Contract Run (20,000+)",
+          "unitPrice": 6.7
+        }
+      ],
+      "highlights": [
+        "Expandable bottom/side gusset fits shoe boxes",
+        "Curbside paper-stream recyclable",
+        "Printable with eco soy inks"
+      ]
+    },
+    {
+      "id": "stp-cst-box-litho",
+      "sku": "CSL-CST-LITHO",
+      "name": "Custom Litho-Printed Branded Master Cartons",
+      "categoryId": "custom",
+      "categoryName": "Custom & Marketplace Kits",
+      "shortDesc": "Bespoke CMYK + Pantone corporate branded cartons with custom internal fitments.",
+      "fullDesc": "Turn every pallet and parcel into high-impact brand hardware. Full-bleed flexo or offset litho-laminated outer printing with optional matte/UV varnish and custom foam or corrugated inserts.",
+      "imageUrl": "/images/custom-box.jpg",
+      "secondaryImageUrl": "/images/custom-drawer-box.jpg",
+      "specMaterial": "Custom 3-Ply / 5-Ply Kraft or Duplex Board",
+      "specDimensions": "Made-to-CAD (Min 100 mm to 900 mm)",
+      "specStrength": "Custom ECT Rating + Pantone Color Match",
+      "unitWeightGrams": 340,
+      "packMultiple": 500,
+      "palletCapacity": 1200,
+      "leadTimeDays": 7,
+      "badge": "CUSTOM READY",
+      "variants": [
+        "2-Color Flexo Kraft",
+        "Full CMYK Litho Matte"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Pilot Brand Run (500+)",
+          "unitPrice": 36
+        },
+        {
+          "minQty": 2500,
+          "label": "Scale Production (2,500+)",
+          "unitPrice": 28.5
+        },
+        {
+          "minQty": 10000,
+          "label": "Enterprise Run (10,000+)",
+          "unitPrice": 23
+        },
+        {
+          "minQty": 25000,
+          "label": "Annual Contract (25,000+)",
+          "unitPrice": 19.4
+        }
+      ],
+      "highlights": [
+        "Free CAD structural dieline engineering",
+        "Digital wet-proof sample in 72h",
+        "Inside + outside print capable"
+      ]
+    },
+    {
+      "id": "csl-ctn-flat-1210",
+      "sku": "CSL-CTN-FLAT",
+      "name": "Slim Postal & Apparel Flat Mailer Box (12×10×2 in)",
+      "categoryId": "cartons",
+      "categoryName": "Heavy-Duty Cartons",
+      "shortDesc": "Low-profile crush-resistant postal box cutting courier volumetric weight.",
+      "fullDesc": "Slimline 3-ply E-flute corrugated postal shipper optimized for folded apparel, books, flat electronics, and SaaS hardware kits. Reduces dimensional courier surcharge by up to 28%.",
+      "imageUrl": "/images/flat-mailer-box.jpg",
+      "secondaryImageUrl": "/images/carton-d2c.jpg",
+      "specMaterial": "3-Ply E-Flute Virgin Kraft (150 GSM)",
+      "specDimensions": "305 × 254 × 51 mm (12 × 10 × 2 in)",
+      "specStrength": "ECT 34 lb/in · Dual Side Dust Flaps",
+      "unitWeightGrams": 145,
+      "packMultiple": 100,
+      "palletCapacity": 2400,
+      "leadTimeDays": 1,
+      "badge": "SLIM VOLUMETRIC",
+      "variants": [
+        "Natural Brown Kraft",
+        "Matte White"
+      ],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Starter Lot (100+)",
+          "unitPrice": 19.8
+        },
+        {
+          "minQty": 500,
+          "label": "Fulfillment Pack (500+)",
+          "unitPrice": 16.5
+        },
+        {
+          "minQty": 2500,
+          "label": "Pallet Run (2,500+)",
+          "unitPrice": 13.8
+        },
+        {
+          "minQty": 10000,
+          "label": "FTL Contract (10,000+)",
+          "unitPrice": 11.4
+        }
+      ],
+      "highlights": [
+        "Cuts volumetric courier slab cost",
+        "Flat-packed bundles save rack height",
+        "Self-locking front tuck tab"
+      ]
+    },
+    {
+      "id": "csl-mlr-sec-96",
+      "sku": "CSL-MLR-GOLD",
+      "name": "Tamper-Evident Security & Bank Asset Envelopes",
+      "categoryId": "mailers",
+      "categoryName": "Courier & Colour Bags",
+      "shortDesc": "Serial-numbered tamper-proof 90μ pouch for banking, gold loans, and high-value dispatch.",
+      "fullDesc": "High-security 90-micron multi-layer barrier satchel featuring dual sequential barcode numbering, writable signature panel, and VOID-revealing tamper tape for banks, jewellery, and legal transfers.",
+      "imageUrl": "/images/poly-pouch.jpg",
+      "secondaryImageUrl": "/images/security-envelopes.jpg",
+      "specMaterial": "90-Micron High-Security Co-Ex + VOID Tape",
+      "specDimensions": "229 × 165 mm + 25 mm lip (9 × 6.5 in)",
+      "specStrength": "Sequential Barcodes + Heat/Cold Tamper Alert",
+      "unitWeightGrams": 15,
+      "packMultiple": 500,
+      "palletCapacity": 40000,
+      "leadTimeDays": 1,
+      "badge": "SECURITY SPEC",
+      "variants": [
+        "Generic Bank Gold Pouch",
+        "Sequential Numbered White",
+        "Custom Institution Print"
+      ],
+      "tiers": [
+        {
+          "minQty": 500,
+          "label": "Vault Pack (500+)",
+          "unitPrice": 6.4
+        },
+        {
+          "minQty": 2500,
+          "label": "Branch Lot (2,500+)",
+          "unitPrice": 5.2
+        },
+        {
+          "minQty": 10000,
+          "label": "Regional Tier (10,000+)",
+          "unitPrice": 4.3
+        },
+        {
+          "minQty": 50000,
+          "label": "Institution Run (50,000+)",
+          "unitPrice": 3.65
+        }
+      ],
+      "highlights": [
+        "Tamper-evident VOID release strip",
+        "Matching tear-off audit stub",
+        "Tear & puncture resistant weld"
+      ]
+    },
+    {
+      "id": "csl-sec-edge-strp",
+      "sku": "CSL-SEC-STRP",
+      "name": "12 mm PP Pallet Strapping Band & Edge Protector Kit",
+      "categoryId": "securing",
+      "categoryName": "Tape, Film & Bulk Sacks",
+      "shortDesc": "Embossed virgin polypropylene pallet strapping coil paired with heavy kraft corner boards.",
+      "fullDesc": "Complete heavy-cargo pallet reinforcement bundle combining high-tensile 12 mm polypropylene strapping rolls, galvanized steel buckles, and L-profile laminated kraft edge protectors.",
+      "imageUrl": "/images/forklift-pallet.jpg",
+      "secondaryImageUrl": "/images/stretch-wrap.jpg",
+      "specMaterial": "Virgin PP Strap (12 mm) + Laminated Kraft Angle",
+      "specDimensions": "1,500 m Strap Coil + 100 × 1m Edge Boards",
+      "specStrength": "Break Strength 145 kgf · Corner Crush Guard",
+      "unitWeightGrams": 8400,
+      "packMultiple": 2,
+      "palletCapacity": 32,
+      "leadTimeDays": 1,
+      "badge": "HEAVY FREIGHT",
+      "variants": [
+        "12 mm Machine Grade Kit",
+        "15 mm Extra-Heavy Kit"
+      ],
+      "tiers": [
+        {
+          "minQty": 2,
+          "label": "Dock Pack (2 Kits)",
+          "unitPrice": 1850
+        },
+        {
+          "minQty": 8,
+          "label": "Warehouse Lot (8 Kits)",
+          "unitPrice": 1620
+        },
+        {
+          "minQty": 24,
+          "label": "Pallet Tier (24 Kits)",
+          "unitPrice": 1390
+        },
+        {
+          "minQty": 60,
+          "label": "FTL Contract (60+ Kits)",
+          "unitPrice": 1210
+        }
+      ],
+      "highlights": [
+        "Prevents strap bite on carton corners",
+        "High weld-seal & buckle grip",
+        "Ideal for export & heavy appliance pallets"
+      ]
+    },
+    {
+      "id": "csl-cst-designer-env",
+      "sku": "CSL-CST-ENV25",
+      "name": "Custom Patterned Boutique Rigid Mailer Envelopes",
+      "categoryId": "custom",
+      "categoryName": "Custom & Marketplace Kits",
+      "shortDesc": "Heavy 350 GSM FSC paperboard flat mailers with full-bleed custom patterns & tear strip.",
+      "fullDesc": "Bend-resistant rigid paperboard envelopes printed in vibrant custom graphics with integrated peel-and-seal flap and perforated rip-strip—built for lifestyle D2C brands, prints, and luxury retail.",
+      "imageUrl": "/images/colored-mailers-alt.jpg",
+      "secondaryImageUrl": "/images/custom-drawer-box.jpg",
+      "specMaterial": "350 GSM Rigid Virgin Kraft Paperboard",
+      "specDimensions": "240 × 320 mm (C4 / Document Flat)",
+      "specStrength": "Bend-Resistant + Perforated Tear Strip",
+      "unitWeightGrams": 58,
+      "packMultiple": 250,
+      "palletCapacity": 9000,
+      "leadTimeDays": 4,
+      "badge": "CUSTOM READY",
+      "variants": [
+        "Terrazzo Patterned Mix",
+        "Matte Obsidian Solid",
+        "Custom Branded Print"
+      ],
+      "tiers": [
+        {
+          "minQty": 250,
+          "label": "Boutique Lot (250+)",
+          "unitPrice": 14.5
+        },
+        {
+          "minQty": 1000,
+          "label": "Brand Tier (1,000+)",
+          "unitPrice": 11.8
+        },
+        {
+          "minQty": 5000,
+          "label": "Pallet Run (5,000+)",
+          "unitPrice": 9.6
+        },
+        {
+          "minQty": 20000,
+          "label": "Enterprise Contract (20,000+)",
+          "unitPrice": 8.1
+        }
+      ],
+      "highlights": [
+        "Protects prints, apparel & certificates flat",
+        "Zero plastic film lamination option",
+        "Crisp tear-strip unboxing"
+      ]
+    }
+  ],
+  "hubs": [
+    {
+      "code": "BOM-HUB-01",
+      "city": "Navi Mumbai (West HQ)",
+      "facilityName": "Taloja MIDC Automated Cross-Dock",
+      "corridor": "Mumbai – Pune – Ahmedabad – Surat Industrial Belt",
+      "dispatchSla": "Same-Day Dock Gateout (Order before 14:00 IST)",
+      "dailyPalletCapacity": 420,
+      "activeTrucks": 28,
+      "cutoffTime": "14:00 IST",
+      "serviceZones": [
+        "Maharashtra",
+        "Gujarat",
+        "Goa",
+        "Madhya Pradesh"
+      ],
+      "imageUrl": "/images/hero-warehouse.jpg"
+    },
+    {
+      "code": "DEL-HUB-02",
+      "city": "Gurugram NCR (North Hub)",
+      "facilityName": "Bilaspur NH-48 Pallet Terminal",
+      "corridor": "Delhi NCR – Manesar – Jaipur – Chandigarh Corridor",
+      "dispatchSla": "24h Trunk Dispatch · Express FTL Bay",
+      "dailyPalletCapacity": 380,
+      "activeTrucks": 24,
+      "cutoffTime": "16:00 IST",
+      "serviceZones": [
+        "Delhi NCR",
+        "Haryana",
+        "Punjab",
+        "Rajasthan",
+        "UP"
+      ],
+      "imageUrl": "/images/forklift-pallet.jpg"
+    },
+    {
+      "code": "BLR-HUB-03",
+      "city": "Bengaluru (South Hub)",
+      "facilityName": "Nelamangala Freight Consolidation Park",
+      "corridor": "Bengaluru – Hosur – Chennai – Hyderabad Grid",
+      "dispatchSla": "24–36h Interstate Surface Linehaul",
+      "dailyPalletCapacity": 310,
+      "activeTrucks": 19,
+      "cutoffTime": "15:30 IST",
+      "serviceZones": [
+        "Karnataka",
+        "Tamil Nadu",
+        "Telangana",
+        "Kerala"
+      ],
+      "imageUrl": "/images/freight-dock.jpg"
+    },
+    {
+      "code": "CCU-HUB-04",
+      "city": "Kolkata (East Hub)",
+      "facilityName": "Dankuni NH-19 Logistics Node",
+      "corridor": "Kolkata – Bhubaneswar – Patna – Guwahati Trunk",
+      "dispatchSla": "48h East Corridor Transfer",
+      "dailyPalletCapacity": 210,
+      "activeTrucks": 14,
+      "cutoffTime": "13:30 IST",
+      "serviceZones": [
+        "West Bengal",
+        "Odisha",
+        "Bihar",
+        "Assam",
+        "Jharkhand"
+      ],
+      "imageUrl": "/images/freight-dock.jpg"
+    }
+  ],
+  "stats": {
+    "totalUnitsShipped": 4845000,
+    "activeCorporateClients": 642,
+    "dispatchHubs": 4
+  }
+}

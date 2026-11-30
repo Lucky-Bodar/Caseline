@@ -136,13 +136,52 @@ export function App() {
   };
 
   useEffect(() => {
-    Promise.all([api.getProducts(), api.getHubs(), api.listOrders()])
-      .then(([prodRes, hubRes, ordRes]) => {
-        setProducts(prodRes.products);
-        setStats(prodRes.stats);
-        setHubs(hubRes.hubs);
-        setOrders(ordRes.orders);
-        if (ordRes.metrics) setOrderMetrics(ordRes.metrics);
+    Promise.allSettled([api.getProducts(), api.getHubs(), api.listOrders()])
+      .then(async ([prodRes, hubRes, ordRes]) => {
+        let loadedProducts: Product[] = [];
+        let loadedHubs: Hub[] = [];
+
+        if (
+          prodRes.status === 'fulfilled' &&
+          Array.isArray(prodRes.value?.products) &&
+          prodRes.value.products.length > 0
+        ) {
+          loadedProducts = prodRes.value.products;
+          setProducts(loadedProducts);
+          if (prodRes.value.stats) setStats(prodRes.value.stats);
+        }
+
+        if (
+          hubRes.status === 'fulfilled' &&
+          Array.isArray(hubRes.value?.hubs) &&
+          hubRes.value.hubs.length > 0
+        ) {
+          loadedHubs = hubRes.value.hubs;
+          setHubs(loadedHubs);
+        }
+
+        if (ordRes.status === 'fulfilled' && Array.isArray(ordRes.value?.orders)) {
+          setOrders(ordRes.value.orders);
+          if (ordRes.value.metrics) setOrderMetrics(ordRes.value.metrics);
+        }
+
+        if (loadedProducts.length === 0 || loadedHubs.length === 0) {
+          try {
+            const snapRes = await fetch('/fallback-snapshot.json');
+            if (snapRes.ok) {
+              const snap = await snapRes.json();
+              if (loadedProducts.length === 0 && Array.isArray(snap.products)) {
+                setProducts(snap.products);
+                if (snap.stats) setStats(snap.stats);
+              }
+              if (loadedHubs.length === 0 && Array.isArray(snap.hubs)) {
+                setHubs(snap.hubs);
+              }
+            }
+          } catch {
+            // ignore fallback fetch error
+          }
+        }
       })
       .finally(() => setLoading(false));
   }, []);

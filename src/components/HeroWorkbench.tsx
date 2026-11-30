@@ -388,7 +388,7 @@ export const HeroWorkbench: React.FC<HeroWorkbenchProps> = ({
               </AnimatePresence>
 
               {/* Carousel Controls */}
-              <div className="absolute top-1/2 -translate-y-1/2 left-2.5 right-2.5 flex justify-between pointer-events-none">
+              <div className="absolute top-[36%] sm:top-[38%] -translate-y-1/2 left-2.5 right-2.5 flex justify-between pointer-events-none">
                 <button
                   type="button"
                   onClick={(e) => {
