@@ -1,586 +1,293 @@
-import { useEffect, useMemo, useState } from 'react';
-import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, CheckCircle2, Layers } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUp, CheckCircle2 } from 'lucide-react';
+import { CartDrawer } from './components/CartDrawer';
+import { CustomAndHelpSection } from './components/CustomAndHelpSection';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
+import { OrdersSection } from './components/OrdersSection';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { ShopSection } from './components/ShopSection';
 import { api } from './lib/api';
-import { BuyerAccount, Hub, ManifestItem, OrderMetrics, OrderRecord, Product } from './types';
-import { getActiveTier } from './lib/format';
-import { TopCommandBar } from './components/TopCommandBar';
-import { CommandSearch } from './components/CommandSearch';
-import { HeroWorkbench } from './components/HeroWorkbench';
-import { CategorySpecGrid } from './components/CategorySpecGrid';
-import { BulkCatalog } from './components/BulkCatalog';
-import { ProductSpecModal } from './components/ProductSpecModal';
-import { CompareModal } from './components/CompareModal';
-import { IndustryPlaybooks } from './components/IndustryPlaybooks';
-import { PalletPlanner } from './components/PalletPlanner';
-import { AboutSection } from './components/AboutSection';
-import { TransitNetwork } from './components/TransitNetwork';
-import { CustomRfqStudio } from './components/CustomRfqStudio';
-import { TrackingPortal } from './components/TrackingPortal';
-import { ContactSection } from './components/ContactSection';
-import { ManifestDrawer } from './components/ManifestDrawer';
-import { BuyerAccountModal } from './components/BuyerAccountModal';
-import { ArchitecturalFooter } from './components/ArchitecturalFooter';
+import { CartItem, OrderRecord, Product } from './types';
 
-export function App() {
+const CART_STORAGE_KEY = 'caseline_simple_cart_v1';
+const SAVED_STORAGE_KEY = 'caseline_saved_ids_v1';
+
+export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [hubs, setHubs] = useState<Hub[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [orderMetrics, setOrderMetrics] = useState<OrderMetrics>({
-    totalOrders: 0,
-    totalRevenue: 0,
-    totalUnitsOrdered: 0,
-    activeDispatches: 0,
-  });
-  const [stats, setStats] = useState({
-    totalUnitsShipped: 4820000,
-    activeCorporateClients: 642,
-    dispatchHubs: 4,
-  });
   const [loading, setLoading] = useState(true);
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeSection, setActiveSection] = useState('catalog');
+  const [onlySaved, setOnlySaved] = useState(false);
 
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [manifestOpen, setManifestOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
-  const [inspectedProduct, setInspectedProduct] = useState<Product | null>(null);
-
-  const [selectedHubCode, setSelectedHubCode] = useState('BOM-HUB-01');
-  const [trackingExternalQuery, setTrackingExternalQuery] = useState<string | undefined>(undefined);
-  const [portalPreferredTab, setPortalPreferredTab] = useState<'ledger' | 'tracker'>('ledger');
-  const [latestPurchasedOrder, setLatestPurchasedOrder] = useState<OrderRecord | null>(null);
-
-  const [buyerAccount, setBuyerAccount] = useState<BuyerAccount | null>(null);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  // User Preferences (Persisted in localStorage)
-  const [showGstIncluded, setShowGstIncluded] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('caseline_gst_mode') === 'true';
-    } catch {
-      return false;
-    }
-  });
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
-      const s = localStorage.getItem('caseline_saved_ids');
-      return s ? JSON.parse(s) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [recentIds, setRecentIds] = useState<string[]>(() => {
-    try {
-      const s = localStorage.getItem('caseline_recent_ids');
-      return s ? JSON.parse(s) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [showSavedOnly, setShowSavedOnly] = useState(false);
-
-  const [manifest, setManifest] = useState<ManifestItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('caseline_manifest');
-      return saved ? JSON.parse(saved) : [];
+      const raw = localStorage.getItem(SAVED_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
     }
   });
 
-  useEffect(() => {
+  const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      localStorage.setItem('caseline_manifest', JSON.stringify(manifest));
+      const raw = localStorage.getItem(CART_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
     } catch {
-      // ignore storage errors
+      return [];
     }
-  }, [manifest]);
+  });
+
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [highlightedOrderNumber, setHighlightedOrderNumber] = useState('');
+  const [toastMsg, setToastMsg] = useState('');
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     try {
-      localStorage.setItem('caseline_gst_mode', String(showGstIncluded));
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch {
-      // ignore
+      // ignore storage quota errors
     }
-  }, [showGstIncluded]);
+  }, [cart]);
 
   useEffect(() => {
     try {
-      localStorage.setItem('caseline_saved_ids', JSON.stringify(savedIds));
+      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
-      // ignore
+      // ignore storage quota errors
     }
   }, [savedIds]);
 
-  useEffect(() => {
+  const loadOrders = useCallback(async () => {
     try {
-      localStorage.setItem('caseline_recent_ids', JSON.stringify(recentIds));
+      const res = await api.listOrders();
+      setOrders(res.orders || []);
     } catch {
-      // ignore
+      // ignore if offline
     }
-  }, [recentIds]);
-
-  const refreshOrders = () => {
-    api
-      .listOrders()
-      .then((res) => {
-        setOrders(res.orders);
-        if (res.metrics) setOrderMetrics(res.metrics);
-      })
-      .catch(() => {});
-  };
+  }, []);
 
   useEffect(() => {
-    Promise.allSettled([api.getProducts(), api.getHubs(), api.listOrders()])
-      .then(async ([prodRes, hubRes, ordRes]) => {
-        let loadedProducts: Product[] = [];
-        let loadedHubs: Hub[] = [];
-
-        if (
-          prodRes.status === 'fulfilled' &&
-          Array.isArray(prodRes.value?.products) &&
-          prodRes.value.products.length > 0
-        ) {
-          loadedProducts = prodRes.value.products;
-          setProducts(loadedProducts);
-          if (prodRes.value.stats) setStats(prodRes.value.stats);
+    let active = true;
+    async function loadStore() {
+      setLoading(true);
+      try {
+        const res = await api.getProducts();
+        if (active && res.products?.length) {
+          setProducts(res.products);
         }
-
-        if (
-          hubRes.status === 'fulfilled' &&
-          Array.isArray(hubRes.value?.hubs) &&
-          hubRes.value.hubs.length > 0
-        ) {
-          loadedHubs = hubRes.value.hubs;
-          setHubs(loadedHubs);
-        }
-
-        if (ordRes.status === 'fulfilled' && Array.isArray(ordRes.value?.orders)) {
-          setOrders(ordRes.value.orders);
-          if (ordRes.value.metrics) setOrderMetrics(ordRes.value.metrics);
-        }
-
-        if (loadedProducts.length === 0 || loadedHubs.length === 0) {
-          try {
-            const snapRes = await fetch('/fallback-snapshot.json');
-            if (snapRes.ok) {
-              const snap = await snapRes.json();
-              if (loadedProducts.length === 0 && Array.isArray(snap.products)) {
-                setProducts(snap.products);
-                if (snap.stats) setStats(snap.stats);
-              }
-              if (loadedHubs.length === 0 && Array.isArray(snap.hubs)) {
-                setHubs(snap.hubs);
-              }
-            }
-          } catch {
-            // ignore fallback fetch error
+      } catch {
+        try {
+          const snapRes = await fetch('/fallback-snapshot.json');
+          if (snapRes.ok) {
+            const snap = await snapRes.json();
+            if (active && snap.products) setProducts(snap.products);
+            if (active && snap.orders) setOrders(snap.orders);
           }
+        } catch {
+          // ignore
         }
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpen((prev) => !prev);
+      } finally {
+        if (active) setLoading(false);
       }
+      loadOrders();
+    }
+    loadStore();
+    return () => {
+      active = false;
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [loadOrders]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setShowScrollTop(window.scrollY > 520);
-    };
+    const onScroll = () => setShowScrollTop(window.scrollY > 450);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     setTimeout(() => {
-      setToastMsg((prev) => (prev === msg ? null : prev));
+      setToastMsg((prev) => (prev === msg ? '' : prev));
     }, 3200);
-  };
-
-  const categoryCounts = useMemo(() => {
-    const map: Record<string, number> = { all: products.length };
-    for (const p of products) {
-      map[p.categoryId] = (map[p.categoryId] || 0) + 1;
-    }
-    return map;
-  }, [products]);
-
-  const filteredProducts = useMemo(() => {
-    return products.filter((p) => {
-      if (activeCategory !== 'all' && p.categoryId !== activeCategory) return false;
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        return (
-          p.name.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.specMaterial.toLowerCase().includes(q) ||
-          p.shortDesc.toLowerCase().includes(q)
-        );
-      }
-      return true;
-    });
-  }, [products, activeCategory, searchQuery]);
-
-  const compareProducts = useMemo(
-    () => products.filter((p) => compareIds.includes(p.id)),
-    [products, compareIds]
-  );
-
-  const manifestTotals = useMemo(() => {
-    let units = 0;
-    let subtotal = 0;
-    for (const item of manifest) {
-      const tier = getActiveTier(item.product, item.quantity);
-      units += item.quantity;
-      subtotal += tier.unitPrice * item.quantity;
-    }
-    return { units, subtotal };
-  }, [manifest]);
-
-  const handleInspectProduct = (product: Product) => {
-    setInspectedProduct(product);
-    setRecentIds((prev) => [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 5));
-  };
-
-  const handleToggleSave = (productId: string) => {
-    setSavedIds((prev) => {
-      const exists = prev.includes(productId);
-      const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
-      showToast(exists ? 'Removed from Saved Favorites' : 'Saved SKU to Favorites');
-      return next;
-    });
-  };
-
-  const handleToggleCompare = (productId: string) => {
-    setCompareIds((prev) => {
-      if (prev.includes(productId)) return prev.filter((id) => id !== productId);
-      if (prev.length >= 3) {
-        showToast('Compare matrix supports up to 3 SKUs at once');
-        return prev;
-      }
-      return [...prev, productId];
-    });
-  };
-
-  const handleAddToManifest = (product: Product, quantity: number, selectedVariant?: string) => {
-    setManifest((prev) => {
-      const existing = prev.find(
-        (i) => i.product.id === product.id && (i.selectedVariant || '') === (selectedVariant || '')
-      );
-      if (existing) {
-        return prev.map((i) =>
-          i.product.id === product.id && (i.selectedVariant || '') === (selectedVariant || '')
-            ? { ...i, quantity: i.quantity + quantity }
-            : i
-        );
-      }
-      return [...prev, { product, quantity, selectedVariant }];
-    });
-    const suffix = selectedVariant ? ` (${selectedVariant})` : '';
-    showToast(`Staged ${quantity.toLocaleString('en-IN')} × ${product.sku}${suffix} in Manifest`);
-  };
-
-  const handleStageBundle = (bundle: Array<{ product: Product; quantity: number }>) => {
-    setManifest((prev) => {
-      let next = [...prev];
-      for (const entry of bundle) {
-        const idx = next.findIndex((i) => i.product.id === entry.product.id);
-        if (idx >= 0) {
-          next[idx] = { ...next[idx], quantity: next[idx].quantity + entry.quantity };
-        } else {
-          next.push(entry);
-        }
-      }
-      return next;
-    });
-    showToast('Pallet replenishment kit staged in Dispatch Manifest');
-  };
-
-  const handleUpdateQty = (productId: string, newQty: number, selectedVariant?: string) => {
-    setManifest((prev) =>
-      prev.map((i) =>
-        i.product.id === productId && (i.selectedVariant || '') === (selectedVariant || '')
-          ? { ...i, quantity: newQty }
-          : i
-      )
-    );
-  };
-
-  const handleRemoveItem = (productId: string, selectedVariant?: string) => {
-    setManifest((prev) =>
-      prev.filter(
-        (i) => !(i.product.id === productId && (i.selectedVariant || '') === (selectedVariant || ''))
-      )
-    );
-  };
+  }, []);
 
   const handleNavigate = (sectionId: string) => {
-    setActiveSection(sectionId);
     if (sectionId === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleOrderCreated = (order: OrderRecord) => {
-    setLatestPurchasedOrder(order);
-    setTrackingExternalQuery(order.orderNumber);
-    setPortalPreferredTab('ledger');
-    refreshOrders();
-    setStats((prev) => ({
-      ...prev,
-      totalUnitsShipped: prev.totalUnitsShipped + order.items.reduce((s, i) => s + i.quantity, 0),
-      activeCorporateClients: prev.activeCorporateClients + 1,
-    }));
-    showToast(`Order ${order.orderNumber} saved in Backend Order Ledger`);
+  const handleAddToCart = (product: Product, quantity: number, variant?: string) => {
+    setCart((prev) => {
+      const idx = prev.findIndex(
+        (it) => it.product.id === product.id && (it.selectedVariant || '') === (variant || '')
+      );
+      if (idx > -1) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], quantity: next[idx].quantity + quantity };
+        return next;
+      }
+      return [...prev, { product, quantity, selectedVariant: variant }];
+    });
+    showToast(`Added ${quantity} × ${product.name} to cart`);
   };
 
-  const handleOrderUpdated = (updated: OrderRecord) => {
-    setOrders((prev) => prev.map((o) => (o.orderNumber === updated.orderNumber ? updated : o)));
-    if (latestPurchasedOrder?.orderNumber === updated.orderNumber) {
-      setLatestPurchasedOrder(updated);
-    }
-    refreshOrders();
+  const handleUpdateQty = (productId: string, selectedVariant: string | undefined, qty: number) => {
+    setCart((prev) =>
+      prev.map((it) =>
+        it.product.id === productId && (it.selectedVariant || '') === (selectedVariant || '')
+          ? { ...it, quantity: qty }
+          : it
+      )
+    );
   };
+
+  const handleRemoveItem = (productId: string, selectedVariant: string | undefined) => {
+    setCart((prev) =>
+      prev.filter(
+        (it) => !(it.product.id === productId && (it.selectedVariant || '') === (selectedVariant || ''))
+      )
+    );
+  };
+
+  const handleToggleSave = (productId: string) => {
+    setSavedIds((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
+  };
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: products.length };
+    for (const p of products) {
+      counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
+    }
+    return counts;
+  }, [products]);
+
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return products.filter((p) => {
+      if (onlySaved && !savedIds.includes(p.id)) return false;
+      if (!onlySaved && activeCategory !== 'all' && p.categoryId !== activeCategory) return false;
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.categoryName.toLowerCase().includes(q) ||
+        p.shortDesc.toLowerCase().includes(q) ||
+        p.sku.toLowerCase().includes(q)
+      );
+    });
+  }, [products, onlySaved, savedIds, activeCategory, searchQuery]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#121316] overflow-x-clip">
-        <TopCommandBar
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
-          onOpenSearch={() => setSearchOpen(true)}
-          onOpenManifest={() => setManifestOpen(true)}
-          onOpenAccount={() => setAccountOpen(true)}
-          manifestUnits={manifestTotals.units}
-          manifestSubtotal={manifestTotals.subtotal}
-          companyName={buyerAccount?.companyName}
-          savedCount={savedIds.length}
-          ordersCount={orders.length}
-          showGstIncluded={showGstIncluded}
-          onToggleGst={() => setShowGstIncluded((v) => !v)}
-          onJumpToSaved={() => {
-            setShowSavedOnly(true);
-            setActiveCategory('all');
-            handleNavigate('catalog');
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+      <Navbar
+        cartCount={cart.length}
+        savedCount={savedIds.length}
+        searchQuery={searchQuery}
+        onlySaved={onlySaved}
+        onSearchChange={setSearchQuery}
+        onToggleSaved={() => setOnlySaved((v) => !v)}
+        onOpenCart={() => setCartOpen(true)}
+        onNavigate={handleNavigate}
+      />
+
+      <main className="flex-1">
+        <HeroSection onSelectCategory={setActiveCategory} onNavigate={handleNavigate} />
+
+        <ShopSection
+          products={filteredProducts}
+          loading={loading}
+          activeCategory={activeCategory}
+          searchQuery={searchQuery}
+          onlySaved={onlySaved}
+          savedIds={savedIds}
+          categoryCounts={categoryCounts}
+          onSelectCategory={setActiveCategory}
+          onSearchChange={setSearchQuery}
+          onToggleSavedFilter={() => setOnlySaved((v) => !v)}
+          onToggleSaveProduct={handleToggleSave}
+          onAddToCart={handleAddToCart}
+          onInspectProduct={setSelectedProduct}
+        />
+
+        <OrdersSection
+          recentOrders={orders}
+          highlightedOrderNumber={highlightedOrderNumber}
+          onRefreshOrders={loadOrders}
+          onOrderUpdated={(updated) => {
+            setOrders((prev) =>
+              prev.map((o) => (o.orderNumber === updated.orderNumber ? updated : o))
+            );
           }}
         />
 
-        <main className="flex-1">
-          <HeroWorkbench
-            stats={stats}
-            showGstIncluded={showGstIncluded}
-            onExploreCategory={(catId) => {
-              setActiveCategory(catId);
-              setShowSavedOnly(false);
-              handleNavigate('catalog');
-            }}
-            onJumpToRfq={() => handleNavigate('rfq')}
-          />
+        <CustomAndHelpSection />
+      </main>
 
-          <CategorySpecGrid
-            activeCategory={activeCategory}
-            onSelectCategory={(catId) => {
-              setActiveCategory(catId);
-              setShowSavedOnly(false);
-              setActiveSection('catalog');
-            }}
-            counts={categoryCounts}
-          />
+      <Footer onNavigate={handleNavigate} />
 
-          {loading ? (
-            <div className="py-24 text-center space-y-3">
-              <Layers className="w-8 h-8 mx-auto text-[#D94E28] animate-spin" />
-              <p className="font-mono text-xs uppercase tracking-widest text-[#121316]/60">
-                Loading Mill Inventory &amp; Tier Pricing...
-              </p>
-            </div>
-          ) : (
-            <>
-              <BulkCatalog
-                products={filteredProducts}
-                allProducts={products}
-                activeCategory={activeCategory}
-                searchQuery={searchQuery}
-                categoryCounts={categoryCounts}
-                savedIds={savedIds}
-                compareIds={compareIds}
-                recentIds={recentIds}
-                showSavedOnly={showSavedOnly}
-                showGstIncluded={showGstIncluded}
-                onSelectCategory={(catId) => {
-                  setActiveCategory(catId);
-                  setShowSavedOnly(false);
-                }}
-                onSearchChange={(q) => {
-                  setSearchQuery(q);
-                  setShowSavedOnly(false);
-                }}
-                onToggleSavedOnly={() => setShowSavedOnly((v) => !v)}
-                onToggleGst={() => setShowGstIncluded((v) => !v)}
-                onToggleSave={handleToggleSave}
-                onToggleCompare={handleToggleCompare}
-                onClearFilters={() => {
-                  setActiveCategory('all');
-                  setSearchQuery('');
-                  setShowSavedOnly(false);
-                }}
-                onInspectProduct={handleInspectProduct}
-                onAddToManifest={handleAddToManifest}
-              />
+      <ProductDetailModal
+        product={selectedProduct}
+        isSaved={selectedProduct ? savedIds.includes(selectedProduct.id) : false}
+        onClose={() => setSelectedProduct(null)}
+        onToggleSave={handleToggleSave}
+        onAddToCart={handleAddToCart}
+      />
 
-              <IndustryPlaybooks
-                products={products}
-                showGstIncluded={showGstIncluded}
-                onStageBundle={handleStageBundle}
-              />
+      <CartDrawer
+        isOpen={cartOpen}
+        items={cart}
+        onClose={() => setCartOpen(false)}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveItem}
+        onClearCart={() => setCart([])}
+        onOrderCreated={(newOrder) => {
+          setOrders((prev) => [newOrder, ...prev.filter((o) => o.orderNumber !== newOrder.orderNumber)]);
+          setHighlightedOrderNumber(newOrder.orderNumber);
+        }}
+        onViewOrder={(orderNum) => {
+          setHighlightedOrderNumber(orderNum);
+          handleNavigate('orders');
+        }}
+      />
 
-              <PalletPlanner products={products} onStageBundle={handleStageBundle} />
+      {/* Simple Toast Feedback */}
+      {toastMsg && !cartOpen && (
+        <div className="fixed bottom-4 left-3 right-16 sm:right-auto sm:left-5 z-40 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-3 text-xs sm:text-sm font-medium no-print">
+          <div className="flex items-center gap-2 min-w-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span className="truncate">{toastMsg}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className="shrink-0 px-3 py-1 rounded-lg bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+          >
+            View Cart
+          </button>
+        </div>
+      )}
 
-              <AboutSection onJumpToContact={() => handleNavigate('contact')} />
-
-              <TransitNetwork
-                hubs={hubs}
-                selectedHubCode={selectedHubCode}
-                onSelectHub={(code) => setSelectedHubCode(code)}
-              />
-
-              <CustomRfqStudio buyerAccount={buyerAccount} />
-
-              <TrackingPortal
-                externalQuery={trackingExternalQuery}
-                preferredTab={portalPreferredTab}
-                orders={orders}
-                metrics={orderMetrics}
-                latestPurchasedOrder={latestPurchasedOrder}
-                onRefreshOrders={refreshOrders}
-                onOrderUpdated={handleOrderUpdated}
-              />
-
-              <ContactSection buyerAccount={buyerAccount} />
-            </>
-          )}
-        </main>
-
-        <ArchitecturalFooter onNavigate={handleNavigate} />
-
-        {/* Modals & Drawers */}
-        <CommandSearch
-          isOpen={searchOpen}
-          onClose={() => setSearchOpen(false)}
-          products={products}
-          onInspectProduct={handleInspectProduct}
-          onQuickAdd={handleAddToManifest}
-        />
-
-        <ProductSpecModal
-          product={inspectedProduct}
-          showGstIncluded={showGstIncluded}
-          isSaved={inspectedProduct ? savedIds.includes(inspectedProduct.id) : false}
-          onToggleSave={handleToggleSave}
-          onClose={() => setInspectedProduct(null)}
-          onAddToManifest={handleAddToManifest}
-        />
-
-        <CompareModal
-          compareProducts={compareProducts}
-          showGstIncluded={showGstIncluded}
-          onRemoveCompare={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
-          onClearCompare={() => setCompareIds([])}
-          onAddToManifest={handleAddToManifest}
-        />
-
-        <ManifestDrawer
-          isOpen={manifestOpen}
-          onClose={() => setManifestOpen(false)}
-          items={manifest}
-          hubs={hubs}
-          selectedHubCode={selectedHubCode}
-          buyerAccount={buyerAccount}
-          onUpdateQty={handleUpdateQty}
-          onRemoveItem={handleRemoveItem}
-          onClearManifest={() => setManifest([])}
-          onOrderCreated={handleOrderCreated}
-          onTrackOrder={(ordNum, view) => {
-            setTrackingExternalQuery(ordNum);
-            if (view) setPortalPreferredTab(view);
-            handleNavigate('tracking');
-          }}
-        />
-
-        <BuyerAccountModal
-          isOpen={accountOpen}
-          onClose={() => setAccountOpen(false)}
-          account={buyerAccount}
-          onAccountLoaded={(acc) => setBuyerAccount(acc)}
-        />
-
-        {/* Floating Toast (positioned above Compare Dock so floating bars never collide on mobile) */}
-        <AnimatePresence>
-          {toastMsg && !manifestOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.95 }}
-              className={`fixed ${
-                compareProducts.length > 0 ? 'bottom-20 sm:bottom-20' : 'bottom-4 sm:bottom-5'
-              } left-3 right-16 sm:right-auto sm:left-5 z-40 bg-[#121316] text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xl border border-white/15 flex items-center justify-between gap-2.5 text-xs font-medium no-print`}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
-                <span className="truncate">{toastMsg}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setManifestOpen(true)}
-                className="shrink-0 px-2.5 py-1 rounded bg-[#D94E28] text-white font-semibold cursor-pointer"
-              >
-                Manifest
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Floating Scroll-to-Top Corner Control */}
-        <AnimatePresence>
-          {showScrollTop && !manifestOpen && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, y: 18, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.9 }}
-              whileHover={{ scale: 1.08, y: -2 }}
-              whileTap={{ scale: 0.94 }}
-              onClick={() => handleNavigate('top')}
-              aria-label="Scroll to top"
-              className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#121316] hover:bg-[#D94E28] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors cursor-pointer no-print"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
-    </MotionConfig>
+      {/* Compact Scroll to Top Button */}
+      {showScrollTop && !cartOpen && (
+        <button
+          type="button"
+          onClick={() => handleNavigate('top')}
+          aria-label="Scroll to top"
+          className="fixed bottom-4 right-3 sm:right-5 z-40 w-10 h-10 rounded-xl bg-slate-900 hover:bg-[#2563EB] text-white shadow-lg flex items-center justify-center transition-colors cursor-pointer no-print"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      )}
+    </div>
   );
 }
-
-export default App;

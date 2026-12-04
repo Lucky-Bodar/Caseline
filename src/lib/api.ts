@@ -1,4 +1,12 @@
-import { BuyerAccount, ContactInquiryPayload, ContactInquiryRecord, Hub, OrderMetrics, OrderRecord, Product, RfqPayload, RfqRecord } from '../types';
+import {
+  CartItem,
+  ContactPayload,
+  CustomRequestPayload,
+  CustomRequestRecord,
+  OrderRecord,
+  OrderSummary,
+  Product,
+} from '../types';
 
 const API_BASE = '/api';
 
@@ -12,16 +20,42 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   });
 
   const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json')
-    ? await res.json().catch(() => ({}))
-    : {};
+  const data = contentType.includes('application/json') ? await res.json().catch(() => ({})) : {};
+
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   if (!contentType.includes('application/json')) {
-    throw new Error(`Non-JSON response from API (${res.status})`);
+    throw new Error(`Unexpected response from server (${res.status})`);
   }
   return data as T;
+}
+
+export function resolveUnitPrice(product: Product, quantity: number): number {
+  const sorted = [...product.tiers].sort((a, b) => b.minQty - a.minQty);
+  for (const t of sorted) {
+    if (quantity >= t.minQty) return t.unitPrice;
+  }
+  return product.tiers[0].unitPrice;
+}
+
+export function calculateCartTotals(items: CartItem[], deliveryMethod: string) {
+  let subtotal = 0;
+  for (const it of items) {
+    subtotal += resolveUnitPrice(it.product, it.quantity) * it.quantity;
+  }
+  subtotal = Math.round(subtotal * 100) / 100;
+  const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+  const shippingFee =
+    items.length === 0
+      ? 0
+      : deliveryMethod === 'Express Delivery'
+        ? 350
+        : subtotal >= 2500
+          ? 0
+          : 150;
+  const totalAmount = Math.round((subtotal + gstAmount + shippingFee) * 100) / 100;
+  return { subtotal, gstAmount, shippingFee, totalAmount };
 }
 
 export const api = {
@@ -30,23 +64,20 @@ export const api = {
     if (params?.category && params.category !== 'all') qs.set('category', params.category);
     if (params?.search) qs.set('search', params.search);
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
-    return request<{ products: Product[]; stats: { totalUnitsShipped: number; activeCorporateClients: number; dispatchHubs: number } }>(`/products${suffix}`);
+    return request<{ products: Product[] }>(`/products${suffix}`);
   },
 
-  getHubs: () => request<{ hubs: Hub[] }>('/hubs'),
-
   createOrder: (payload: {
-    companyName: string;
-    gstin: string;
-    poNumber: string;
-    contactName: string;
+    customerName: string;
+    companyName?: string;
+    gstin?: string;
     email: string;
     phone: string;
     deliveryAddress: string;
     city: string;
     pincode: string;
-    hubCode: string;
-    freightMode: 'PTL_PALLET' | 'FTL_DEDICATED' | 'AIR_EXPEDITE';
+    deliveryMethod: 'Standard Delivery' | 'Express Delivery';
+    paymentMethod: 'UPI / Online' | 'Cash on Delivery' | 'Bank Transfer';
     items: Array<{ productId: string; quantity: number; variant?: string }>;
   }) =>
     request<{ order: OrderRecord }>('/orders', {
@@ -54,46 +85,34 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  trackOrder: (query: string) =>
-    request<{ order: OrderRecord }>(`/orders/track/${encodeURIComponent(query.trim())}`),
-
   listOrders: (email?: string) => {
     const qs = email ? `?email=${encodeURIComponent(email.trim())}` : '';
-    return request<{ orders: OrderRecord[]; metrics: OrderMetrics }>(`/orders${qs}`);
+    return request<{ orders: OrderRecord[]; summary: OrderSummary }>(`/orders${qs}`);
   },
 
-  advanceOrderStatus: (orderNumber: string, status?: string) =>
+  trackOrder: (code: string) =>
+    request<{ order: OrderRecord }>(`/orders/track/${encodeURIComponent(code.trim())}`),
+
+  advanceOrderStatus: (orderNumber: string) =>
     request<{ order: OrderRecord }>(`/orders/${encodeURIComponent(orderNumber)}/status`, {
       method: 'PATCH',
-      body: JSON.stringify({ status }),
     }),
 
-  submitRfq: (payload: RfqPayload) =>
-    request<{ rfq: RfqRecord }>('/rfqs', {
+  submitCustomRequest: (payload: CustomRequestPayload) =>
+    request<{ request: CustomRequestRecord }>('/custom-requests', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
 
-  listRfqs: () => request<{ rfqs: RfqRecord[] }>('/rfqs'),
-
-  saveBuyerAccount: (payload: Omit<BuyerAccount, 'creditTier'>) =>
-    request<{ account: BuyerAccount }>('/accounts', {
+  submitContact: (payload: ContactPayload) =>
+    request<{ inquiry: { inquiryCode: string } }>('/contact', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
 
-  getBuyerAccount: (email: string) =>
-    request<{ account: BuyerAccount }>(`/accounts/${encodeURIComponent(email.trim())}`),
-
-  subscribeNewsletter: (payload: { email: string; company?: string }) =>
-    request<{ message: string; subscriber: { email: string; company: string } }>('/subscribe', {
+  subscribeNewsletter: (email: string) =>
+    request<{ message: string }>('/subscribe', {
       method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  submitContact: (payload: ContactInquiryPayload) =>
-    request<{ inquiry: ContactInquiryRecord }>('/contact', {
-      method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ email }),
     }),
 };

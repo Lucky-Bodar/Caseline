@@ -1,4 +1,4 @@
-export interface PriceTier {
+export interface PricePack {
   minQty: number;
   label: string;
   unitPrice: number;
@@ -23,27 +23,14 @@ export interface Product {
   leadTimeDays: number;
   badge: string;
   variants?: string[];
-  tiers: PriceTier[];
+  tiers: PricePack[];
   highlights: string[];
 }
 
-export interface ManifestItem {
+export interface CartItem {
   product: Product;
   quantity: number;
   selectedVariant?: string;
-}
-
-export interface Hub {
-  code: string;
-  city: string;
-  facilityName: string;
-  corridor: string;
-  dispatchSla: string;
-  dailyPalletCapacity: number;
-  activeTrucks: number;
-  cutoffTime: string;
-  serviceZones: string[];
-  imageUrl: string;
 }
 
 export interface TrackingEvent {
@@ -64,78 +51,53 @@ export interface OrderItemSnapshot {
 export interface OrderRecord {
   orderNumber: string;
   trackingCode: string;
+  customerName: string;
   companyName: string;
   gstin: string;
-  poNumber: string;
-  contactName: string;
   email: string;
   phone: string;
   deliveryAddress: string;
   city: string;
   pincode: string;
-  hubCode: string;
-  freightMode: 'PTL_PALLET' | 'FTL_DEDICATED' | 'AIR_EXPEDITE';
+  deliveryMethod: string;
+  paymentMethod: string;
   items: OrderItemSnapshot[];
   subtotal: number;
   gstAmount: number;
-  freightFee: number;
+  shippingFee: number;
   totalAmount: number;
   status: string;
   trackingEvents: TrackingEvent[];
   createdAt: string;
 }
 
-export interface RfqPayload {
-  companyName: string;
-  gstin: string;
-  contactName: string;
+export interface OrderSummary {
+  totalOrders: number;
+  totalRevenue: number;
+  totalItemsOrdered: number;
+  activeOrders: number;
+}
+
+export interface CustomRequestPayload {
+  name: string;
+  companyName?: string;
   email: string;
   phone: string;
   category: string;
-  dimensions: string;
-  monthlyVolume: number;
-  printSpec: string;
-  destinationPincode: string;
-  notes: string;
+  sizeDetails: string;
+  quantity: number;
+  notes?: string;
 }
 
-export interface RfqRecord extends RfqPayload {
-  rfqCode: string;
-  estimatedUnitRange: string;
+export interface CustomRequestRecord extends CustomRequestPayload {
+  requestCode: string;
   status: string;
   createdAt: string;
 }
 
-export interface BuyerAccount {
-  email: string;
-  companyName: string;
-  gstin: string;
-  contactName: string;
-  phone: string;
-  defaultAddress: string;
-  defaultCity: string;
-  defaultPincode: string;
-  creditTier: string;
-}
-
-export interface OrderMetrics {
-  totalOrders: number;
-  totalRevenue: number;
-  totalUnitsOrdered: number;
-  activeDispatches: number;
-}
-
-export interface ContactInquiryPayload {
+export interface ContactPayload {
   name: string;
-  companyName: string;
   email: string;
-  phone: string;
-  topic: string;
+  phone?: string;
   message: string;
-}
-
-export interface ContactInquiryRecord extends ContactInquiryPayload {
-  inquiryCode: string;
-  status: string;
-  createdAt: string;
 }

@@ -1,47 +1,42 @@
-# CASELINE — Secure Bulk Packaging & Freight Supply
+# CASELINE — Packaging & Shipping Supplies Store
 
-**CASELINE** (`Caseline Supply & Transit LLP`) is a full-stack B2B industrial packaging and bulk freight procurement platform engineered for manufacturers, D2C fulfillment centers, warehouse operators, and enterprise logistics teams ordering high-volume cartons, courier mailers, protective void fill, and pallet supplies.
-
-Instead of single-parcel consumer shopping, CASELINE unifies specification-driven bulk sourcing, factory volume tiering, pallet load telemetry, GST-compliant PO checkout, regional cross-dock routing, and live shipment tracking inside a unified web platform.
+**CASELINE** (`Caseline Supply & Transit LLP`) is a simple, fast, full-stack online store for ordering everyday shipping boxes, courier bags, zip-lock pouches, bubble wrap rolls, packing tapes, and shipping labels—designed so any customer, shop owner, or growing business can find the right item and place an order in under a minute.
 
 ---
 
 ## What the Website Delivers
 
-- **27 Bulk Packaging SKUs Across 8 Engineering Lines**
-  - **Plain & Export Cartons:** 3-Ply D2C quick-lock boxes, 5-Ply & 7-Ply triple-wall master cartons (`ECT 32–71`), partitioned glassware boxes, and slim FBA-grade mailers.
-  - **Courier & Colour Bags:** White 65μ co-ex poly mailers, marketplace-ready QR/document sleeve mailers, multi-shade opaque courier pouches, CPCB-compliant PBAT compostable bags, and tamper-evident security envelopes.
-  - **Zip Lock & Clear BOPP Pouches:** 50μ transparent grip-seal zip locks, self-seal virgin BOPP bags, and frosted EVA garment sacks.
-  - **Bubble Bags & Void Fill:** Padded bubble-lined courier pouches, 100m dual-layer air-retention bubble rolls, and plastic-free expandable honeycomb kraft paper wrap.
-  - **Tape, Film & Bulk Sacks:** 23μ machine/manual stretch wrap rolls, 48mm high-tack BOPP carton sealing tape, 50 kg woven HDPE/burlap cargo sacks, and PP pallet strapping kits.
-  - **A4 Sheets & Thermal Labels:** Waterproof 4-cut A4 shipping sheets and 4×6 direct thermal barcode rolls.
-  - **Custom Printed & Marketplace Kits:** Flexo-printed bags, custom logo security tapes, litho-printed cartons, eco kraft bags, boutique rigid mailers, and turnkey marketplace dispatch packs.
-- **Volume-Tiered Contract Pricing & GST Controls:** Multi-tier pricing slabs (`100` to `50,000+` units) with live percentage savings calculation and a global **Ex-Works / Incl. +18% GST** display toggle.
-- **Enterprise Logistics Tools:** Interactive pallet occupancy & cargo weight planner, regional hub selector (`BOM-HUB-01`, `DEL-HUB-02`, `BLR-HUB-03`, `CCU-HUB-04`), GST tax proforma invoices, and automated PTL/FTL freight calculation.
+- **27 Ready-to-Ship Packaging Items Across 7 Clear Categories:**
+  - **Shipping Boxes:** 3-Ply everyday boxes, 5-Ply strong boxes, slim flat postal boxes, 12-bottle divider cartons, and 7-Ply heavy moving boxes.
+  - **Courier Bags:** White tamper-proof courier bags, bags with clear invoice pockets, colourful courier mailers, compostable bags, and `VOID` security envelopes.
+  - **Zip Lock & Clear Bags:** Reclosable clear zip pouches, crystal-clear self-seal cellophane bags, and frosted slider-zip garment sacks.
+  - **Bubble Wrap & Padding:** Padded bubble envelopes, 100m heavy-duty bubble rolls, and plastic-free honeycomb kraft paper wrap.
+  - **Tapes, Stretch Wrap & Sacks:** High-stick BOPP packing tapes, stretch cling wrap rolls, box strapping kits, and 50 kg woven cargo sacks.
+  - **Shipping Labels:** 4-per-sheet A4 self-adhesive labels and 4×6 thermal barcode rolls.
+  - **Custom & Seller Kits:** Logo-printed tapes & mailers, brown kraft paper courier bags, custom logo printed boxes, rigid gift envelopes, and all-in-one seller starter kits.
+- **Simple Pack Discounts:** Each item offers 4 clear pack sizes with instant per-unit pricing and built-in bulk savings.
+- **Clean Cart & 1-Minute Checkout:** Slide-over cart with free standard delivery on orders ₹2,500+, UPI / Cash on Delivery / Bank Transfer options, and an optional Business GST Bill toggle.
+- **Live Order Tracking & Printable Receipts:** Every placed order is stored in the SQLite backend and immediately visible under **My Orders**, complete with a 4-step delivery progress bar (`Order Placed` → `Packed` → `Shipped` → `Delivered`) and printable order receipt.
 
 ---
 
 ## How the Website Works
 
-1. **Estimate Rates & Plan Pallet Loads (`HeroWorkbench` & `PalletPlanner`):**
-   Buyers select packaging categories and batch volumes to preview live contract unit rates, pallet requirements, and gross cargo tonnage across regional linehaul vehicle capacities.
-2. **Browse, Filter, Save & Compare (`CategorySpecGrid`, `BulkCatalog`, `CommandSearch`):**
-   Filter SKUs across the 8 engineering lines, search by material, dimensions, or SKU (`Cmd+K` / `⌘K`), toggle between Ex-Works and `+18% GST` pricing, save favorites (`♥`) for monthly reorders, inspect detailed product specs (`ProductSpecModal`), compare up to 3 SKUs side-by-side (`CompareModal`), or stage pre-built **Industry Playbook** kits in one click.
-3. **Stage Bulk Dispatch Manifest & GST Checkout (`ManifestDrawer` & `BuyerAccountModal`):**
-   Add tiered lots in pack multiples, manage freight modes (`PTL Pallet`, `FTL Dedicated`, `Air Expedite`), load or save a Corporate GST Profile (`GSTIN`, contact details, default dock address), select the nearest fulfillment hub, and confirm the Purchase Order (`POST /api/orders`) with real-time SQLite persistence.
-4. **Track Consignments & Print Tax Invoices (`TrackingPortal`):**
-   Every placed order appears immediately in the **Live Checkout Order Ledger** (`GET /api/orders`), complete with printable **GST Tax Proforma Invoices**, AWB consignment timeline tracking (`GET /api/orders/track/:query`), and milestone stage progression (`PATCH /api/orders/:orderNumber/status`).
-5. **Custom Die-Cut RFQ & Procurement Support (`CustomRfqStudio`, `ContactSection`, `ArchitecturalFooter`):**
-   Teams requiring bespoke carton dimensions, micron specs, or branded print runs submit engineering requests (`POST /api/rfqs`), raise account tickets (`POST /api/contact`), or subscribe to mill-rate index updates (`POST /api/subscribe`). If the API backend is temporarily unreachable, a built-in static catalog snapshot keeps all 27 SKUs and 4 regional hubs browsable.
+1. **Browse or Search (`HeroSection` & `ShopSection`):**
+   Click any visual category card or filter pills, search items by name, save favorites (`♥`), inspect clear dimensions and multiple angles, pick a pack quantity, and click **Add to Cart**.
+2. **Review Cart & Checkout (`CartDrawer`):**
+   Adjust item quantities by pack multiple, pick Standard (`FREE` on ₹2,500+) or Express Delivery, fill in delivery address & payment method, and confirm your order (`POST /api/orders`).
+3. **Track Orders & Print Bills (`OrdersSection`):**
+   View live orders from the SQLite database (`GET /api/orders`), track by Order ID or Tracking Code (`GET /api/orders/track/:code`), advance delivery milestones (`PATCH /api/orders/:orderNumber/status`), or print the customer receipt.
+4. **Custom Size Quotes & Help (`CustomAndHelpSection`):**
+   Submit custom logo/dimension requests (`POST /api/custom-requests`) or send support messages (`POST /api/contact`).
 
 ---
 
-## Platform Architecture
+## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Framer Motion, Lucide React (`responsive across mobile 320px+ through 1536px+ desktop viewports`)
-- **Backend:** Express 4 & Node.js 22 (`node:sqlite` embedded SQLite database in `server/db.js`)
-- **Database Tables:** `products`, `hubs`, `orders`, `rfqs`, `buyer_accounts`, `subscribers`, `contact_inquiries`
-- **Automated Verification:** GitHub Actions CI workflow (`.github/workflows/ci.yml`) validating TypeScript compilation, Vite production builds, and SQLite seed initialization.
+- **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Lucide React (responsive across mobile `320px+` and desktop viewports)
+- **Backend:** Node.js 22 & Express 4 with embedded SQLite (`node:sqlite` in `server/db.js`)
 
 ---
 
@@ -51,6 +46,6 @@ Instead of single-parcel consumer shopping, CASELINE unifies specification-drive
 
 **Caseline Supply & Transit LLP**
 
-*Terms & Service: All B2B transactions operate under standard commercial supply terms—published MOQs and pack multiples apply per SKU; orders are billed Ex-Works with compliant 18% GST tax invoicing (eligible for Input Tax Credit) and e-Waybills on qualifying consignments; PTL pallet freight qualifies for free dispatch at ₹25,000+ subtotal and dedicated FTL truckloads at ₹95,000+; regional cross-dock cut-offs schedule same-day or 24-hour dispatch subject to Navi Mumbai jurisdiction.*
+*Terms & Service: All orders include standard quality inspection and GST billing where applicable. Free standard delivery applies on orders of ₹2,500+ across India; orders under ₹2,500 ship at ₹150 flat rate. Dispatch times are subject to order confirmation and standard carrier schedules.*
 
 </div>
