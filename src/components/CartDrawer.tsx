@@ -105,7 +105,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl border-l border-slate-200"
+        className="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl border-l border-slate-200 animate-drawer-in"
       >
         {/* Drawer Header */}
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
@@ -408,16 +408,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 {/* Payment Method */}
                 <div className="pt-1">
                   <div className="text-xs font-semibold text-slate-700 mb-1.5">Payment Method</div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {(['UPI / Online', 'Cash on Delivery', 'Bank Transfer'] as const).map((pm) => (
                       <button
                         key={pm}
                         type="button"
                         onClick={() => setPaymentMethod(pm)}
-                        className={`px-2 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${
+                        className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                           paymentMethod === pm
                             ? 'bg-blue-50 border-[#2563EB] text-[#1D4ED8]'
-                            : 'bg-white border-slate-200 text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
                         }`}
                       >
                         {pm}

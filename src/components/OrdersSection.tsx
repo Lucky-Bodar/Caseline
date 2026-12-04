@@ -19,7 +19,7 @@ interface OrdersSectionProps {
 }
 
 const STEPS = [
-  { key: 'ORDER_PLACED', label: 'Order Placed' },
+  { key: 'ORDER_PLACED', label: 'Placed' },
   { key: 'PACKED', label: 'Packed' },
   { key: 'SHIPPED', label: 'Shipped' },
   { key: 'DELIVERED', label: 'Delivered' },
@@ -332,7 +332,7 @@ export const OrdersSection: React.FC<OrdersSectionProps> = ({
                             type="button"
                             disabled={advancingId === ord.orderNumber}
                             onClick={() => handleAdvanceStatus(ord.orderNumber)}
-                            className="ml-auto px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                            className="sm:ml-auto px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                           >
                             {advancingId === ord.orderNumber ? 'Updating...' : 'Advance Delivery Step →'}
                           </button>
@@ -350,12 +350,12 @@ export const OrdersSection: React.FC<OrdersSectionProps> = ({
       {/* Printable Simple Order Receipt Modal */}
       {receiptOrder && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3.5 sm:p-4"
           onClick={() => setReceiptOrder(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white rounded-2xl border border-slate-200 p-6 shadow-2xl space-y-4"
+            className="w-full max-w-lg bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto animate-modal-pop"
           >
             <div className="flex items-start justify-between border-b border-slate-200 pb-3">
               <div>

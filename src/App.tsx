@@ -262,7 +262,11 @@ export default function App() {
 
       {/* Simple Toast Feedback */}
       {toastMsg && !cartOpen && (
-        <div className="fixed bottom-4 left-3 right-16 sm:right-auto sm:left-5 z-40 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-3 text-xs sm:text-sm font-medium no-print">
+        <div
+          className={`fixed bottom-3 sm:bottom-5 left-3 ${
+            showScrollTop ? 'right-15' : 'right-3'
+          } sm:right-auto sm:left-5 z-40 bg-slate-900 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2.5 text-xs sm:text-sm font-medium animate-toast-up no-print`}
+        >
           <div className="flex items-center gap-2 min-w-0">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span className="truncate">{toastMsg}</span>
@@ -270,7 +274,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="shrink-0 px-3 py-1 rounded-lg bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+            className="shrink-0 px-3 py-1 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer transition-colors"
           >
             View Cart
           </button>
@@ -283,7 +287,7 @@ export default function App() {
           type="button"
           onClick={() => handleNavigate('top')}
           aria-label="Scroll to top"
-          className="fixed bottom-4 right-3 sm:right-5 z-40 w-10 h-10 rounded-xl bg-slate-900 hover:bg-[#2563EB] text-white shadow-lg flex items-center justify-center transition-colors cursor-pointer no-print"
+          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 w-10 h-10 rounded-xl bg-slate-900 hover:bg-[#2563EB] active:scale-95 text-white shadow-lg flex items-center justify-center transition-all cursor-pointer no-print animate-toast-up"
         >
           <ArrowUp className="w-4 h-4" />
         </button>

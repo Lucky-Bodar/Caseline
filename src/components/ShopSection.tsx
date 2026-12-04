@@ -52,9 +52,9 @@ const ProductCard: React.FC<{
   };
 
   return (
-    <article className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden">
+    <article className="bg-white rounded-2xl border border-slate-200 hover:border-[#2563EB]/40 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden">
       {/* Product Photo */}
-      <div className="relative h-48 sm:h-52 bg-slate-100 overflow-hidden group">
+      <div className="relative h-48 sm:h-52 bg-slate-50 overflow-hidden group border-b border-slate-100">
         <button
           type="button"
           onClick={onInspect}
@@ -115,11 +115,13 @@ const ProductCard: React.FC<{
       </div>
 
       {/* Product Body */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+      <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2 text-xs font-medium">
-            <span className="text-[#2563EB]">{product.categoryName}</span>
-            <span className="text-slate-400">{product.specDimensions}</span>
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-medium">
+            <span className="text-[#2563EB] font-semibold">{product.categoryName}</span>
+            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium max-w-full truncate">
+              {product.specDimensions}
+            </span>
           </div>
 
           <button
@@ -196,7 +198,7 @@ const ProductCard: React.FC<{
             <button
               type="button"
               onClick={handleAdd}
-              className={`px-4 py-2.5 rounded-xl font-semibold text-sm inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer shrink-0 ${
+              className={`px-4 py-2.5 rounded-xl font-semibold text-sm inline-flex items-center gap-1.5 shadow-xs transition-all duration-150 active:scale-[0.97] cursor-pointer shrink-0 ${
                 justAdded
                   ? 'bg-emerald-600 text-white'
                   : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white'
@@ -308,7 +310,7 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 border-b border-slate-200">
         {CATEGORIES.map((cat) => {
           const active = activeCategory === cat.id && !onlySaved;
-          const count = cat.id === 'all' ? categoryCounts.all || 27 : categoryCounts[cat.id] || 0;
+          const count = cat.id === 'all' ? categoryCounts.all || 31 : categoryCounts[cat.id] || 0;
           return (
             <button
               key={cat.id}

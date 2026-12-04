@@ -6,14 +6,14 @@
 
 ## What the Website Delivers
 
-- **27 Ready-to-Ship Packaging Items Across 7 Clear Categories:**
+- **31 Ready-to-Ship Packaging Items Across 7 Clear Categories:**
   - **Shipping Boxes:** 3-Ply everyday boxes, 5-Ply strong boxes, slim flat postal boxes, 12-bottle divider cartons, and 7-Ply heavy moving boxes.
   - **Courier Bags:** White tamper-proof courier bags, bags with clear invoice pockets, colourful courier mailers, compostable bags, and `VOID` security envelopes.
-  - **Zip Lock & Clear Bags:** Reclosable clear zip pouches, crystal-clear self-seal cellophane bags, and frosted slider-zip garment sacks.
+  - **Zip Lock & Clear Bags:** Reclosable clear zip pouches, crystal-clear self-seal cellophane bags, frosted slider-zip garment sacks, and zippered mesh document pouches.
   - **Bubble Wrap & Padding:** Padded bubble envelopes, 100m heavy-duty bubble rolls, and plastic-free honeycomb kraft paper wrap.
-  - **Tapes, Stretch Wrap & Sacks:** High-stick BOPP packing tapes, stretch cling wrap rolls, box strapping kits, and 50 kg woven cargo sacks.
-  - **Shipping Labels:** 4-per-sheet A4 self-adhesive labels and 4×6 thermal barcode rolls.
-  - **Custom & Seller Kits:** Logo-printed tapes & mailers, brown kraft paper courier bags, custom logo printed boxes, rigid gift envelopes, and all-in-one seller starter kits.
+  - **Tapes, Stretch Wrap & Sacks:** High-stick BOPP packing tapes, handheld tape dispenser gun + 6 roll bundle, stretch cling wrap rolls, box strapping kits, and 50 kg woven cargo sacks.
+  - **Shipping Labels & Docs:** 4-per-sheet A4 self-adhesive labels, 4×6 thermal barcode rolls, and clear stick-on shipping document pouches.
+  - **Custom & Seller Kits:** Logo-printed packing tapes, brown kraft paper mailers, stand-up brown kraft carry/takeaway bags, custom logo printed boxes, rigid gift envelopes, and all-in-one seller starter kits.
 - **Simple Pack Discounts:** Each item offers 4 clear pack sizes with instant per-unit pricing and built-in bulk savings.
 - **Clean Cart & 1-Minute Checkout:** Slide-over cart with free standard delivery on orders ₹2,500+, UPI / Cash on Delivery / Bank Transfer options, and an optional Business GST Bill toggle.
 - **Live Order Tracking & Printable Receipts:** Every placed order is stored in the SQLite backend and immediately visible under **My Orders**, complete with a 4-step delivery progress bar (`Order Placed` → `Packed` → `Shipped` → `Delivered`) and printable order receipt.

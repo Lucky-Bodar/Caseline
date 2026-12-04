@@ -9,7 +9,7 @@
       "shortDesc": "Thick double-wall boxes ideal for heavy parcels, home shifting, and safe courier delivery.",
       "fullDesc": "Built from sturdy 5-ply corrugated kraft paperboard so stacked boxes never crush in transit. Great for e-commerce orders, fragile household items, electronics, and wholesale parcels.",
       "imageUrl": "/images/carton-5ply.jpg",
-      "secondaryImageUrl": "/images/carton-stack.jpg",
+      "secondaryImageUrl": "/images/plain-boxes-stack.jpg",
       "specMaterial": "5-Ply Heavy Kraft Cardboard",
       "specDimensions": "16 × 12 × 10 inches (406 × 305 × 254 mm)",
       "specStrength": "Holds up to 22 kg safely",
@@ -59,7 +59,7 @@
       "shortDesc": "Everyday size corrugated boxes for clothes, skincare, gadgets, and small parcels.",
       "fullDesc": "Lightweight yet crush-resistant 3-ply box that folds shut cleanly without wasted cardboard. Perfect for daily online orders, gift boxes, and local courier parcels.",
       "imageUrl": "/images/carton-d2c.jpg",
-      "secondaryImageUrl": "/images/custom-box.jpg",
+      "secondaryImageUrl": "/images/plain-boxes-stack.jpg",
       "specMaterial": "3-Ply Crisp Kraft Cardboard",
       "specDimensions": "10 × 8 × 4 inches (254 × 203 × 102 mm)",
       "specStrength": "Holds up to 8 kg safely",
@@ -156,7 +156,7 @@
       "shortDesc": "Waterproof white poly mailers with opaque black inner lining and peel-and-seal flap.",
       "fullDesc": "Clean matte-white poly shipping envelopes that seal permanently once pressed. Waterproof, tear-resistant, and dark inside so no one can peek at what you are sending.",
       "imageUrl": "/images/white-courier-bag.jpg",
-      "secondaryImageUrl": "/images/kraft-mailer.jpg",
+      "secondaryImageUrl": "/images/courier-pod-bag.jpg",
       "specMaterial": "65-Micron Strong Poly Film",
       "specDimensions": "12 × 16 inches + Peel Seal Flap",
       "specStrength": "Waterproof & Tamper-Proof Seal",
@@ -205,8 +205,8 @@
       "categoryName": "Courier Bags",
       "shortDesc": "Heavy-duty courier pouch with a built-in clear pocket on the front for bills and shipping labels.",
       "fullDesc": "Ideal for Amazon, Flipkart, Meesho, and courier sellers. Simply slip your printed bill into the clear front sleeve and seal the bag—saves time and keeps labels safe from rain.",
-      "imageUrl": "/images/padded-mailer-alt.jpg",
-      "secondaryImageUrl": "/images/white-courier-bag.jpg",
+      "imageUrl": "/images/courier-pod-bag.jpg",
+      "secondaryImageUrl": "/images/padded-mailer-alt.jpg",
       "specMaterial": "70-Micron Poly + Clear Front Pocket",
       "specDimensions": "10 × 14 inches + Pocket",
       "specStrength": "Rainproof Invoice & AWB Pocket",
@@ -256,7 +256,7 @@
       "shortDesc": "100% plant-starch biodegradable shipping mailers compliant with plastic-free rules.",
       "fullDesc": "Made from corn-starch plant polymers that break down cleanly in composting soil. Gives you the same waterproof strength as plastic bags with zero plastic waste.",
       "imageUrl": "/images/garment-bio-bag.jpg",
-      "secondaryImageUrl": "/images/kraft-mailer.jpg",
+      "secondaryImageUrl": "/images/kraft-courier-bags.jpg",
       "specMaterial": "60-Micron Plant-Based Biodegradable Film",
       "specDimensions": "10 × 13 inches + Seal Flap",
       "specStrength": "Certified Plastic-Free · Strong Weld",
@@ -306,7 +306,7 @@
       "shortDesc": "Crystal-clear press-and-seal zip pouches for parts, snacks, stationery, and cables.",
       "fullDesc": "Reusable crystal-clear polyethylene bags with an airtight snap-shut zip top. Keep accessories dust-free, organized, and neatly packed for shelves or courier boxes.",
       "imageUrl": "/images/ziplock-bags.jpg",
-      "secondaryImageUrl": "/images/clear-bopp-bags.jpg",
+      "secondaryImageUrl": "/images/clear-zip-red.jpg",
       "specMaterial": "50-Micron Food-Safe Clear Poly",
       "specDimensions": "6 × 8 inches (152 × 203 mm)",
       "specStrength": "Airtight Snap Zip Closure",
@@ -356,7 +356,7 @@
       "categoryName": "Bubble Wrap & Padding",
       "shortDesc": "Ready-to-ship envelopes with soft air-bubble lining inside for phones, books, and cosmetics.",
       "fullDesc": "Just slide in your fragile item, peel the adhesive strip, and seal—no extra wrapping needed. Lighter and faster than packing a small box while giving 360° cushion safety.",
-      "imageUrl": "/images/padded-envelope-kraft.jpg",
+      "imageUrl": "/images/kraft-bubble-mailer.jpg",
       "secondaryImageUrl": "/images/bubble-courier.jpg",
       "specMaterial": "Kraft / Poly Outer + Bubble Cushion Lining",
       "specDimensions": "8 × 11 inches + Self-Seal Flap",
@@ -408,7 +408,7 @@
       "shortDesc": "Long 100-meter clear air-bubble wrap roll that keeps its bounce around glass and furniture.",
       "fullDesc": "Dual-layer air bubbles hold pressure much longer than thin cheap wraps, so fragile items stay safe during rough transport or storage.",
       "imageUrl": "/images/bubble-roll.jpg",
-      "secondaryImageUrl": "/images/honeycomb-wrap-box.jpg",
+      "secondaryImageUrl": "/images/kraft-bubble-mailer.jpg",
       "specMaterial": "Dual-Layer Clear LDPE Air Bubbles",
       "specDimensions": "1 Meter Wide × 100 Meters Long",
       "specStrength": "Long-Hold 10 mm Protective Bubbles",
@@ -457,8 +457,8 @@
       "categoryName": "Bubble Wrap & Padding",
       "shortDesc": "Plastic-free expandable kraft paper wrap that locks onto itself—zero tape needed inside.",
       "fullDesc": "Simply pull the kraft paper to expand into a 3D honeycomb net that cushions ceramics, candles, jars, and gifts cleanly while keeping your brand 100% plastic-free.",
-      "imageUrl": "/images/honeycomb-wrap-box.jpg",
-      "secondaryImageUrl": "/images/eco-honeycomb-kit.jpg",
+      "imageUrl": "/images/honeycomb-roll.jpg",
+      "secondaryImageUrl": "/images/honeycomb-wrap-box.jpg",
       "specMaterial": "80 GSM Virgin Brown Kraft Paper",
       "specDimensions": "50 cm Wide × 250 m Roll (Stretches to 400m)",
       "specStrength": "Self-Locking Paper Hex Cells",
@@ -504,8 +504,8 @@
       "categoryName": "Tapes, Stretch & Sacks",
       "shortDesc": "Tough stretchy plastic wrap for wrapping stacked boxes, furniture, luggage, and pallets.",
       "fullDesc": "High-stretch cling wrap that tightly bundles stacked cartons together and protects furniture or pallets from dust, scratches, and rain without leaving sticky glue.",
-      "imageUrl": "/images/stretch-wrap.jpg",
-      "secondaryImageUrl": "/images/forklift-pallet.jpg",
+      "imageUrl": "/images/stretch-roll.jpg",
+      "secondaryImageUrl": "/images/stretch-wrap.jpg",
       "specMaterial": "23-Micron Heavy Cling Wrap",
       "specDimensions": "500 mm (20 in) Wide · 3.2 kg per Roll",
       "specStrength": "300% Stretch · Tear-Resistant",
@@ -554,8 +554,8 @@
       "categoryName": "Tapes, Stretch & Sacks",
       "shortDesc": "Giant heavy-duty white woven bags to combine 15–30 small parcels into one big shipment.",
       "fullDesc": "Tear-proof double-stitched woven bags built to bundle smaller courier bags, clothes, hardware, grains, or bulky consignments safely.",
-      "imageUrl": "/images/woven-hdpe-sack.jpg",
-      "secondaryImageUrl": "/images/woven-fibc-trailer.jpg",
+      "imageUrl": "/images/woven-sack-clean.jpg",
+      "secondaryImageUrl": "/images/woven-hdpe-sack.jpg",
       "specMaterial": "Heavy Woven PP / Natural Jute",
       "specDimensions": "24 × 38 inches (Fits up to 50 kg)",
       "specStrength": "Double Chain-Stitched Bottom",
@@ -605,7 +605,7 @@
       "shortDesc": "Standard A4 sticker paper cut into 4 peel-and-stick shipping labels—works in any home printer.",
       "fullDesc": "Works effortlessly in ordinary laser or inkjet printers. Just print 4 Amazon, Flipkart, or courier shipping labels on one sheet, peel them off, and stick onto boxes or bags.",
       "imageUrl": "/images/a4-label-sheets.jpg",
-      "secondaryImageUrl": "/images/label-printer-roll.jpg",
+      "secondaryImageUrl": "/images/thermal-label-rolls.jpg",
       "specMaterial": "Matte Self-Adhesive A4 Sticker Sheet",
       "specDimensions": "A4 Page (4 Labels per Sheet)",
       "specStrength": "Works in Any Normal Office Printer",
@@ -655,8 +655,8 @@
       "categoryName": "Labels & Stickers",
       "shortDesc": "Peel-and-stick 4×6 inch thermal label rolls (1,000 per roll)—no ink required for printing.",
       "fullDesc": "Water-resistant, oil-proof 4×6 shipping sticker roll compatible with Zebra, TSC, TVS, and standard desktop thermal label printers.",
-      "imageUrl": "/images/label-printer-roll.jpg",
-      "secondaryImageUrl": "/images/a4-label-sheets.jpg",
+      "imageUrl": "/images/thermal-label-rolls.jpg",
+      "secondaryImageUrl": "/images/label-printer-roll.jpg",
       "specMaterial": "Waterproof Direct Thermal Paper",
       "specDimensions": "4 × 6 inches · 1,000 Stickers per Roll",
       "specStrength": "Zero Ink Needed · Scuff Resistant",
@@ -697,46 +697,45 @@
     {
       "id": "csl-cst-bag-tape",
       "sku": "CST-TAPE-BAG",
-      "name": "Logo-Printed Tapes & Custom Mailers",
+      "name": "Custom Logo-Printed Packing Tapes",
       "categoryId": "custom",
       "categoryName": "Custom Packaging",
-      "shortDesc": "Print your business name or logo onto courier bags and sealing tapes for instant branding.",
-      "fullDesc": "Put your logo directly on your packing tape and poly mailers so every box showcases your brand and prevents tampering on the road. Upload or describe your logo at checkout.",
+      "shortDesc": "Print your shop logo directly onto strong kraft or white packing tape rolls for every parcel.",
+      "fullDesc": "Make every sealed box showcase your brand name while stopping transit tampering. Printed cleanly in crisp ink across kraft or white BOPP rolls.",
       "imageUrl": "/images/custom-tapes.jpg",
-      "secondaryImageUrl": "/images/custom-box.jpg",
-      "specMaterial": "Custom Printed BOPP Tape + Co-Ex Mailer",
-      "specDimensions": "48mm×65m Tape + 10×14 or 12×16 Bags",
+      "secondaryImageUrl": "/images/tape-dispenser-gun.jpg",
+      "specMaterial": "Custom Printed BOPP / Kraft Tape",
+      "specDimensions": "48 mm × 65 m Standard Roll",
       "specStrength": "Sharp Weatherproof Brand Printing",
-      "unitWeightGrams": 22,
-      "packMultiple": 250,
-      "palletCapacity": 25000,
+      "unitWeightGrams": 190,
+      "packMultiple": 36,
+      "palletCapacity": 2500,
       "leadTimeDays": 6,
       "badge": "Custom Branded",
       "variants": [
-        "1-Color Logo Print",
-        "2-Color Combo",
-        "Full Multi-Color"
+        "White Base Logo Print",
+        "Brown Kraft Eco Print"
       ],
       "tiers": [
         {
-          "minQty": 250,
-          "label": "Starter Brand Lot (250)",
-          "unitPrice": 7.9
+          "minQty": 36,
+          "label": "1 Box (36 Rolls)",
+          "unitPrice": 82
         },
         {
-          "minQty": 1000,
-          "label": "1,000 Sets",
-          "unitPrice": 6.4
+          "minQty": 108,
+          "label": "3 Boxes (108 Rolls)",
+          "unitPrice": 69
         },
         {
-          "minQty": 5000,
-          "label": "5,000 Sets",
-          "unitPrice": 5.1
+          "minQty": 360,
+          "label": "10 Boxes (360 Rolls)",
+          "unitPrice": 58
         },
         {
-          "minQty": 15000,
-          "label": "Wholesale 15,000+",
-          "unitPrice": 4.1
+          "minQty": 1440,
+          "label": "Wholesale 1,440+",
+          "unitPrice": 49
         }
       ],
       "highlights": [
@@ -751,10 +750,10 @@
       "name": "All-in-One Online Seller Starter Kit",
       "categoryId": "custom",
       "categoryName": "Custom Packaging",
-      "shortDesc": "Complete starter combo bundle: mixed cartons, courier bags, zip bags & packing tape.",
-      "fullDesc": "Skip picking individual sizes—one bundle gives you everyday 3-ply boxes, white courier pouches with bill pockets, and clear high-tack tape so your shop can ship today.",
-      "imageUrl": "/images/packing-line.jpg",
-      "secondaryImageUrl": "/images/padded-mailer-alt.jpg",
+      "shortDesc": "Complete starter combo bundle: flat-packed boxes, courier bags, and sealing tape in one lot.",
+      "fullDesc": "Skip picking individual sizes—one bundle gives you everyday 3-ply flat boxes, white courier pouches with bill pockets, and clear high-tack tape so your shop can ship today.",
+      "imageUrl": "/images/plain-boxes-stack.jpg",
+      "secondaryImageUrl": "/images/packing-tape-gun.jpg",
       "specMaterial": "Boxes + Courier Pouches + 2 Tapes",
       "specDimensions": "100-Shipment Complete Ready Bundle",
       "specStrength": "Covers 100 Daily Orders Out of Box",
@@ -798,15 +797,15 @@
     {
       "id": "csl-cst-paper-bag",
       "sku": "CST-KRAFT-BAG",
-      "name": "Thick Brown Kraft Paper Courier Bags",
+      "name": "Expandable Brown Kraft Paper Mailers",
       "categoryId": "custom",
       "categoryName": "Custom Packaging",
-      "shortDesc": "Strong plastic-free expandable brown paper courier envelopes with built-in bottom gusset.",
-      "fullDesc": "Eco-friendly expandable paper mailers stiff enough to hold folded garments, shoe boxes, books, and clothing orders neatly without using any plastic bags.",
+      "shortDesc": "Strong plastic-free expandable brown paper shipping envelopes with peel-seal flap.",
+      "fullDesc": "Eco-friendly thick paper mailers stiff enough to hold folded clothes, shoe boxes, books, and clothing orders neatly without using any plastic bags.",
       "imageUrl": "/images/kraft-courier-bags.jpg",
-      "secondaryImageUrl": "/images/eco-honeycomb-kit.jpg",
+      "secondaryImageUrl": "/images/kraft-mailer.jpg",
       "specMaterial": "Thick 100 GSM Brown Kraft Paper",
-      "specDimensions": "11 × 15 inches + Wide Bottom Gusset",
+      "specDimensions": "11 × 15 inches + Wide Side Gusset",
       "specStrength": "Double Glue Strip + Tear-Open Zip",
       "unitWeightGrams": 42,
       "packMultiple": 100,
@@ -815,7 +814,7 @@
       "badge": "100% Paper",
       "variants": [
         "Natural Brown Kraft",
-        "Crisp Bleached White"
+        "Flat White Kraft"
       ],
       "tiers": [
         {
@@ -1054,7 +1053,7 @@
       "shortDesc": "Thick bend-proof patterned cardboard mailers for prints, calendars, cosmetics & gifts.",
       "fullDesc": "Made from rigid 350 GSM board so certificates, photographs, invitations, and boutique orders never bend or fold during delivery.",
       "imageUrl": "/images/colored-mailers-alt.jpg",
-      "secondaryImageUrl": "/images/custom-drawer-box.jpg",
+      "secondaryImageUrl": "/images/kraft-mailer.jpg",
       "specMaterial": "350 GSM Stiff Cardboard",
       "specDimensions": "9.5 × 12.5 inches + Tear Strip",
       "specStrength": "Bend-Proof Flat Card Protection",
@@ -1253,8 +1252,8 @@
       "categoryName": "Zip Lock & Clear Bags",
       "shortDesc": "Soft frosted matte bags with smooth slider zipper—built for shirts, dresses, and boutiques.",
       "fullDesc": "Upgrades clothing and shoe packaging instantly. Soft-touch 80-micron frosted pouch feels premium in hand and features a small vent pinhole so stacks stay flat inside boxes.",
-      "imageUrl": "/images/frosted-garment-bag.jpg",
-      "secondaryImageUrl": "/images/mesh-zip-pouch.jpg",
+      "imageUrl": "/images/frosted-slider-bag.jpg",
+      "secondaryImageUrl": "/images/clear-bopp-bags.jpg",
       "specMaterial": "80-Micron Soft Frosted Film",
       "specDimensions": "12 × 15 inches + Slider Zip",
       "specStrength": "Smooth Sliding Track + Air Vent",
@@ -1304,8 +1303,8 @@
       "categoryName": "Tapes, Stretch & Sacks",
       "shortDesc": "Extra-long 100-meter strong packing tape that sticks firmly even in hot or humid weather.",
       "fullDesc": "No more peeling corners or snapping tape halfway through packing. Our 48 mm wide rolls have strong acrylic adhesive and longer 100-meter yardage than normal market rolls.",
-      "imageUrl": "/images/packing-tape-gun.jpg",
-      "secondaryImageUrl": "/images/tape-roll.jpg",
+      "imageUrl": "/images/tape-roll.jpg",
+      "secondaryImageUrl": "/images/packing-tape-gun.jpg",
       "specMaterial": "46-Micron Strong BOPP + High-Stick Glue",
       "specDimensions": "48 mm (2 inch) × 100 Meters per Roll",
       "specStrength": "Long 100m Roll · Zero Peeling",
@@ -1345,6 +1344,206 @@
         "Stays clear without yellowing",
         "Extra-long 100m yardage",
         "Works by hand or tape dispenser"
+      ]
+    },
+    {
+      "id": "csl-pch-mesh-a4",
+      "sku": "ZIP-MESH-A4",
+      "name": "Zippered Mesh Document & Travel Pouches",
+      "categoryId": "zip-bags",
+      "categoryName": "Zip Lock & Clear Bags",
+      "shortDesc": "Reusable waterproof plastic mesh pouches with orange zip slider for papers, bills, and kits.",
+      "fullDesc": "Keep invoices, product manuals, travel cables, tools, and small stationery accessories organized cleanly inside this tear-resistant mesh pouch with smooth color-coded zipper.",
+      "imageUrl": "/images/mesh-zip-pouch.jpg",
+      "secondaryImageUrl": "/images/clear-zip-red.jpg",
+      "specMaterial": "Heavy Waterproof PVC Mesh",
+      "specDimensions": "A4 Size (13 × 9.5 inches)",
+      "specStrength": "Smooth Corded Orange Zipper",
+      "unitWeightGrams": 34,
+      "packMultiple": 50,
+      "palletCapacity": 15000,
+      "leadTimeDays": 1,
+      "badge": "Utility Favorite",
+      "variants": [
+        "Orange Zip A4",
+        "Assorted Colors"
+      ],
+      "tiers": [
+        {
+          "minQty": 50,
+          "label": "Pack of 50",
+          "unitPrice": 18
+        },
+        {
+          "minQty": 200,
+          "label": "Pack of 200",
+          "unitPrice": 14.5
+        },
+        {
+          "minQty": 1000,
+          "label": "Pack of 1,000",
+          "unitPrice": 11.8
+        },
+        {
+          "minQty": 5000,
+          "label": "Wholesale 5,000+",
+          "unitPrice": 9.5
+        }
+      ],
+      "highlights": [
+        "Water-resistant heavy PVC mesh",
+        "Great for bills, electronics & travel",
+        "Easy visibility from outside"
+      ]
+    },
+    {
+      "id": "csl-sec-tape-gun",
+      "sku": "TAPE-GUN-SET",
+      "name": "Handheld Tape Dispenser Gun + 6 Rolls",
+      "categoryId": "tape-film",
+      "categoryName": "Tapes, Stretch & Sacks",
+      "shortDesc": "Ergonomic steel-blade packing tape gun bundled with 6 wide high-tack carton sealing rolls.",
+      "fullDesc": "Tape dozens of boxes in half the time without searching for the tape end. Includes a balanced handheld trigger dispenser with safety blade shield and 6 industrial 48 mm rolls.",
+      "imageUrl": "/images/tape-dispenser-gun.jpg",
+      "secondaryImageUrl": "/images/packing-tape-gun.jpg",
+      "specMaterial": "Steel Frame Gun + 6 BOPP Rolls",
+      "specDimensions": "Fits Standard 48 mm (2 inch) Rolls",
+      "specStrength": "Sharp Rust-Proof Blade + Tension Brake",
+      "unitWeightGrams": 1580,
+      "packMultiple": 1,
+      "palletCapacity": 160,
+      "leadTimeDays": 1,
+      "badge": "Speed Packer",
+      "variants": [
+        "Gun + 6 Brown Rolls",
+        "Gun + 6 Clear Rolls"
+      ],
+      "tiers": [
+        {
+          "minQty": 1,
+          "label": "1 Set (Gun + 6 Rolls)",
+          "unitPrice": 540
+        },
+        {
+          "minQty": 4,
+          "label": "4 Sets",
+          "unitPrice": 480
+        },
+        {
+          "minQty": 12,
+          "label": "12 Sets",
+          "unitPrice": 420
+        },
+        {
+          "minQty": 30,
+          "label": "Wholesale 30+ Sets",
+          "unitPrice": 375
+        }
+      ],
+      "highlights": [
+        "Ready to load out of box",
+        "Stops tape waste & tangling",
+        "Comfortable grip for daily packing"
+      ]
+    },
+    {
+      "id": "csl-lbl-doc-pouch",
+      "sku": "LBL-DOC-SLV",
+      "name": "Clear Stick-On Shipping Document Pouches",
+      "categoryId": "labels",
+      "categoryName": "Labels & Stickers",
+      "shortDesc": "Peel-and-stick transparent front pockets that keep printed invoices dry and visible on boxes.",
+      "fullDesc": "Just insert your folded GST invoice, warranty card, or packing slip into the clear plastic pouch, peel off the backing paper, and stick straight onto any cardboard box or parcel.",
+      "imageUrl": "/images/padded-mailer-alt.jpg",
+      "secondaryImageUrl": "/images/courier-pod-bag.jpg",
+      "specMaterial": "45-Micron Clear Self-Adhesive Film",
+      "specDimensions": "6.5 × 9.5 inches (Fits Folded A4)",
+      "specStrength": "Rainproof Full-Back Adhesive",
+      "unitWeightGrams": 6,
+      "packMultiple": 250,
+      "palletCapacity": 45000,
+      "leadTimeDays": 1,
+      "badge": "Dispatch Saver",
+      "variants": [
+        "Plain Clear Front",
+        "Documents Enclosed Printed"
+      ],
+      "tiers": [
+        {
+          "minQty": 250,
+          "label": "Pack of 250",
+          "unitPrice": 1.9
+        },
+        {
+          "minQty": 1000,
+          "label": "Pack of 1,000",
+          "unitPrice": 1.45
+        },
+        {
+          "minQty": 5000,
+          "label": "Pack of 5,000",
+          "unitPrice": 1.15
+        },
+        {
+          "minQty": 20000,
+          "label": "Wholesale 20,000+",
+          "unitPrice": 0.9
+        }
+      ],
+      "highlights": [
+        "Protects paper bills from rain",
+        "Sticks flat onto any carton",
+        "Saves tape over barcodes"
+      ]
+    },
+    {
+      "id": "csl-cst-sos-bags",
+      "sku": "CST-SOS-BAGS",
+      "name": "Stand-Up Brown Kraft Paper Shopping Bags",
+      "categoryId": "custom",
+      "categoryName": "Custom Packaging",
+      "shortDesc": "Flat-bottom brown kraft carry & takeaway bags for bakeries, cafés, groceries, and retail stores.",
+      "fullDesc": "Crisp stand-up SOS gusseted brown paper bags that open wide for fast counter packing of food orders, bakery boxes, clothing, or pharmacy bottles.",
+      "imageUrl": "/images/eco-honeycomb-kit.jpg",
+      "secondaryImageUrl": "/images/kraft-courier-bags.jpg",
+      "specMaterial": "90 GSM Heavy Square-Bottom Kraft",
+      "specDimensions": "10 × 12 × 5 inches (Flat Bottom)",
+      "specStrength": "Stands Upright Open for Fast Packing",
+      "unitWeightGrams": 36,
+      "packMultiple": 100,
+      "palletCapacity": 14000,
+      "leadTimeDays": 1,
+      "badge": "Food & Retail",
+      "variants": [
+        "Medium Takeaway",
+        "Large Grocery"
+      ],
+      "tiers": [
+        {
+          "minQty": 100,
+          "label": "Pack of 100",
+          "unitPrice": 8.5
+        },
+        {
+          "minQty": 500,
+          "label": "Pack of 500",
+          "unitPrice": 6.9
+        },
+        {
+          "minQty": 2500,
+          "label": "Pack of 2,500",
+          "unitPrice": 5.5
+        },
+        {
+          "minQty": 10000,
+          "label": "Wholesale 10,000+",
+          "unitPrice": 4.4
+        }
+      ],
+      "highlights": [
+        "Food-safe virgin brown kraft",
+        "Stands upright on packing tables",
+        "Zero plastic biodegradable bag"
       ]
     }
   ],
