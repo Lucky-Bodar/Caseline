@@ -1,31 +1,36 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowUp, CheckCircle2 } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUp, CheckCircle2, MessageCircle, X } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
-import { CustomAndHelpSection } from './components/CustomAndHelpSection';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { Navbar } from './components/Navbar';
-import { OrdersSection } from './components/OrdersSection';
-import { ProductDetailModal } from './components/ProductDetailModal';
-import { ShopSection } from './components/ShopSection';
+import { CartPageView } from './components/CartPageView';
+import { CatalogView } from './components/CatalogView';
+import { CheckoutView } from './components/CheckoutView';
+import { ActiveRoute, HeaderNav } from './components/HeaderNav';
+import { HomeView } from './components/HomeView';
+import { OrdersView } from './components/OrdersView';
+import { ProductView } from './components/ProductView';
+import { StoreFooter } from './components/StoreFooter';
+import { WishlistView } from './components/WishlistView';
+import { POLICY_DOCS } from './data/storefrontConfig';
 import { api } from './lib/api';
 import { CartItem, OrderRecord, Product } from './types';
 
-const CART_STORAGE_KEY = 'caseline_simple_cart_v1';
-const SAVED_STORAGE_KEY = 'caseline_saved_ids_v1';
+const CART_STORAGE_KEY = 'caseline_store_cart_v3';
+const WISHLIST_STORAGE_KEY = 'caseline_store_wishlist_v3';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [activeRoute, setActiveRoute] = useState<ActiveRoute>('home');
   const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategoryLabel, setActiveCategoryLabel] = useState('ALL PACKAGING PRODUCTS');
   const [searchQuery, setSearchQuery] = useState('');
-  const [onlySaved, setOnlySaved] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  const [savedIds, setSavedIds] = useState<string[]>(() => {
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(SAVED_STORAGE_KEY);
+      const raw = localStorage.getItem(WISHLIST_STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -41,46 +46,62 @@ export default function App() {
     }
   });
 
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [cartOpen, setCartOpen] = useState(false);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [highlightedOrderNumber, setHighlightedOrderNumber] = useState('');
-  const [toastMsg, setToastMsg] = useState('');
   const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // Floating Chat & Policy & Custom Request Modals
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatName, setChatName] = useState('');
+  const [chatEmail, setChatEmail] = useState('');
+  const [chatMsg, setChatMsg] = useState('');
+  const [chatDoneCode, setChatDoneCode] = useState('');
+  const [chatBusy, setChatBusy] = useState(false);
+
+  const [customModalOpen, setCustomModalOpen] = useState(false);
+  const [customName, setCustomName] = useState('');
+  const [customEmail, setCustomEmail] = useState('');
+  const [customPhone, setCustomPhone] = useState('');
+  const [customType, setCustomType] = useState('Custom Printed Boxes');
+  const [customSize, setCustomSize] = useState('');
+  const [customQty, setCustomQty] = useState('250');
+  const [customDoneCode, setCustomDoneCode] = useState('');
+  const [customBusy, setCustomBusy] = useState(false);
+
+  const [activePolicyKey, setActivePolicyKey] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch {
-      // ignore storage quota errors
+      // ignore storage quota
     }
   }, [cart]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
+      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistIds));
     } catch {
-      // ignore storage quota errors
+      // ignore storage quota
     }
-  }, [savedIds]);
+  }, [wishlistIds]);
 
   const loadOrders = useCallback(async () => {
     try {
       const res = await api.listOrders();
       setOrders(res.orders || []);
     } catch {
-      // ignore if offline
+      // keep fallback
     }
   }, []);
 
   useEffect(() => {
     let active = true;
-    async function loadStore() {
+    async function init() {
       setLoading(true);
       try {
         const res = await api.getProducts();
-        if (active && res.products?.length) {
-          setProducts(res.products);
-        }
+        if (active && res.products?.length) setProducts(res.products);
       } catch {
         try {
           const snapRes = await fetch('/fallback-snapshot.json');
@@ -97,35 +118,48 @@ export default function App() {
       }
       loadOrders();
     }
-    loadStore();
+    init();
     return () => {
       active = false;
     };
   }, [loadOrders]);
 
   useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 450);
+    const onScroll = () => setShowScrollTop(window.scrollY > 360);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    setTimeout(() => {
-      setToastMsg((prev) => (prev === msg ? '' : prev));
-    }, 3200);
-  }, []);
-
-  const handleNavigate = (sectionId: string) => {
-    if (sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const navigateTo = (route: ActiveRoute) => {
+    setActiveRoute(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAddToCart = (product: Product, quantity: number, variant?: string) => {
+  const handleSelectCategory = (catId: string, label: string, search = '') => {
+    setActiveCategory(catId);
+    setActiveCategoryLabel(label);
+    setSearchQuery(search);
+    navigateTo('collection');
+  };
+
+  const handleSearchSubmit = (q: string) => {
+    setActiveCategory('all');
+    setActiveCategoryLabel(q.trim() ? `SEARCH RESULTS: "${q.trim()}"` : 'ALL PACKAGING PRODUCTS');
+    setSearchQuery(q);
+    navigateTo('collection');
+  };
+
+  const handleSelectProduct = (product: Product) => {
+    setSelectedProduct(product);
+    navigateTo('product');
+  };
+
+  const handleAddToCart = (
+    product: Product,
+    quantity: number,
+    variant?: string,
+    openDrawer = true
+  ) => {
     setCart((prev) => {
       const idx = prev.findIndex(
         (it) => it.product.id === product.id && (it.selectedVariant || '') === (variant || '')
@@ -137,10 +171,14 @@ export default function App() {
       }
       return [...prev, { product, quantity, selectedVariant: variant }];
     });
-    showToast(`Added ${quantity} × ${product.name} to cart`);
+    if (openDrawer) setCartDrawerOpen(true);
   };
 
-  const handleUpdateQty = (productId: string, selectedVariant: string | undefined, qty: number) => {
+  const handleUpdateQty = (
+    productId: string,
+    selectedVariant: string | undefined,
+    qty: number
+  ) => {
     setCart((prev) =>
       prev.map((it) =>
         it.product.id === productId && (it.selectedVariant || '') === (selectedVariant || '')
@@ -153,144 +191,445 @@ export default function App() {
   const handleRemoveItem = (productId: string, selectedVariant: string | undefined) => {
     setCart((prev) =>
       prev.filter(
-        (it) => !(it.product.id === productId && (it.selectedVariant || '') === (selectedVariant || ''))
+        (it) =>
+          !(it.product.id === productId && (it.selectedVariant || '') === (selectedVariant || ''))
       )
     );
   };
 
-  const handleToggleSave = (productId: string) => {
-    setSavedIds((prev) =>
+  const handleToggleWishlist = (productId: string) => {
+    setWishlistIds((prev) =>
       prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
     );
   };
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: products.length };
-    for (const p of products) {
-      counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
-    }
-    return counts;
-  }, [products]);
-
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return products.filter((p) => {
-      if (onlySaved && !savedIds.includes(p.id)) return false;
-      if (!onlySaved && activeCategory !== 'all' && p.categoryId !== activeCategory) return false;
+      if (activeCategory !== 'all' && p.categoryId !== activeCategory) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
         p.categoryName.toLowerCase().includes(q) ||
         p.shortDesc.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q)
+        p.sku.toLowerCase().includes(q) ||
+        p.specMaterial.toLowerCase().includes(q)
       );
     });
-  }, [products, onlySaved, savedIds, activeCategory, searchQuery]);
+  }, [products, activeCategory, searchQuery]);
+
+  const wishlistedProducts = useMemo(
+    () => products.filter((p) => wishlistIds.includes(p.id)),
+    [products, wishlistIds]
+  );
+
+  const handleChatSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setChatBusy(true);
+    try {
+      const res = await api.submitContact({
+        name: chatName,
+        email: chatEmail,
+        message: chatMsg,
+      });
+      setChatDoneCode(res.inquiry.inquiryCode);
+    } catch {
+      setChatDoneCode('SENT');
+    } finally {
+      setChatBusy(false);
+    }
+  };
+
+  const handleCustomSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCustomBusy(true);
+    try {
+      const res = await api.submitCustomRequest({
+        name: customName,
+        email: customEmail,
+        phone: customPhone,
+        category: customType,
+        sizeDetails: customSize,
+        quantity: Number(customQty) || 250,
+      });
+      setCustomDoneCode(res.request.requestCode);
+    } catch {
+      setCustomDoneCode('REQ-LOGGED');
+    } finally {
+      setCustomBusy(false);
+    }
+  };
+
+  const activePolicy = activePolicyKey ? POLICY_DOCS[activePolicyKey] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
-      <Navbar
+    <div className="min-h-screen flex flex-col bg-white text-[#1E1E1E]">
+      <HeaderNav
         cartCount={cart.length}
-        savedCount={savedIds.length}
+        wishlistCount={wishlistIds.length}
         searchQuery={searchQuery}
-        onlySaved={onlySaved}
-        onSearchChange={setSearchQuery}
-        onToggleSaved={() => setOnlySaved((v) => !v)}
-        onOpenCart={() => setCartOpen(true)}
-        onNavigate={handleNavigate}
+        activeRoute={activeRoute}
+        activeCategoryLabel={activeCategoryLabel}
+        onSearchSubmit={handleSearchSubmit}
+        onSelectCategory={handleSelectCategory}
+        onNavigateRoute={navigateTo}
+        onOpenCartDrawer={() => setCartDrawerOpen(true)}
+        onOpenCustomModal={() => setCustomModalOpen(true)}
       />
 
       <main className="flex-1">
-        <HeroSection onSelectCategory={setActiveCategory} onNavigate={handleNavigate} />
-
-        <ShopSection
-          products={filteredProducts}
-          loading={loading}
-          activeCategory={activeCategory}
-          searchQuery={searchQuery}
-          onlySaved={onlySaved}
-          savedIds={savedIds}
-          categoryCounts={categoryCounts}
-          onSelectCategory={setActiveCategory}
-          onSearchChange={setSearchQuery}
-          onToggleSavedFilter={() => setOnlySaved((v) => !v)}
-          onToggleSaveProduct={handleToggleSave}
-          onAddToCart={handleAddToCart}
-          onInspectProduct={setSelectedProduct}
-        />
-
-        <OrdersSection
-          recentOrders={orders}
-          highlightedOrderNumber={highlightedOrderNumber}
-          onRefreshOrders={loadOrders}
-          onOrderUpdated={(updated) => {
-            setOrders((prev) =>
-              prev.map((o) => (o.orderNumber === updated.orderNumber ? updated : o))
-            );
-          }}
-        />
-
-        <CustomAndHelpSection />
+        {loading ? (
+          <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-16 text-center text-xs text-gray-400">
+            Loading Caseline Packaging Store...
+          </div>
+        ) : activeRoute === 'home' ? (
+          <HomeView
+            products={products}
+            wishlistIds={wishlistIds}
+            onSelectCategory={handleSelectCategory}
+            onSelectProduct={handleSelectProduct}
+            onToggleWishlist={handleToggleWishlist}
+          />
+        ) : activeRoute === 'collection' ? (
+          <CatalogView
+            products={filteredProducts}
+            activeCategory={activeCategory}
+            activeCategoryLabel={activeCategoryLabel}
+            searchQuery={searchQuery}
+            wishlistIds={wishlistIds}
+            onGoHome={() => navigateTo('home')}
+            onSelectCategory={handleSelectCategory}
+            onSearchChange={setSearchQuery}
+            onSelectProduct={handleSelectProduct}
+            onToggleWishlist={handleToggleWishlist}
+          />
+        ) : activeRoute === 'product' && selectedProduct ? (
+          <ProductView
+            product={selectedProduct}
+            isWishlisted={wishlistIds.includes(selectedProduct.id)}
+            onGoHome={() => navigateTo('home')}
+            onBackToCollection={() =>
+              handleSelectCategory(selectedProduct.categoryId, selectedProduct.categoryName)
+            }
+            onToggleWishlist={handleToggleWishlist}
+            onAddToCart={handleAddToCart}
+            onBuyNow={(p, q, v) => {
+              handleAddToCart(p, q, v, false);
+              navigateTo('checkout');
+            }}
+          />
+        ) : activeRoute === 'wishlist' ? (
+          <WishlistView
+            products={wishlistedProducts}
+            onGoHome={() => navigateTo('home')}
+            onSelectProduct={handleSelectProduct}
+            onRemoveWishlist={handleToggleWishlist}
+          />
+        ) : activeRoute === 'cart' ? (
+          <CartPageView
+            items={cart}
+            onGoHome={() => navigateTo('home')}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+            onProceedToCheckout={() => navigateTo('checkout')}
+            onContinueShopping={() => handleSelectCategory('all', 'ALL PACKAGING PRODUCTS')}
+            onOpenPolicy={(k) => setActivePolicyKey(k)}
+          />
+        ) : activeRoute === 'checkout' ? (
+          <CheckoutView
+            items={cart}
+            onGoHome={() => navigateTo('home')}
+            onBackToCart={() => navigateTo('cart')}
+            onOrderCreated={(newOrder) => {
+              setOrders((prev) => [
+                newOrder,
+                ...prev.filter((o) => o.orderNumber !== newOrder.orderNumber),
+              ]);
+              setHighlightedOrderNumber(newOrder.orderNumber);
+            }}
+            onClearCart={() => setCart([])}
+            onViewOrders={(ordNum) => {
+              setHighlightedOrderNumber(ordNum);
+              navigateTo('orders');
+            }}
+          />
+        ) : (
+          <OrdersView
+            recentOrders={orders}
+            highlightedOrderNumber={highlightedOrderNumber}
+            onGoHome={() => navigateTo('home')}
+            onRefreshOrders={loadOrders}
+            onOrderUpdated={(updated) => {
+              setOrders((prev) =>
+                prev.map((o) => (o.orderNumber === updated.orderNumber ? updated : o))
+              );
+            }}
+          />
+        )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
-
-      <ProductDetailModal
-        product={selectedProduct}
-        isSaved={selectedProduct ? savedIds.includes(selectedProduct.id) : false}
-        onClose={() => setSelectedProduct(null)}
-        onToggleSave={handleToggleSave}
-        onAddToCart={handleAddToCart}
+      <StoreFooter
+        onOpenPolicy={(k) => setActivePolicyKey(k)}
+        onNavigateRoute={navigateTo}
+        onOpenChat={() => setChatOpen(true)}
       />
 
+      {/* Right Slide-Over YOUR CART Drawer (Screenshot #2 match) */}
       <CartDrawer
-        isOpen={cartOpen}
+        isOpen={cartDrawerOpen}
         items={cart}
-        onClose={() => setCartOpen(false)}
+        onClose={() => setCartDrawerOpen(false)}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
-        onClearCart={() => setCart([])}
-        onOrderCreated={(newOrder) => {
-          setOrders((prev) => [newOrder, ...prev.filter((o) => o.orderNumber !== newOrder.orderNumber)]);
-          setHighlightedOrderNumber(newOrder.orderNumber);
-        }}
-        onViewOrder={(orderNum) => {
-          setHighlightedOrderNumber(orderNum);
-          handleNavigate('orders');
-        }}
+        onProceedToNext={() => navigateTo('cart')}
+        onOpenPolicy={(k) => setActivePolicyKey(k)}
       />
 
-      {/* Simple Toast Feedback */}
-      {toastMsg && !cartOpen && (
-        <div
-          className={`fixed bottom-3 sm:bottom-5 left-3 ${
-            showScrollTop ? 'right-15' : 'right-3'
-          } sm:right-auto sm:left-5 z-40 bg-slate-900 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2.5 text-xs sm:text-sm font-medium animate-toast-up no-print`}
-        >
-          <div className="flex items-center gap-2 min-w-0">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span className="truncate">{toastMsg}</span>
-          </div>
+      {/* Floating Bottom-Right Chat Widget (#1D9BF0) + Coral Scroll-to-Top (#EB6B56) */}
+      {!cartDrawerOpen && (
+        <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 no-print">
           <button
             type="button"
-            onClick={() => setCartOpen(true)}
-            className="shrink-0 px-3 py-1 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer transition-colors"
+            onClick={() => setChatOpen((v) => !v)}
+            aria-label="Customer Chat"
+            className="relative w-11 h-11 rounded-full bg-[#1D9BF0] hover:bg-[#1684D1] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
           >
-            View Cart
+            <MessageCircle className="w-5 h-5" />
+            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
+              1
+            </span>
           </button>
+
+          {showScrollTop && (
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Back to top"
+              className="w-9 h-9 rounded-full bg-[#EB6B56] hover:bg-[#D9533E] text-white shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          )}
         </div>
       )}
 
-      {/* Compact Scroll to Top Button */}
-      {showScrollTop && !cartOpen && (
-        <button
-          type="button"
-          onClick={() => handleNavigate('top')}
-          aria-label="Scroll to top"
-          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 w-10 h-10 rounded-xl bg-slate-900 hover:bg-[#2563EB] active:scale-95 text-white shadow-lg flex items-center justify-center transition-all cursor-pointer no-print animate-toast-up"
+      {/* Quick Support Chat Popup */}
+      {chatOpen && (
+        <div className="fixed bottom-20 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 shadow-2xl rounded-xl overflow-hidden animate-modal-pop no-print">
+          <div className="bg-[#1D9BF0] text-white px-4 py-3 flex items-center justify-between">
+            <div>
+              <div className="text-xs font-bold">Caseline Packaging Support</div>
+              <div className="text-[10px] opacity-90">Mon–Sat · +91 22 4890 7400</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setChatOpen(false)}
+              className="p-1 hover:bg-white/20 rounded cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="p-4">
+            {chatDoneCode ? (
+              <div className="text-center py-4 space-y-2 text-xs">
+                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                <div className="font-bold text-gray-900">Message Sent ({chatDoneCode})</div>
+                <p className="text-gray-500">We will reply to {chatEmail} shortly.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChatDoneCode('');
+                    setChatMsg('');
+                  }}
+                  className="px-4 py-1.5 bg-black text-white text-[10px] font-bold uppercase cursor-pointer"
+                >
+                  New Message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleChatSubmit} className="space-y-2.5 text-xs">
+                <input
+                  required
+                  value={chatName}
+                  onChange={(e) => setChatName(e.target.value)}
+                  placeholder="Your Name *"
+                  className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:border-[#1D9BF0]"
+                />
+                <input
+                  required
+                  type="email"
+                  value={chatEmail}
+                  onChange={(e) => setChatEmail(e.target.value)}
+                  placeholder="Email Address *"
+                  className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:border-[#1D9BF0]"
+                />
+                <textarea
+                  required
+                  rows={3}
+                  value={chatMsg}
+                  onChange={(e) => setChatMsg(e.target.value)}
+                  placeholder="Ask about box sizes, bulk prices, or an order..."
+                  className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:border-[#1D9BF0]"
+                />
+                <button
+                  type="submit"
+                  disabled={chatBusy}
+                  className="w-full py-2.5 bg-black hover:bg-[#1D9BF0] text-white font-bold uppercase tracking-wider text-[11px] cursor-pointer"
+                >
+                  {chatBusy ? 'Sending...' : 'Send Message'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Custom Print / Dimension Request Modal */}
+      {customModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print"
+          onClick={() => setCustomModalOpen(false)}
         >
-          <ArrowUp className="w-4 h-4" />
-        </button>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-white border border-gray-200 p-6 shadow-2xl space-y-4 animate-modal-pop"
+          >
+            <div className="flex justify-between items-center border-b border-gray-200 pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
+                Custom Logo &amp; Size Quote
+              </h3>
+              <button
+                type="button"
+                onClick={() => setCustomModalOpen(false)}
+                className="p-1 text-gray-500 hover:text-black cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {customDoneCode ? (
+              <div className="py-6 text-center space-y-2 text-xs">
+                <CheckCircle2 className="w-9 h-9 text-emerald-600 mx-auto" />
+                <div className="font-bold text-gray-900">Request Logged ({customDoneCode})</div>
+                <p className="text-gray-500">
+                  Our custom printing team will contact you with a rate quote.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomDoneCode('');
+                    setCustomModalOpen(false);
+                  }}
+                  className="px-5 py-2 bg-black text-white text-xs font-bold uppercase cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleCustomSubmit} className="space-y-3 text-xs">
+                <input
+                  required
+                  value={customName}
+                  onChange={(e) => setCustomName(e.target.value)}
+                  placeholder="Your Name *"
+                  className="w-full px-3 py-2 border border-gray-300"
+                />
+                <div className="grid grid-cols-2 gap-2.5">
+                  <input
+                    required
+                    type="email"
+                    value={customEmail}
+                    onChange={(e) => setCustomEmail(e.target.value)}
+                    placeholder="Email *"
+                    className="w-full px-3 py-2 border border-gray-300"
+                  />
+                  <input
+                    required
+                    type="tel"
+                    value={customPhone}
+                    onChange={(e) => setCustomPhone(e.target.value)}
+                    placeholder="Phone *"
+                    className="w-full px-3 py-2 border border-gray-300"
+                  />
+                </div>
+                <select
+                  value={customType}
+                  onChange={(e) => setCustomType(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 bg-white"
+                >
+                  <option>Custom Printed Boxes</option>
+                  <option>Logo Printed Courier Bags</option>
+                  <option>Custom Printed Tapes</option>
+                  <option>Unprinted Custom Size Boxes</option>
+                </select>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <input
+                    required
+                    value={customSize}
+                    onChange={(e) => setCustomSize(e.target.value)}
+                    placeholder="Size (e.g. 12x10x4 in) *"
+                    className="w-full px-3 py-2 border border-gray-300"
+                  />
+                  <input
+                    required
+                    type="number"
+                    min={50}
+                    value={customQty}
+                    onChange={(e) => setCustomQty(e.target.value)}
+                    placeholder="Qty *"
+                    className="w-full px-3 py-2 border border-gray-300"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={customBusy}
+                  className="w-full py-2.5 bg-black hover:bg-[#2B82C9] text-white font-bold uppercase tracking-wider cursor-pointer"
+                >
+                  {customBusy ? 'Submitting...' : 'Submit Custom Request'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Policy Information Modal */}
+      {activePolicy && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print"
+          onClick={() => setActivePolicyKey(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white border border-gray-200 p-6 shadow-2xl space-y-3 animate-modal-pop"
+          >
+            <div className="flex justify-between items-center border-b border-gray-200 pb-2.5">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
+                {activePolicy.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setActivePolicyKey(null)}
+                className="p-1 text-gray-500 hover:text-black cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-2.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+              {activePolicy.body.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+            <div className="pt-2 text-right">
+              <button
+                type="button"
+                onClick={() => setActivePolicyKey(null)}
+                className="px-4 py-2 bg-black text-white text-xs font-bold uppercase cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -245,15 +245,10 @@ app.post('/api/orders', (req, res) => {
   }
 
   subtotal = Math.round(subtotal * 100) / 100;
-  const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-  // Simple, clear shipping rule: Free delivery at ₹2,500+ subtotal; otherwise ₹150 standard or ₹350 express
-  const shippingFee =
-    deliveryMethod === 'Express Delivery'
-      ? 350
-      : subtotal >= 2500
-        ? 0
-        : 150;
-  const totalAmount = Math.round((subtotal + gstAmount + shippingFee) * 100) / 100;
+  // Retail prices include 18% GST cleanly; Free Shipping on ALL Standard orders
+  const gstAmount = Math.round(((subtotal * 18) / 118) * 100) / 100;
+  const shippingFee = deliveryMethod === 'Express Delivery' ? 350 : 0;
+  const totalAmount = Math.round((subtotal + shippingFee) * 100) / 100;
 
   const randNum = Math.floor(1000 + Math.random() * 8999);
   const orderNumber = `ORD-2026-${randNum}`;

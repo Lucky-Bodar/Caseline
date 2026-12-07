@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -10,19 +10,15 @@
   body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #ffffff;
+    color: #1e1e1e;
     overflow-x: clip;
-  }
-
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
   }
 }
 
 @keyframes drawer-slide-in {
   from {
-    opacity: 0.7;
+    opacity: 0.75;
     transform: translateX(28px);
   }
   to {
@@ -42,21 +38,10 @@
   }
 }
 
-@keyframes toast-up {
+@keyframes fade-down-menu {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-up-soft {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -65,26 +50,23 @@
 }
 
 .animate-drawer-in {
-  animation: drawer-slide-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: drawer-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-modal-pop {
-  animation: modal-pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modal-pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-toast-up {
-  animation: toast-up 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-mega-drop {
+  animation: fade-down-menu 0.16s ease-out both;
 }
 
-.animate-fade-up {
-  animation: fade-up-soft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+.circle-sky-bg {
+  background: radial-gradient(circle at center, #ffffff 42%, #cae1f7 100%);
 }
 
-.hero-soft-gradient {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.08), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.06), transparent 42%),
-    #FFFFFF;
+.promo-sky-card {
+  background: linear-gradient(145deg, #f3f8fd 0%, #e1eef9 100%);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -96,18 +78,18 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #f3f4f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #94a3b8;
 }
 
 @media print {

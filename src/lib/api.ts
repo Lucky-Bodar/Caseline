@@ -45,16 +45,11 @@ export function calculateCartTotals(items: CartItem[], deliveryMethod: string) {
     subtotal += resolveUnitPrice(it.product, it.quantity) * it.quantity;
   }
   subtotal = Math.round(subtotal * 100) / 100;
-  const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+  // Retail catalog prices include GST cleanly; Free Shipping on all Standard orders
+  const gstAmount = Math.round(((subtotal * 18) / 118) * 100) / 100;
   const shippingFee =
-    items.length === 0
-      ? 0
-      : deliveryMethod === 'Express Delivery'
-        ? 350
-        : subtotal >= 2500
-          ? 0
-          : 150;
-  const totalAmount = Math.round((subtotal + gstAmount + shippingFee) * 100) / 100;
+    items.length === 0 ? 0 : deliveryMethod === 'Express Delivery' ? 350 : 0;
+  const totalAmount = Math.round((subtotal + shippingFee) * 100) / 100;
   return { subtotal, gstAmount, shippingFee, totalAmount };
 }
 
