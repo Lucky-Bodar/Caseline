@@ -1,13 +1,28 @@
-import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Heart, Minus, Plus, ShieldCheck, Truck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Truck,
+} from 'lucide-react';
 import { resolveUnitPrice } from '../lib/api';
 import { Product } from '../types';
+import { HorizontalProductSlider } from './HorizontalProductSlider';
 
 interface ProductViewProps {
   product: Product;
+  relatedProducts: Product[];
+  wishlistIds: string[];
   isWishlisted: boolean;
   onGoHome: () => void;
+  onGoBack: () => void;
   onBackToCollection: () => void;
+  onSelectProduct: (product: Product) => void;
   onToggleWishlist: (id: string) => void;
   onAddToCart: (product: Product, qty: number, variant?: string, openDrawer?: boolean) => void;
   onBuyNow: (product: Product, qty: number, variant?: string) => void;
@@ -15,9 +30,13 @@ interface ProductViewProps {
 
 export const ProductView: React.FC<ProductViewProps> = ({
   product,
+  relatedProducts,
+  wishlistIds,
   isWishlisted,
   onGoHome,
+  onGoBack,
   onBackToCollection,
+  onSelectProduct,
   onToggleWishlist,
   onAddToCart,
   onBuyNow,
@@ -25,6 +44,7 @@ export const ProductView: React.FC<ProductViewProps> = ({
   const [activePhoto, setActivePhoto] = useState<'primary' | 'secondary'>('primary');
   const [variant, setVariant] = useState<string | undefined>(product.variants?.[0]);
   const [quantity, setQuantity] = useState<number>(product.tiers[0].minQty);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setActivePhoto('primary');
@@ -34,16 +54,26 @@ export const ProductView: React.FC<ProductViewProps> = ({
 
   const unitPrice = resolveUnitPrice(product, quantity);
   const totalPrice = Math.round(unitPrice * quantity);
-  const currentImg =
-    activePhoto === 'secondary' && product.secondaryImageUrl
-      ? product.secondaryImageUrl
-      : product.imageUrl;
+  const hasSecondary = Boolean(product.secondaryImageUrl);
+
+  const togglePhoto = () => {
+    if (!hasSecondary) return;
+    setActivePhoto((prev) => (prev === 'primary' ? 'secondary' : 'primary'));
+  };
 
   return (
     <div className="bg-white">
-      {/* Breadcrumb */}
+      {/* Breadcrumb with Back Arrow */}
       <div className="bg-[#FAFAFA] border-b border-gray-200">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 text-[11px] text-gray-500 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onGoBack}
+            className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-black mr-1.5 pr-2 border-r border-gray-300 cursor-pointer"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>Back</span>
+          </button>
           <button type="button" onClick={onGoHome} className="hover:text-black cursor-pointer">
             Home
           </button>
@@ -56,17 +86,71 @@ export const ProductView: React.FC<ProductViewProps> = ({
             {product.categoryName}
           </button>
           <span>|</span>
-          <span className="font-semibold text-gray-800 truncate">{product.name}</span>
+          <span className="font-semibold text-gray-800 truncate max-w-[200px] sm:max-w-none">
+            {product.name}
+          </span>
         </div>
       </div>
 
       {/* Product Detail Layout */}
       <div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Image Gallery */}
+          {/* Left Horizontal Sliding Image Gallery */}
           <div className="lg:col-span-6 space-y-3">
-            <div className="aspect-square bg-white border border-gray-200 overflow-hidden">
-              <img src={currentImg} alt={product.name} className="w-full h-full object-cover" />
+            <div
+              className="relative aspect-square bg-white border border-gray-200 overflow-hidden group"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (!hasSecondary || touchStartX.current === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                if (Math.abs(touchStartX.current - endX) > 35) togglePhoto();
+                touchStartX.current = null;
+              }}
+            >
+              <div
+                className="flex h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{
+                  transform: `translate3d(-${
+                    activePhoto === 'secondary' && hasSecondary ? 100 : 0
+                  }%, 0, 0)`,
+                }}
+              >
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
+                  className="w-full h-full object-cover shrink-0"
+                />
+                {product.secondaryImageUrl && (
+                  <img
+                    src={product.secondaryImageUrl}
+                    alt={`${product.name} alternate view`}
+                    className="w-full h-full object-cover shrink-0"
+                  />
+                )}
+              </div>
+
+              {hasSecondary && (
+                <>
+                  <button
+                    type="button"
+                    onClick={togglePhoto}
+                    aria-label="Previous product photo"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-gray-200 text-gray-800 flex items-center justify-center shadow-sm sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={togglePhoto}
+                    aria-label="Next product photo"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-gray-200 text-gray-800 flex items-center justify-center shadow-sm sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
             </div>
 
             {product.secondaryImageUrl && (
@@ -201,7 +285,7 @@ export const ProductView: React.FC<ProductViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onAddToCart(product, quantity, variant, true)}
-                  className="flex-1 min-w-[180px] h-11 bg-black hover:bg-[#2B82C9] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="flex-1 min-w-[150px] h-11 bg-black hover:bg-[#2B82C9] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   ADD TO CART
                 </button>
@@ -258,6 +342,22 @@ export const ProductView: React.FC<ProductViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Horizontal Sliding Related Products Shelf */}
+      {relatedProducts.length > 0 && (
+        <div className="border-t border-gray-100 bg-[#FAFAFA]">
+          <HorizontalProductSlider
+            titleBlue="MORE PACKAGING"
+            titleDark="SUPPLIES"
+            subtitle="Slide horizontally to explore related packaging products"
+            products={relatedProducts}
+            wishlistIds={wishlistIds}
+            onSelectProduct={onSelectProduct}
+            onToggleWishlist={onToggleWishlist}
+            autoSlideMs={4400}
+          />
+        </div>
+      )}
     </div>
   );
 };

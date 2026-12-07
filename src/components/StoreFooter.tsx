@@ -30,7 +30,7 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({
   };
 
   return (
-    <footer id="footer" className="bg-white text-gray-800 border-t border-gray-200 pt-12 pb-8">
+    <footer id="footer" className="bg-white text-gray-800 border-t border-gray-200 pt-10 sm:pt-12 pb-16 sm:pb-10">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6">
         {/* 4 White Columns Matching Screenshots #1, #3, #4 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-gray-100">

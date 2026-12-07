@@ -294,7 +294,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               )}
             </button>
 
-            {/* Cart Bag Button (Opens Screenshot #2 Slide-Over Cart) */}
+            {/* Cart Bag Button (Opens Slide-Over Cart) */}
             <button
               type="button"
               onClick={() => {
@@ -302,11 +302,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 onOpenCartDrawer();
               }}
               aria-label="Open Cart"
-              title="Cart"
-              className="relative p-1 text-gray-800 hover:text-black transition-colors cursor-pointer"
+              className="relative p-1 pr-1.5 sm:pr-1 text-gray-800 hover:text-black transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-              <span className="absolute -top-1 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-black text-white text-[9px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-0.5 sm:-right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-black text-white text-[9px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             </button>
@@ -428,21 +427,29 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
       )}
 
-      {/* Mobile Compact Horizontal Category Strip */}
-      <div className="lg:hidden border-t border-gray-100 bg-white px-3 py-2 flex items-center gap-3 overflow-x-auto no-scrollbar text-[11px] font-semibold uppercase tracking-wide text-gray-700">
-        {TOP_MENU_ITEMS.filter((i) => !i.hasMega).map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => {
-              if (item.id === 'home') onNavigateRoute('home');
-              else if (item.catId) onSelectCategory(item.catId, item.label, item.search);
-            }}
-            className="shrink-0 hover:text-[#2B82C9] cursor-pointer whitespace-nowrap"
-          >
-            {item.label}
-          </button>
-        ))}
+      {/* Mobile Compact Horizontal Category Strip with Clean Right Edge Fade */}
+      <div className="lg:hidden relative border-t border-gray-100 bg-white">
+        <div className="px-3 pr-8 py-2 flex items-center gap-3.5 overflow-x-auto no-scrollbar text-[11px] font-semibold uppercase tracking-wide text-gray-700">
+          {TOP_MENU_ITEMS.filter((i) => !i.hasMega).map((item) => {
+            const isHome = item.id === 'home' && activeRoute === 'home';
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  if (item.id === 'home') onNavigateRoute('home');
+                  else if (item.catId) onSelectCategory(item.catId, item.label, item.search);
+                }}
+                className={`shrink-0 hover:text-[#2B82C9] cursor-pointer whitespace-nowrap ${
+                  isHome ? 'text-[#2B82C9]' : ''
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-7 bg-gradient-to-l from-white via-white/85 to-transparent" />
       </div>
 
       {/* Mobile Full Categories Drawer */}

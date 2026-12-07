@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ArrowLeft, Search, X } from 'lucide-react';
 import { Product } from '../types';
 import { ProductCardClean } from './ProductCardClean';
 
@@ -10,6 +10,7 @@ interface CatalogViewProps {
   searchQuery: string;
   wishlistIds: string[];
   onGoHome: () => void;
+  onGoBack: () => void;
   onSelectCategory: (catId: string, label: string, search?: string) => void;
   onSearchChange: (q: string) => void;
   onSelectProduct: (product: Product) => void;
@@ -34,6 +35,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   searchQuery,
   wishlistIds,
   onGoHome,
+  onGoBack,
   onSelectCategory,
   onSearchChange,
   onSelectProduct,
@@ -53,12 +55,20 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     <div className="bg-white min-h-[65vh]">
       {/* Breadcrumb */}
       <div className="bg-[#FAFAFA] border-b border-gray-200">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 text-[11px] text-gray-500">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 text-[11px] text-gray-500 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onGoBack}
+            className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-black mr-1.5 pr-2 border-r border-gray-300 cursor-pointer"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>Back</span>
+          </button>
           <button type="button" onClick={onGoHome} className="hover:text-black cursor-pointer">
             Home
           </button>
-          <span className="mx-1.5">|</span>
-          <span className="font-semibold text-gray-800 uppercase">{activeCategoryLabel}</span>
+          <span>|</span>
+          <span className="font-semibold text-gray-800 uppercase truncate">{activeCategoryLabel}</span>
         </div>
       </div>
 
@@ -74,8 +84,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative flex-1 sm:w-60">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full md:w-auto">
+            <div className="relative w-full sm:w-60">
               <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}

@@ -17,16 +17,98 @@ import { CartItem, OrderRecord, Product } from './types';
 const CART_STORAGE_KEY = 'caseline_store_cart_v3';
 const WISHLIST_STORAGE_KEY = 'caseline_store_wishlist_v3';
 
+interface RouteLocationState {
+  route: ActiveRoute;
+  category: string;
+  categoryLabel: string;
+  search: string;
+  productId: string | null;
+}
+
+const DEFAULT_ROUTE_STATE: RouteLocationState = {
+  route: 'home',
+  category: 'all',
+  categoryLabel: 'ALL PACKAGING PRODUCTS',
+  search: '',
+  productId: null,
+};
+
+function buildHashFromRoute(state: RouteLocationState): string {
+  if (state.route === 'home') return '#/';
+  if (state.route === 'collection') {
+    const qs = new URLSearchParams();
+    if (state.category && state.category !== 'all') qs.set('cat', state.category);
+    if (state.categoryLabel && state.categoryLabel !== 'ALL PACKAGING PRODUCTS') {
+      qs.set('label', state.categoryLabel);
+    }
+    if (state.search.trim()) qs.set('q', state.search.trim());
+    const s = qs.toString();
+    return s ? `#/collection?${s}` : '#/collection';
+  }
+  if (state.route === 'product' && state.productId) {
+    return `#/product/${encodeURIComponent(state.productId)}`;
+  }
+  if (
+    state.route === 'wishlist' ||
+    state.route === 'cart' ||
+    state.route === 'checkout' ||
+    state.route === 'orders'
+  ) {
+    return `#/${state.route}`;
+  }
+  return '#/';
+}
+
+function parseHashToRoute(rawHash: string): RouteLocationState {
+  const cleaned = rawHash.replace(/^#\/?/, '').trim();
+  if (!cleaned) return { ...DEFAULT_ROUTE_STATE };
+
+  const [pathPart, queryPart = ''] = cleaned.split('?');
+  const segs = pathPart.split('/').filter(Boolean);
+  const head = (segs[0] || '').toLowerCase();
+
+  if (head === 'collection') {
+    const qs = new URLSearchParams(queryPart);
+    return {
+      route: 'collection',
+      category: qs.get('cat') || 'all',
+      categoryLabel: qs.get('label') || 'ALL PACKAGING PRODUCTS',
+      search: qs.get('q') || '',
+      productId: null,
+    };
+  }
+  if (head === 'product' && segs[1]) {
+    return {
+      ...DEFAULT_ROUTE_STATE,
+      route: 'product',
+      productId: decodeURIComponent(segs[1]),
+    };
+  }
+  if (head === 'wishlist' || head === 'cart' || head === 'checkout' || head === 'orders') {
+    return {
+      ...DEFAULT_ROUTE_STATE,
+      route: head as ActiveRoute,
+    };
+  }
+  return { ...DEFAULT_ROUTE_STATE };
+}
+
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [activeRoute, setActiveRoute] = useState<ActiveRoute>('home');
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [activeCategoryLabel, setActiveCategoryLabel] = useState('ALL PACKAGING PRODUCTS');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const initialRoute = useMemo(
+    () => parseHashToRoute(typeof window !== 'undefined' ? window.location.hash : ''),
+    []
+  );
+
+  const [activeRoute, setActiveRoute] = useState<ActiveRoute>(initialRoute.route);
+  const [activeCategory, setActiveCategory] = useState(initialRoute.category);
+  const [activeCategoryLabel, setActiveCategoryLabel] = useState(initialRoute.categoryLabel);
+  const [searchQuery, setSearchQuery] = useState(initialRoute.search);
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(initialRoute.productId);
+  const [selectedProductCache, setSelectedProductCache] = useState<Product | null>(null);
 
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     try {
@@ -86,6 +168,67 @@ export default function App() {
     }
   }, [wishlistIds]);
 
+  const applyRouteState = useCallback((next: RouteLocationState, scrollTop = false) => {
+    setActiveRoute(next.route);
+    setActiveCategory(next.category);
+    setActiveCategoryLabel(next.categoryLabel);
+    setSearchQuery(next.search);
+    setSelectedProductId(next.productId);
+    if (next.route !== 'product') {
+      setSelectedProductCache(null);
+    }
+    setCartDrawerOpen(false);
+    setCustomModalOpen(false);
+    setActivePolicyKey(null);
+    setChatOpen(false);
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, []);
+
+  // Initialize browser history state & bind popstate/hashchange so Back/Forward work natively
+  useEffect(() => {
+    const startState = parseHashToRoute(window.location.hash);
+    const startHash = buildHashFromRoute(startState);
+    if (!window.history.state || typeof window.history.state.inAppIdx !== 'number') {
+      window.history.replaceState({ ...startState, inAppIdx: 0 }, '', startHash);
+    }
+
+    const handlePopOrHash = (e: PopStateEvent | HashChangeEvent) => {
+      const isHashOnly = !(e instanceof PopStateEvent);
+      const stateData =
+        e instanceof PopStateEvent && e.state && typeof e.state.route === 'string'
+          ? (e.state as RouteLocationState)
+          : parseHashToRoute(window.location.hash);
+      applyRouteState(stateData, isHashOnly);
+    };
+
+    window.addEventListener('popstate', handlePopOrHash);
+    window.addEventListener('hashchange', handlePopOrHash);
+    return () => {
+      window.removeEventListener('popstate', handlePopOrHash);
+      window.removeEventListener('hashchange', handlePopOrHash);
+    };
+  }, [applyRouteState]);
+
+  const commitNavigation = useCallback(
+    (next: RouteLocationState, mode: 'push' | 'replace' = 'push') => {
+      const nextHash = buildHashFromRoute(next);
+      const curIdx =
+        typeof window.history.state?.inAppIdx === 'number' ? window.history.state.inAppIdx : 0;
+      const isSameHash = window.location.hash === nextHash;
+
+      if (mode === 'push' && !isSameHash) {
+        window.history.pushState({ ...next, inAppIdx: curIdx + 1 }, '', nextHash);
+      } else {
+        window.history.replaceState({ ...next, inAppIdx: curIdx }, '', nextHash);
+      }
+
+      applyRouteState(next, mode === 'push');
+    },
+    [applyRouteState]
+  );
+
   const loadOrders = useCallback(async () => {
     try {
       const res = await api.listOrders();
@@ -130,29 +273,90 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navigateTo = (route: ActiveRoute) => {
-    setActiveRoute(route);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const selectedProduct = useMemo(() => {
+    if (selectedProductId) {
+      const matched = products.find((p) => p.id === selectedProductId);
+      if (matched) return matched;
+    }
+    if (selectedProductCache && selectedProductCache.id === selectedProductId) {
+      return selectedProductCache;
+    }
+    return null;
+  }, [products, selectedProductId, selectedProductCache]);
 
-  const handleSelectCategory = (catId: string, label: string, search = '') => {
-    setActiveCategory(catId);
-    setActiveCategoryLabel(label);
-    setSearchQuery(search);
-    navigateTo('collection');
-  };
+  const navigateTo = useCallback(
+    (route: ActiveRoute) => {
+      commitNavigation({
+        ...DEFAULT_ROUTE_STATE,
+        route,
+      });
+    },
+    [commitNavigation]
+  );
 
-  const handleSearchSubmit = (q: string) => {
-    setActiveCategory('all');
-    setActiveCategoryLabel(q.trim() ? `SEARCH RESULTS: "${q.trim()}"` : 'ALL PACKAGING PRODUCTS');
-    setSearchQuery(q);
-    navigateTo('collection');
-  };
+  const handleGoBack = useCallback(() => {
+    const inAppIdx =
+      typeof window.history.state?.inAppIdx === 'number' ? window.history.state.inAppIdx : 0;
+    if (inAppIdx > 0) {
+      window.history.back();
+    } else {
+      navigateTo('home');
+    }
+  }, [navigateTo]);
 
-  const handleSelectProduct = (product: Product) => {
-    setSelectedProduct(product);
-    navigateTo('product');
-  };
+  const handleSelectCategory = useCallback(
+    (catId: string, label: string, search = '') => {
+      commitNavigation({
+        route: 'collection',
+        category: catId,
+        categoryLabel: label,
+        search,
+        productId: null,
+      });
+    },
+    [commitNavigation]
+  );
+
+  const handleSearchSubmit = useCallback(
+    (q: string) => {
+      commitNavigation({
+        route: 'collection',
+        category: 'all',
+        categoryLabel: q.trim() ? `SEARCH RESULTS: "${q.trim()}"` : 'ALL PACKAGING PRODUCTS',
+        search: q,
+        productId: null,
+      });
+    },
+    [commitNavigation]
+  );
+
+  const handleInlineSearchChange = useCallback(
+    (q: string) => {
+      commitNavigation(
+        {
+          route: 'collection',
+          category: activeCategory,
+          categoryLabel: activeCategoryLabel,
+          search: q,
+          productId: null,
+        },
+        'replace'
+      );
+    },
+    [commitNavigation, activeCategory, activeCategoryLabel]
+  );
+
+  const handleSelectProduct = useCallback(
+    (product: Product) => {
+      setSelectedProductCache(product);
+      commitNavigation({
+        ...DEFAULT_ROUTE_STATE,
+        route: 'product',
+        productId: product.id,
+      });
+    },
+    [commitNavigation]
+  );
 
   const handleAddToCart = (
     product: Product,
@@ -217,6 +421,17 @@ export default function App() {
       );
     });
   }, [products, activeCategory, searchQuery]);
+
+  const relatedProducts = useMemo(() => {
+    if (!selectedProduct) return [];
+    const sameCat = products.filter(
+      (p) => p.id !== selectedProduct.id && p.categoryId === selectedProduct.categoryId
+    );
+    const others = products.filter(
+      (p) => p.id !== selectedProduct.id && p.categoryId !== selectedProduct.categoryId
+    );
+    return [...sameCat, ...others].slice(0, 8);
+  }, [products, selectedProduct]);
 
   const wishlistedProducts = useMemo(
     () => products.filter((p) => wishlistIds.includes(p.id)),
@@ -298,19 +513,24 @@ export default function App() {
             searchQuery={searchQuery}
             wishlistIds={wishlistIds}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onSelectCategory={handleSelectCategory}
-            onSearchChange={setSearchQuery}
+            onSearchChange={handleInlineSearchChange}
             onSelectProduct={handleSelectProduct}
             onToggleWishlist={handleToggleWishlist}
           />
         ) : activeRoute === 'product' && selectedProduct ? (
           <ProductView
             product={selectedProduct}
+            relatedProducts={relatedProducts}
+            wishlistIds={wishlistIds}
             isWishlisted={wishlistIds.includes(selectedProduct.id)}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onBackToCollection={() =>
               handleSelectCategory(selectedProduct.categoryId, selectedProduct.categoryName)
             }
+            onSelectProduct={handleSelectProduct}
             onToggleWishlist={handleToggleWishlist}
             onAddToCart={handleAddToCart}
             onBuyNow={(p, q, v) => {
@@ -322,6 +542,7 @@ export default function App() {
           <WishlistView
             products={wishlistedProducts}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onSelectProduct={handleSelectProduct}
             onRemoveWishlist={handleToggleWishlist}
           />
@@ -329,6 +550,7 @@ export default function App() {
           <CartPageView
             items={cart}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onUpdateQty={handleUpdateQty}
             onRemoveItem={handleRemoveItem}
             onProceedToCheckout={() => navigateTo('checkout')}
@@ -339,6 +561,7 @@ export default function App() {
           <CheckoutView
             items={cart}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onBackToCart={() => navigateTo('cart')}
             onOrderCreated={(newOrder) => {
               setOrders((prev) => [
@@ -353,17 +576,26 @@ export default function App() {
               navigateTo('orders');
             }}
           />
-        ) : (
+        ) : activeRoute === 'orders' ? (
           <OrdersView
             recentOrders={orders}
             highlightedOrderNumber={highlightedOrderNumber}
             onGoHome={() => navigateTo('home')}
+            onGoBack={handleGoBack}
             onRefreshOrders={loadOrders}
             onOrderUpdated={(updated) => {
               setOrders((prev) =>
                 prev.map((o) => (o.orderNumber === updated.orderNumber ? updated : o))
               );
             }}
+          />
+        ) : (
+          <HomeView
+            products={products}
+            wishlistIds={wishlistIds}
+            onSelectCategory={handleSelectCategory}
+            onSelectProduct={handleSelectProduct}
+            onToggleWishlist={handleToggleWishlist}
           />
         )}
       </main>
@@ -374,7 +606,7 @@ export default function App() {
         onOpenChat={() => setChatOpen(true)}
       />
 
-      {/* Right Slide-Over YOUR CART Drawer (Screenshot #2 match) */}
+      {/* Right Slide-Over YOUR CART Drawer */}
       <CartDrawer
         isOpen={cartDrawerOpen}
         items={cart}
@@ -387,14 +619,14 @@ export default function App() {
 
       {/* Floating Bottom-Right Chat Widget (#1D9BF0) + Coral Scroll-to-Top (#EB6B56) */}
       {!cartDrawerOpen && (
-        <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 no-print">
+        <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2 no-print">
           <button
             type="button"
             onClick={() => setChatOpen((v) => !v)}
             aria-label="Customer Chat"
-            className="relative w-11 h-11 rounded-full bg-[#1D9BF0] hover:bg-[#1684D1] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+            className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1D9BF0] hover:bg-[#1684D1] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
               1
             </span>
@@ -405,9 +637,9 @@ export default function App() {
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Back to top"
-              className="w-9 h-9 rounded-full bg-[#EB6B56] hover:bg-[#D9533E] text-white shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#EB6B56] hover:bg-[#D9533E] text-white shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           )}
         </div>
@@ -415,7 +647,7 @@ export default function App() {
 
       {/* Quick Support Chat Popup */}
       {chatOpen && (
-        <div className="fixed bottom-20 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 shadow-2xl rounded-xl overflow-hidden animate-modal-pop no-print">
+        <div className="fixed bottom-16 sm:bottom-20 right-3 sm:right-5 z-50 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-gray-200 shadow-2xl rounded-xl overflow-hidden animate-modal-pop no-print">
           <div className="bg-[#1D9BF0] text-white px-4 py-3 flex items-center justify-between">
             <div>
               <div className="text-xs font-bold">Caseline Packaging Support</div>

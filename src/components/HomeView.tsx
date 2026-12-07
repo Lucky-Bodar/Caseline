@@ -9,7 +9,7 @@ import {
   TOP_CIRCLES,
 } from '../data/storefrontConfig';
 import { Product } from '../types';
-import { ProductCardClean } from './ProductCardClean';
+import { HorizontalProductSlider } from './HorizontalProductSlider';
 
 interface HomeViewProps {
   products: Product[];
@@ -29,25 +29,33 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [testimonialPage, setTestimonialPage] = useState(0);
   const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
 
-  // Curated 5 items for NEW ARRIVALS (diverse showcase matching Screenshot #6 strip)
+  // Curated 9 items for NEW ARRIVALS horizontal slider
   const newArrivalIds = [
     'csl-ctn-flat-1210',
     'stp-mlr-fz-1215',
     'csl-cst-bag-tape',
     'stp-mlr-doc-1014',
     'csl-pch-zip-68',
+    'csl-pch-bopp-912',
+    'stp-csh-hny-250',
+    'csl-cst-designer-env',
+    'csl-lbl-a4-4cut',
   ];
   const newArrivals = newArrivalIds
     .map((id) => products.find((p) => p.id === id))
     .filter((p): p is Product => Boolean(p));
 
-  // Curated 5 items for BEST SELLERS (matching Screenshot #8 strip)
+  // Curated 9 items for BEST SELLERS horizontal slider
   const bestSellerIds = [
     'csl-csh-bubmailer',
     'stp-mlr-coex-1216',
     'stp-sec-tp-48',
     'csl-cst-paper-bag',
     'stp-ctn-5p-1612',
+    'stp-ctn-d2c-1084',
+    'stp-csh-bub-100',
+    'stp-lbl-thrm-46',
+    'stp-mlr-bio-1013',
   ];
   const bestSellers = bestSellerIds
     .map((id) => products.find((p) => p.id === id))
@@ -91,12 +99,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onSelectCategory(card.category, card.label, card.search)}
               className="group promo-sky-card rounded-xl overflow-hidden border border-[#DCE9F5] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer text-left"
             >
-              <div className="relative h-48 sm:h-52 w-full overflow-hidden p-3 flex items-center justify-center">
-                <img
-                  src={card.image}
-                  alt={card.label}
-                  className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"
-                />
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden p-3">
+                <div className="relative w-full h-full bg-white rounded-lg overflow-hidden">
+                  <img
+                    src={card.image}
+                    alt={card.label}
+                    className={`w-full h-full ${
+                      card.id === 'bubble' || card.id === 'marketplace'
+                        ? 'object-contain p-1.5'
+                        : 'object-cover'
+                    } transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      card.secondaryImage ? 'group-hover:-translate-x-full' : 'group-hover:scale-105'
+                    }`}
+                  />
+                  {card.secondaryImage && (
+                    <img
+                      src={card.secondaryImage}
+                      alt={`${card.label} showcase`}
+                      className={`absolute inset-0 w-full h-full ${
+                        card.id === 'bubble' || card.id === 'marketplace'
+                          ? 'object-contain p-1.5'
+                          : 'object-cover'
+                      } translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                    />
+                  )}
+                </div>
               </div>
               <div className="w-full bg-[#C3D1E4] group-hover:bg-[#B2C5DF] transition-colors py-2.5 px-3 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-900">
                 {card.label}
@@ -132,44 +159,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. NEW ARRIVALS (5-Column Product Grid) */}
-      <section className="max-w-[1400px] mx-auto px-3 sm:px-6 py-8 sm:py-10">
-        <h2 className="text-center text-lg sm:text-xl font-bold uppercase tracking-wide text-gray-900 mb-6">
-          <span className="text-[#2B82C9]">NEW</span> ARRIVALS
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
-          {newArrivals.map((prod) => (
-            <ProductCardClean
-              key={prod.id}
-              product={prod}
-              isWishlisted={wishlistIds.includes(prod.id)}
-              onSelectProduct={onSelectProduct}
-              onToggleWishlist={onToggleWishlist}
-            />
-          ))}
-        </div>
-      </section>
+      {/* 4. NEW ARRIVALS (Interactive Horizontal Sliding Shelf) */}
+      <HorizontalProductSlider
+        titleBlue="NEW"
+        titleDark="ARRIVALS"
+        products={newArrivals}
+        wishlistIds={wishlistIds}
+        onSelectProduct={onSelectProduct}
+        onToggleWishlist={onToggleWishlist}
+        autoSlideMs={3800}
+      />
 
-      {/* 5. BEST SELLERS (5-Column Product Grid) */}
-      <section className="max-w-[1400px] mx-auto px-3 sm:px-6 py-8 sm:py-10">
-        <div className="text-center mb-6">
-          <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-gray-900">
-            <span className="text-[#2B82C9]">BEST</span> SELLERS
-          </h2>
-          <p className="text-xs text-gray-500 mt-1">Shop our best seller products</p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
-          {bestSellers.map((prod) => (
-            <ProductCardClean
-              key={prod.id}
-              product={prod}
-              isWishlisted={wishlistIds.includes(prod.id)}
-              onSelectProduct={onSelectProduct}
-              onToggleWishlist={onToggleWishlist}
-            />
-          ))}
-        </div>
-      </section>
+      {/* 5. BEST SELLERS (Interactive Horizontal Sliding Shelf) */}
+      <HorizontalProductSlider
+        titleBlue="BEST"
+        titleDark="SELLERS"
+        subtitle="Shop our best seller products"
+        products={bestSellers}
+        wishlistIds={wishlistIds}
+        onSelectProduct={onSelectProduct}
+        onToggleWishlist={onToggleWishlist}
+        autoSlideMs={4200}
+      />
 
       {/* 6. AFFORDABLE CHOICES (3-Panel Promo Strip matching Screenshot #8 bottom) */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-6 py-8 sm:py-10">
@@ -182,9 +193,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectCategory('boxes', 'BULK PACKAGING SUPPLIES')}
-            className="lg:col-span-6 relative rounded-xl overflow-hidden bg-gradient-to-r from-[#CFE2F3] to-[#F3EDE2] border border-gray-200 min-h-[210px] sm:min-h-[240px] flex items-center justify-between p-5 sm:p-7 text-left group cursor-pointer"
+            className="lg:col-span-6 relative rounded-xl overflow-hidden bg-gradient-to-r from-[#CFE2F3] to-[#F3EDE2] border border-gray-200 min-h-[210px] sm:min-h-[240px] flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-7 text-center sm:text-left group cursor-pointer"
           >
-            <div className="relative z-10 max-w-[230px] bg-white/85 sm:backdrop-blur-xs border border-white rounded-xl p-4 sm:p-5 shadow-sm">
+            <div className="relative z-10 w-full sm:w-auto sm:max-w-[230px] bg-white/90 sm:backdrop-blur-xs border border-white rounded-xl p-4 sm:p-5 shadow-sm">
               <div className="font-extrabold text-xl sm:text-2xl text-[#2B82C9] leading-tight">
                 BUY IN BULK
               </div>
@@ -196,7 +207,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               src="/images/plain-boxes-stack.jpg"
               alt="Bulk Boxes"
               loading="lazy"
-              className="w-40 sm:w-56 h-40 sm:h-48 object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+              className="w-36 sm:w-52 h-36 sm:h-44 object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300 shrink-0"
             />
           </button>
 
@@ -296,13 +307,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 8. "WHAT ARE PEOPLE SAYING" Testimonials (Screenshot #5 Middle) */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-6 py-12 text-center relative">
         <div className="relative inline-block mb-8">
-          <Quote className="w-16 h-16 text-[#D8EFFA] absolute -left-14 -top-6 pointer-events-none hidden sm:block" />
-          <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-gray-900">
+          <Quote className="w-12 h-12 sm:w-14 sm:h-14 text-[#DCEFF9] absolute -top-7 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-12 sm:-top-5 pointer-events-none opacity-80" />
+          <h2 className="relative z-10 text-lg sm:text-xl font-bold uppercase tracking-wide text-gray-900">
             WHAT ARE <span className="text-[#2B82C9]">PEOPLE</span> SAYING
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div key={testimonialPage} className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-card-slide">
           {TESTIMONIAL_PAGES[testimonialPage].map((review) => (
             <div key={review.author} className="space-y-3 px-4">
               <p className="text-xs sm:text-sm italic text-gray-600 leading-relaxed min-h-[40px]">

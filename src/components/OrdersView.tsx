@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Package, Printer, RefreshCw, Search, Truck, X } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Package, Printer, RefreshCw, Search, Truck, X } from 'lucide-react';
 import { api } from '../lib/api';
 import { OrderRecord } from '../types';
 
@@ -7,6 +7,7 @@ interface OrdersViewProps {
   recentOrders: OrderRecord[];
   highlightedOrderNumber: string;
   onGoHome: () => void;
+  onGoBack: () => void;
   onRefreshOrders: () => void;
   onOrderUpdated: (order: OrderRecord) => void;
 }
@@ -30,6 +31,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   recentOrders,
   highlightedOrderNumber,
   onGoHome,
+  onGoBack,
   onRefreshOrders,
   onOrderUpdated,
 }) => {
@@ -88,11 +90,19 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   return (
     <div className="bg-white min-h-[65vh]">
       <div className="bg-[#FAFAFA] border-b border-gray-200">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 text-[11px] text-gray-500">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 text-[11px] text-gray-500 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onGoBack}
+            className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-black mr-1.5 pr-2 border-r border-gray-300 cursor-pointer"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>Back</span>
+          </button>
           <button type="button" onClick={onGoHome} className="hover:text-black cursor-pointer">
             Home
           </button>
-          <span className="mx-1.5">|</span>
+          <span>|</span>
           <span className="font-semibold text-gray-800 uppercase">MY ORDERS &amp; TRACKING</span>
         </div>
       </div>

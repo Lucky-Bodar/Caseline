@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import { calculateCartTotals, resolveUnitPrice } from '../lib/api';
 import { CartItem } from '../types';
 
 interface CartPageViewProps {
   items: CartItem[];
   onGoHome: () => void;
+  onGoBack: () => void;
   onUpdateQty: (productId: string, selectedVariant: string | undefined, qty: number) => void;
   onRemoveItem: (productId: string, selectedVariant: string | undefined) => void;
   onProceedToCheckout: () => void;
@@ -16,6 +17,7 @@ interface CartPageViewProps {
 export const CartPageView: React.FC<CartPageViewProps> = ({
   items,
   onGoHome,
+  onGoBack,
   onUpdateQty,
   onRemoveItem,
   onProceedToCheckout,
@@ -35,11 +37,19 @@ export const CartPageView: React.FC<CartPageViewProps> = ({
 
       {/* Breadcrumb Bar */}
       <div className="bg-[#FAFAFA] border-b border-gray-200">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2 text-[11px] text-gray-500">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-2 text-[11px] text-gray-500 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onGoBack}
+            className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-black mr-1.5 pr-2 border-r border-gray-300 cursor-pointer"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>Back</span>
+          </button>
           <button type="button" onClick={onGoHome} className="hover:text-black cursor-pointer">
             Home
           </button>
-          <span className="mx-1.5">|</span>
+          <span>|</span>
           <span className="font-semibold text-gray-800 uppercase">YOUR CART</span>
         </div>
       </div>
@@ -163,7 +173,7 @@ export const CartPageView: React.FC<CartPageViewProps> = ({
             </div>
 
             {/* Right 4 Columns: Gray Summary Card */}
-            <div className="lg:col-span-4 bg-[#F7F7F7] p-6 space-y-4">
+            <div className="lg:col-span-4 bg-[#F7F7F7] p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between text-xs font-bold uppercase text-gray-900">
                 <span>SUBTOTAL</span>
                 <span>RS. {totals.subtotal.toLocaleString('en-IN')}</span>
